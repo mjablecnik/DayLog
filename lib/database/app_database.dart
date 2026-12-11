@@ -14,6 +14,7 @@ import '../quests/domain/xp_rules.dart';
 import '../calendar/data/calendar_seed.dart';
 import '../calendar/data/calendar_tables.dart';
 import '../quests/data/models.dart';
+import '../energy/data/energy_tables.dart';
 import '../notes/data/notes_tables.dart';
 import 'preferences.dart';
 import '../quests/data/tables.dart';
@@ -38,6 +39,10 @@ part 'app_database.g.dart';
     TimeEntries,
     RecurringReminders,
     CompletionRecords,
+    EnergyEntries,
+    EnergyEntryTags,
+    EnergySleeps,
+    EnergySettingsTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -48,7 +53,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   /// Runs [action] in a transaction (joining the active one, if any).
   ///
@@ -72,6 +77,12 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
+  /// The singleton row of the Energy settings, with the default values.
+  Future<void> _insertEnergySettings() => into(energySettingsTable).insert(
+    EnergySettingsTableCompanion.insert(id: const Value(1)),
+    mode: InsertMode.insertOrIgnore,
+  );
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
@@ -81,6 +92,18 @@ class AppDatabase extends _$AppDatabase {
           // The built-in holidays and notable days: inserted here and nowhere else,
           // so a deleted one stays deleted.
           await seedCalendarDefaults(this);
+          await _insertEnergySettings();
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            // Version 2: the Energy module. Existing data is untouched.
+            await m.createTable(energySleeps);
+            await m.createTable(energyEntries);
+            await m.createTable(energyEntryTags);
+            await m.createTable(energySettingsTable);
+            await m.createIndex(idxEnergyEntriesRecordedAt);
+            await _insertEnergySettings();
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');

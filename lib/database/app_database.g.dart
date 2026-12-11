@@ -6327,6 +6327,1769 @@ class CompletionRecordsCompanion extends UpdateCompanion<CompletionRecord> {
   }
 }
 
+class $EnergySleepsTable extends EnergySleeps
+    with TableInfo<$EnergySleepsTable, EnergySleepRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergySleepsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sleepStartMeta = const VerificationMeta(
+    'sleepStart',
+  );
+  @override
+  late final GeneratedColumn<DateTime> sleepStart = GeneratedColumn<DateTime>(
+    'sleep_start',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _wakeTimeMeta = const VerificationMeta(
+    'wakeTime',
+  );
+  @override
+  late final GeneratedColumn<DateTime> wakeTime = GeneratedColumn<DateTime>(
+    'wake_time',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _qualityMeta = const VerificationMeta(
+    'quality',
+  );
+  @override
+  late final GeneratedColumn<int> quality = GeneratedColumn<int>(
+    'quality',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(quality).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nightWakeupsMeta = const VerificationMeta(
+    'nightWakeups',
+  );
+  @override
+  late final GeneratedColumn<int> nightWakeups = GeneratedColumn<int>(
+    'night_wakeups',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(nightWakeups).isBiggerOrEqualValue(0),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    sleepStart,
+    wakeTime,
+    quality,
+    nightWakeups,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_sleeps';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnergySleepRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('sleep_start')) {
+      context.handle(
+        _sleepStartMeta,
+        sleepStart.isAcceptableOrUnknown(data['sleep_start']!, _sleepStartMeta),
+      );
+    }
+    if (data.containsKey('wake_time')) {
+      context.handle(
+        _wakeTimeMeta,
+        wakeTime.isAcceptableOrUnknown(data['wake_time']!, _wakeTimeMeta),
+      );
+    }
+    if (data.containsKey('quality')) {
+      context.handle(
+        _qualityMeta,
+        quality.isAcceptableOrUnknown(data['quality']!, _qualityMeta),
+      );
+    }
+    if (data.containsKey('night_wakeups')) {
+      context.handle(
+        _nightWakeupsMeta,
+        nightWakeups.isAcceptableOrUnknown(
+          data['night_wakeups']!,
+          _nightWakeupsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergySleepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergySleepRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      sleepStart: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}sleep_start'],
+      ),
+      wakeTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}wake_time'],
+      ),
+      quality: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quality'],
+      ),
+      nightWakeups: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}night_wakeups'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EnergySleepsTable createAlias(String alias) {
+    return $EnergySleepsTable(attachedDatabase, alias);
+  }
+}
+
+class EnergySleepRow extends DataClass implements Insertable<EnergySleepRow> {
+  final int id;
+  final DateTime? sleepStart;
+  final DateTime? wakeTime;
+  final int? quality;
+  final int nightWakeups;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const EnergySleepRow({
+    required this.id,
+    this.sleepStart,
+    this.wakeTime,
+    this.quality,
+    required this.nightWakeups,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || sleepStart != null) {
+      map['sleep_start'] = Variable<DateTime>(sleepStart);
+    }
+    if (!nullToAbsent || wakeTime != null) {
+      map['wake_time'] = Variable<DateTime>(wakeTime);
+    }
+    if (!nullToAbsent || quality != null) {
+      map['quality'] = Variable<int>(quality);
+    }
+    map['night_wakeups'] = Variable<int>(nightWakeups);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  EnergySleepsCompanion toCompanion(bool nullToAbsent) {
+    return EnergySleepsCompanion(
+      id: Value(id),
+      sleepStart: sleepStart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepStart),
+      wakeTime: wakeTime == null && nullToAbsent
+          ? const Value.absent()
+          : Value(wakeTime),
+      quality: quality == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quality),
+      nightWakeups: Value(nightWakeups),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory EnergySleepRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergySleepRow(
+      id: serializer.fromJson<int>(json['id']),
+      sleepStart: serializer.fromJson<DateTime?>(json['sleepStart']),
+      wakeTime: serializer.fromJson<DateTime?>(json['wakeTime']),
+      quality: serializer.fromJson<int?>(json['quality']),
+      nightWakeups: serializer.fromJson<int>(json['nightWakeups']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'sleepStart': serializer.toJson<DateTime?>(sleepStart),
+      'wakeTime': serializer.toJson<DateTime?>(wakeTime),
+      'quality': serializer.toJson<int?>(quality),
+      'nightWakeups': serializer.toJson<int>(nightWakeups),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  EnergySleepRow copyWith({
+    int? id,
+    Value<DateTime?> sleepStart = const Value.absent(),
+    Value<DateTime?> wakeTime = const Value.absent(),
+    Value<int?> quality = const Value.absent(),
+    int? nightWakeups,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => EnergySleepRow(
+    id: id ?? this.id,
+    sleepStart: sleepStart.present ? sleepStart.value : this.sleepStart,
+    wakeTime: wakeTime.present ? wakeTime.value : this.wakeTime,
+    quality: quality.present ? quality.value : this.quality,
+    nightWakeups: nightWakeups ?? this.nightWakeups,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  EnergySleepRow copyWithCompanion(EnergySleepsCompanion data) {
+    return EnergySleepRow(
+      id: data.id.present ? data.id.value : this.id,
+      sleepStart: data.sleepStart.present
+          ? data.sleepStart.value
+          : this.sleepStart,
+      wakeTime: data.wakeTime.present ? data.wakeTime.value : this.wakeTime,
+      quality: data.quality.present ? data.quality.value : this.quality,
+      nightWakeups: data.nightWakeups.present
+          ? data.nightWakeups.value
+          : this.nightWakeups,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergySleepRow(')
+          ..write('id: $id, ')
+          ..write('sleepStart: $sleepStart, ')
+          ..write('wakeTime: $wakeTime, ')
+          ..write('quality: $quality, ')
+          ..write('nightWakeups: $nightWakeups, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    sleepStart,
+    wakeTime,
+    quality,
+    nightWakeups,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergySleepRow &&
+          other.id == this.id &&
+          other.sleepStart == this.sleepStart &&
+          other.wakeTime == this.wakeTime &&
+          other.quality == this.quality &&
+          other.nightWakeups == this.nightWakeups &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class EnergySleepsCompanion extends UpdateCompanion<EnergySleepRow> {
+  final Value<int> id;
+  final Value<DateTime?> sleepStart;
+  final Value<DateTime?> wakeTime;
+  final Value<int?> quality;
+  final Value<int> nightWakeups;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const EnergySleepsCompanion({
+    this.id = const Value.absent(),
+    this.sleepStart = const Value.absent(),
+    this.wakeTime = const Value.absent(),
+    this.quality = const Value.absent(),
+    this.nightWakeups = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  EnergySleepsCompanion.insert({
+    this.id = const Value.absent(),
+    this.sleepStart = const Value.absent(),
+    this.wakeTime = const Value.absent(),
+    this.quality = const Value.absent(),
+    this.nightWakeups = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<EnergySleepRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? sleepStart,
+    Expression<DateTime>? wakeTime,
+    Expression<int>? quality,
+    Expression<int>? nightWakeups,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (sleepStart != null) 'sleep_start': sleepStart,
+      if (wakeTime != null) 'wake_time': wakeTime,
+      if (quality != null) 'quality': quality,
+      if (nightWakeups != null) 'night_wakeups': nightWakeups,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  EnergySleepsCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime?>? sleepStart,
+    Value<DateTime?>? wakeTime,
+    Value<int?>? quality,
+    Value<int>? nightWakeups,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return EnergySleepsCompanion(
+      id: id ?? this.id,
+      sleepStart: sleepStart ?? this.sleepStart,
+      wakeTime: wakeTime ?? this.wakeTime,
+      quality: quality ?? this.quality,
+      nightWakeups: nightWakeups ?? this.nightWakeups,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (sleepStart.present) {
+      map['sleep_start'] = Variable<DateTime>(sleepStart.value);
+    }
+    if (wakeTime.present) {
+      map['wake_time'] = Variable<DateTime>(wakeTime.value);
+    }
+    if (quality.present) {
+      map['quality'] = Variable<int>(quality.value);
+    }
+    if (nightWakeups.present) {
+      map['night_wakeups'] = Variable<int>(nightWakeups.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergySleepsCompanion(')
+          ..write('id: $id, ')
+          ..write('sleepStart: $sleepStart, ')
+          ..write('wakeTime: $wakeTime, ')
+          ..write('quality: $quality, ')
+          ..write('nightWakeups: $nightWakeups, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergyEntriesTable extends EnergyEntries
+    with TableInfo<$EnergyEntriesTable, EnergyEntryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergyEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    check: () => kind.isIn(const ['check', 'morning', 'note']),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtMeta = const VerificationMeta(
+    'recordedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> recordedAt = GeneratedColumn<DateTime>(
+    'recorded_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _utcOffsetMinutesMeta = const VerificationMeta(
+    'utcOffsetMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> utcOffsetMinutes = GeneratedColumn<int>(
+    'utc_offset_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _energyMeta = const VerificationMeta('energy');
+  @override
+  late final GeneratedColumn<int> energy = GeneratedColumn<int>(
+    'energy',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(energy).isBetweenValues(0, 100),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _moodMeta = const VerificationMeta('mood');
+  @override
+  late final GeneratedColumn<int> mood = GeneratedColumn<int>(
+    'mood',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(mood).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _focusMeta = const VerificationMeta('focus');
+  @override
+  late final GeneratedColumn<int> focus = GeneratedColumn<int>(
+    'focus',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(focus).isBetweenValues(0, 100),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepIdMeta = const VerificationMeta(
+    'sleepId',
+  );
+  @override
+  late final GeneratedColumn<int> sleepId = GeneratedColumn<int>(
+    'sleep_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES energy_sleeps (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    recordedAt,
+    utcOffsetMinutes,
+    energy,
+    mood,
+    focus,
+    note,
+    sleepId,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnergyEntryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('recorded_at')) {
+      context.handle(
+        _recordedAtMeta,
+        recordedAt.isAcceptableOrUnknown(data['recorded_at']!, _recordedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtMeta);
+    }
+    if (data.containsKey('utc_offset_minutes')) {
+      context.handle(
+        _utcOffsetMinutesMeta,
+        utcOffsetMinutes.isAcceptableOrUnknown(
+          data['utc_offset_minutes']!,
+          _utcOffsetMinutesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_utcOffsetMinutesMeta);
+    }
+    if (data.containsKey('energy')) {
+      context.handle(
+        _energyMeta,
+        energy.isAcceptableOrUnknown(data['energy']!, _energyMeta),
+      );
+    }
+    if (data.containsKey('mood')) {
+      context.handle(
+        _moodMeta,
+        mood.isAcceptableOrUnknown(data['mood']!, _moodMeta),
+      );
+    }
+    if (data.containsKey('focus')) {
+      context.handle(
+        _focusMeta,
+        focus.isAcceptableOrUnknown(data['focus']!, _focusMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('sleep_id')) {
+      context.handle(
+        _sleepIdMeta,
+        sleepId.isAcceptableOrUnknown(data['sleep_id']!, _sleepIdMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergyEntryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergyEntryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      recordedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}recorded_at'],
+      )!,
+      utcOffsetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}utc_offset_minutes'],
+      )!,
+      energy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}energy'],
+      ),
+      mood: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mood'],
+      ),
+      focus: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}focus'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      sleepId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $EnergyEntriesTable createAlias(String alias) {
+    return $EnergyEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class EnergyEntryRow extends DataClass implements Insertable<EnergyEntryRow> {
+  final int id;
+
+  /// `check` | `morning` | `note`.
+  final String kind;
+  final DateTime recordedAt;
+  final int utcOffsetMinutes;
+  final int? energy;
+  final int? mood;
+  final int? focus;
+  final String? note;
+  final int? sleepId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const EnergyEntryRow({
+    required this.id,
+    required this.kind,
+    required this.recordedAt,
+    required this.utcOffsetMinutes,
+    this.energy,
+    this.mood,
+    this.focus,
+    this.note,
+    this.sleepId,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kind'] = Variable<String>(kind);
+    map['recorded_at'] = Variable<DateTime>(recordedAt);
+    map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes);
+    if (!nullToAbsent || energy != null) {
+      map['energy'] = Variable<int>(energy);
+    }
+    if (!nullToAbsent || mood != null) {
+      map['mood'] = Variable<int>(mood);
+    }
+    if (!nullToAbsent || focus != null) {
+      map['focus'] = Variable<int>(focus);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || sleepId != null) {
+      map['sleep_id'] = Variable<int>(sleepId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  EnergyEntriesCompanion toCompanion(bool nullToAbsent) {
+    return EnergyEntriesCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      recordedAt: Value(recordedAt),
+      utcOffsetMinutes: Value(utcOffsetMinutes),
+      energy: energy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(energy),
+      mood: mood == null && nullToAbsent ? const Value.absent() : Value(mood),
+      focus: focus == null && nullToAbsent
+          ? const Value.absent()
+          : Value(focus),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      sleepId: sleepId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory EnergyEntryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergyEntryRow(
+      id: serializer.fromJson<int>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      recordedAt: serializer.fromJson<DateTime>(json['recordedAt']),
+      utcOffsetMinutes: serializer.fromJson<int>(json['utcOffsetMinutes']),
+      energy: serializer.fromJson<int?>(json['energy']),
+      mood: serializer.fromJson<int?>(json['mood']),
+      focus: serializer.fromJson<int?>(json['focus']),
+      note: serializer.fromJson<String?>(json['note']),
+      sleepId: serializer.fromJson<int?>(json['sleepId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kind': serializer.toJson<String>(kind),
+      'recordedAt': serializer.toJson<DateTime>(recordedAt),
+      'utcOffsetMinutes': serializer.toJson<int>(utcOffsetMinutes),
+      'energy': serializer.toJson<int?>(energy),
+      'mood': serializer.toJson<int?>(mood),
+      'focus': serializer.toJson<int?>(focus),
+      'note': serializer.toJson<String?>(note),
+      'sleepId': serializer.toJson<int?>(sleepId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  EnergyEntryRow copyWith({
+    int? id,
+    String? kind,
+    DateTime? recordedAt,
+    int? utcOffsetMinutes,
+    Value<int?> energy = const Value.absent(),
+    Value<int?> mood = const Value.absent(),
+    Value<int?> focus = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<int?> sleepId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => EnergyEntryRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    recordedAt: recordedAt ?? this.recordedAt,
+    utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+    energy: energy.present ? energy.value : this.energy,
+    mood: mood.present ? mood.value : this.mood,
+    focus: focus.present ? focus.value : this.focus,
+    note: note.present ? note.value : this.note,
+    sleepId: sleepId.present ? sleepId.value : this.sleepId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  EnergyEntryRow copyWithCompanion(EnergyEntriesCompanion data) {
+    return EnergyEntryRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      recordedAt: data.recordedAt.present
+          ? data.recordedAt.value
+          : this.recordedAt,
+      utcOffsetMinutes: data.utcOffsetMinutes.present
+          ? data.utcOffsetMinutes.value
+          : this.utcOffsetMinutes,
+      energy: data.energy.present ? data.energy.value : this.energy,
+      mood: data.mood.present ? data.mood.value : this.mood,
+      focus: data.focus.present ? data.focus.value : this.focus,
+      note: data.note.present ? data.note.value : this.note,
+      sleepId: data.sleepId.present ? data.sleepId.value : this.sleepId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyEntryRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('energy: $energy, ')
+          ..write('mood: $mood, ')
+          ..write('focus: $focus, ')
+          ..write('note: $note, ')
+          ..write('sleepId: $sleepId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    recordedAt,
+    utcOffsetMinutes,
+    energy,
+    mood,
+    focus,
+    note,
+    sleepId,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergyEntryRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.recordedAt == this.recordedAt &&
+          other.utcOffsetMinutes == this.utcOffsetMinutes &&
+          other.energy == this.energy &&
+          other.mood == this.mood &&
+          other.focus == this.focus &&
+          other.note == this.note &&
+          other.sleepId == this.sleepId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class EnergyEntriesCompanion extends UpdateCompanion<EnergyEntryRow> {
+  final Value<int> id;
+  final Value<String> kind;
+  final Value<DateTime> recordedAt;
+  final Value<int> utcOffsetMinutes;
+  final Value<int?> energy;
+  final Value<int?> mood;
+  final Value<int?> focus;
+  final Value<String?> note;
+  final Value<int?> sleepId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const EnergyEntriesCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.recordedAt = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.energy = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.focus = const Value.absent(),
+    this.note = const Value.absent(),
+    this.sleepId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  EnergyEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String kind,
+    required DateTime recordedAt,
+    required int utcOffsetMinutes,
+    this.energy = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.focus = const Value.absent(),
+    this.note = const Value.absent(),
+    this.sleepId = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) : kind = Value(kind),
+       recordedAt = Value(recordedAt),
+       utcOffsetMinutes = Value(utcOffsetMinutes),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<EnergyEntryRow> custom({
+    Expression<int>? id,
+    Expression<String>? kind,
+    Expression<DateTime>? recordedAt,
+    Expression<int>? utcOffsetMinutes,
+    Expression<int>? energy,
+    Expression<int>? mood,
+    Expression<int>? focus,
+    Expression<String>? note,
+    Expression<int>? sleepId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (recordedAt != null) 'recorded_at': recordedAt,
+      if (utcOffsetMinutes != null) 'utc_offset_minutes': utcOffsetMinutes,
+      if (energy != null) 'energy': energy,
+      if (mood != null) 'mood': mood,
+      if (focus != null) 'focus': focus,
+      if (note != null) 'note': note,
+      if (sleepId != null) 'sleep_id': sleepId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  EnergyEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kind,
+    Value<DateTime>? recordedAt,
+    Value<int>? utcOffsetMinutes,
+    Value<int?>? energy,
+    Value<int?>? mood,
+    Value<int?>? focus,
+    Value<String?>? note,
+    Value<int?>? sleepId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return EnergyEntriesCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      recordedAt: recordedAt ?? this.recordedAt,
+      utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+      energy: energy ?? this.energy,
+      mood: mood ?? this.mood,
+      focus: focus ?? this.focus,
+      note: note ?? this.note,
+      sleepId: sleepId ?? this.sleepId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (recordedAt.present) {
+      map['recorded_at'] = Variable<DateTime>(recordedAt.value);
+    }
+    if (utcOffsetMinutes.present) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes.value);
+    }
+    if (energy.present) {
+      map['energy'] = Variable<int>(energy.value);
+    }
+    if (mood.present) {
+      map['mood'] = Variable<int>(mood.value);
+    }
+    if (focus.present) {
+      map['focus'] = Variable<int>(focus.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (sleepId.present) {
+      map['sleep_id'] = Variable<int>(sleepId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('recordedAt: $recordedAt, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('energy: $energy, ')
+          ..write('mood: $mood, ')
+          ..write('focus: $focus, ')
+          ..write('note: $note, ')
+          ..write('sleepId: $sleepId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergyEntryTagsTable extends EnergyEntryTags
+    with TableInfo<$EnergyEntryTagsTable, EnergyEntryTagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergyEntryTagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entryIdMeta = const VerificationMeta(
+    'entryId',
+  );
+  @override
+  late final GeneratedColumn<int> entryId = GeneratedColumn<int>(
+    'entry_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES energy_entries (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _tagKeyMeta = const VerificationMeta('tagKey');
+  @override
+  late final GeneratedColumn<String> tagKey = GeneratedColumn<String>(
+    'tag_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [entryId, tagKey];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_entry_tags';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnergyEntryTagRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entry_id')) {
+      context.handle(
+        _entryIdMeta,
+        entryId.isAcceptableOrUnknown(data['entry_id']!, _entryIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryIdMeta);
+    }
+    if (data.containsKey('tag_key')) {
+      context.handle(
+        _tagKeyMeta,
+        tagKey.isAcceptableOrUnknown(data['tag_key']!, _tagKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tagKeyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entryId, tagKey};
+  @override
+  EnergyEntryTagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergyEntryTagRow(
+      entryId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}entry_id'],
+      )!,
+      tagKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tag_key'],
+      )!,
+    );
+  }
+
+  @override
+  $EnergyEntryTagsTable createAlias(String alias) {
+    return $EnergyEntryTagsTable(attachedDatabase, alias);
+  }
+}
+
+class EnergyEntryTagRow extends DataClass
+    implements Insertable<EnergyEntryTagRow> {
+  final int entryId;
+  final String tagKey;
+  const EnergyEntryTagRow({required this.entryId, required this.tagKey});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entry_id'] = Variable<int>(entryId);
+    map['tag_key'] = Variable<String>(tagKey);
+    return map;
+  }
+
+  EnergyEntryTagsCompanion toCompanion(bool nullToAbsent) {
+    return EnergyEntryTagsCompanion(
+      entryId: Value(entryId),
+      tagKey: Value(tagKey),
+    );
+  }
+
+  factory EnergyEntryTagRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergyEntryTagRow(
+      entryId: serializer.fromJson<int>(json['entryId']),
+      tagKey: serializer.fromJson<String>(json['tagKey']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entryId': serializer.toJson<int>(entryId),
+      'tagKey': serializer.toJson<String>(tagKey),
+    };
+  }
+
+  EnergyEntryTagRow copyWith({int? entryId, String? tagKey}) =>
+      EnergyEntryTagRow(
+        entryId: entryId ?? this.entryId,
+        tagKey: tagKey ?? this.tagKey,
+      );
+  EnergyEntryTagRow copyWithCompanion(EnergyEntryTagsCompanion data) {
+    return EnergyEntryTagRow(
+      entryId: data.entryId.present ? data.entryId.value : this.entryId,
+      tagKey: data.tagKey.present ? data.tagKey.value : this.tagKey,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyEntryTagRow(')
+          ..write('entryId: $entryId, ')
+          ..write('tagKey: $tagKey')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entryId, tagKey);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergyEntryTagRow &&
+          other.entryId == this.entryId &&
+          other.tagKey == this.tagKey);
+}
+
+class EnergyEntryTagsCompanion extends UpdateCompanion<EnergyEntryTagRow> {
+  final Value<int> entryId;
+  final Value<String> tagKey;
+  final Value<int> rowid;
+  const EnergyEntryTagsCompanion({
+    this.entryId = const Value.absent(),
+    this.tagKey = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnergyEntryTagsCompanion.insert({
+    required int entryId,
+    required String tagKey,
+    this.rowid = const Value.absent(),
+  }) : entryId = Value(entryId),
+       tagKey = Value(tagKey);
+  static Insertable<EnergyEntryTagRow> custom({
+    Expression<int>? entryId,
+    Expression<String>? tagKey,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entryId != null) 'entry_id': entryId,
+      if (tagKey != null) 'tag_key': tagKey,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnergyEntryTagsCompanion copyWith({
+    Value<int>? entryId,
+    Value<String>? tagKey,
+    Value<int>? rowid,
+  }) {
+    return EnergyEntryTagsCompanion(
+      entryId: entryId ?? this.entryId,
+      tagKey: tagKey ?? this.tagKey,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entryId.present) {
+      map['entry_id'] = Variable<int>(entryId.value);
+    }
+    if (tagKey.present) {
+      map['tag_key'] = Variable<String>(tagKey.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyEntryTagsCompanion(')
+          ..write('entryId: $entryId, ')
+          ..write('tagKey: $tagKey, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergySettingsTableTable extends EnergySettingsTable
+    with TableInfo<$EnergySettingsTableTable, EnergySettingsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergySettingsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _remindersEnabledMeta = const VerificationMeta(
+    'remindersEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> remindersEnabled = GeneratedColumn<bool>(
+    'reminders_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("reminders_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _windowStartMinutesMeta =
+      const VerificationMeta('windowStartMinutes');
+  @override
+  late final GeneratedColumn<int> windowStartMinutes = GeneratedColumn<int>(
+    'window_start_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(480),
+  );
+  static const VerificationMeta _windowEndMinutesMeta = const VerificationMeta(
+    'windowEndMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> windowEndMinutes = GeneratedColumn<int>(
+    'window_end_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1260),
+  );
+  static const VerificationMeta _intervalMinutesMeta = const VerificationMeta(
+    'intervalMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> intervalMinutes = GeneratedColumn<int>(
+    'interval_minutes',
+    aliasedName,
+    false,
+    check: () => intervalMinutes.isIn(const [30, 45, 60, 90, 120]),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(60),
+  );
+  static const VerificationMeta _respectMeetingsMeta = const VerificationMeta(
+    'respectMeetings',
+  );
+  @override
+  late final GeneratedColumn<bool> respectMeetings = GeneratedColumn<bool>(
+    'respect_meetings',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("respect_meetings" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    remindersEnabled,
+    windowStartMinutes,
+    windowEndMinutes,
+    intervalMinutes,
+    respectMeetings,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<EnergySettingsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('reminders_enabled')) {
+      context.handle(
+        _remindersEnabledMeta,
+        remindersEnabled.isAcceptableOrUnknown(
+          data['reminders_enabled']!,
+          _remindersEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('window_start_minutes')) {
+      context.handle(
+        _windowStartMinutesMeta,
+        windowStartMinutes.isAcceptableOrUnknown(
+          data['window_start_minutes']!,
+          _windowStartMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('window_end_minutes')) {
+      context.handle(
+        _windowEndMinutesMeta,
+        windowEndMinutes.isAcceptableOrUnknown(
+          data['window_end_minutes']!,
+          _windowEndMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interval_minutes')) {
+      context.handle(
+        _intervalMinutesMeta,
+        intervalMinutes.isAcceptableOrUnknown(
+          data['interval_minutes']!,
+          _intervalMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('respect_meetings')) {
+      context.handle(
+        _respectMeetingsMeta,
+        respectMeetings.isAcceptableOrUnknown(
+          data['respect_meetings']!,
+          _respectMeetingsMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergySettingsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergySettingsRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      remindersEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}reminders_enabled'],
+      )!,
+      windowStartMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}window_start_minutes'],
+      )!,
+      windowEndMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}window_end_minutes'],
+      )!,
+      intervalMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interval_minutes'],
+      )!,
+      respectMeetings: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}respect_meetings'],
+      )!,
+    );
+  }
+
+  @override
+  $EnergySettingsTableTable createAlias(String alias) {
+    return $EnergySettingsTableTable(attachedDatabase, alias);
+  }
+}
+
+class EnergySettingsRow extends DataClass
+    implements Insertable<EnergySettingsRow> {
+  final int id;
+  final bool remindersEnabled;
+  final int windowStartMinutes;
+  final int windowEndMinutes;
+  final int intervalMinutes;
+  final bool respectMeetings;
+  const EnergySettingsRow({
+    required this.id,
+    required this.remindersEnabled,
+    required this.windowStartMinutes,
+    required this.windowEndMinutes,
+    required this.intervalMinutes,
+    required this.respectMeetings,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['reminders_enabled'] = Variable<bool>(remindersEnabled);
+    map['window_start_minutes'] = Variable<int>(windowStartMinutes);
+    map['window_end_minutes'] = Variable<int>(windowEndMinutes);
+    map['interval_minutes'] = Variable<int>(intervalMinutes);
+    map['respect_meetings'] = Variable<bool>(respectMeetings);
+    return map;
+  }
+
+  EnergySettingsTableCompanion toCompanion(bool nullToAbsent) {
+    return EnergySettingsTableCompanion(
+      id: Value(id),
+      remindersEnabled: Value(remindersEnabled),
+      windowStartMinutes: Value(windowStartMinutes),
+      windowEndMinutes: Value(windowEndMinutes),
+      intervalMinutes: Value(intervalMinutes),
+      respectMeetings: Value(respectMeetings),
+    );
+  }
+
+  factory EnergySettingsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergySettingsRow(
+      id: serializer.fromJson<int>(json['id']),
+      remindersEnabled: serializer.fromJson<bool>(json['remindersEnabled']),
+      windowStartMinutes: serializer.fromJson<int>(json['windowStartMinutes']),
+      windowEndMinutes: serializer.fromJson<int>(json['windowEndMinutes']),
+      intervalMinutes: serializer.fromJson<int>(json['intervalMinutes']),
+      respectMeetings: serializer.fromJson<bool>(json['respectMeetings']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'remindersEnabled': serializer.toJson<bool>(remindersEnabled),
+      'windowStartMinutes': serializer.toJson<int>(windowStartMinutes),
+      'windowEndMinutes': serializer.toJson<int>(windowEndMinutes),
+      'intervalMinutes': serializer.toJson<int>(intervalMinutes),
+      'respectMeetings': serializer.toJson<bool>(respectMeetings),
+    };
+  }
+
+  EnergySettingsRow copyWith({
+    int? id,
+    bool? remindersEnabled,
+    int? windowStartMinutes,
+    int? windowEndMinutes,
+    int? intervalMinutes,
+    bool? respectMeetings,
+  }) => EnergySettingsRow(
+    id: id ?? this.id,
+    remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+    windowStartMinutes: windowStartMinutes ?? this.windowStartMinutes,
+    windowEndMinutes: windowEndMinutes ?? this.windowEndMinutes,
+    intervalMinutes: intervalMinutes ?? this.intervalMinutes,
+    respectMeetings: respectMeetings ?? this.respectMeetings,
+  );
+  EnergySettingsRow copyWithCompanion(EnergySettingsTableCompanion data) {
+    return EnergySettingsRow(
+      id: data.id.present ? data.id.value : this.id,
+      remindersEnabled: data.remindersEnabled.present
+          ? data.remindersEnabled.value
+          : this.remindersEnabled,
+      windowStartMinutes: data.windowStartMinutes.present
+          ? data.windowStartMinutes.value
+          : this.windowStartMinutes,
+      windowEndMinutes: data.windowEndMinutes.present
+          ? data.windowEndMinutes.value
+          : this.windowEndMinutes,
+      intervalMinutes: data.intervalMinutes.present
+          ? data.intervalMinutes.value
+          : this.intervalMinutes,
+      respectMeetings: data.respectMeetings.present
+          ? data.respectMeetings.value
+          : this.respectMeetings,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergySettingsRow(')
+          ..write('id: $id, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
+          ..write('windowStartMinutes: $windowStartMinutes, ')
+          ..write('windowEndMinutes: $windowEndMinutes, ')
+          ..write('intervalMinutes: $intervalMinutes, ')
+          ..write('respectMeetings: $respectMeetings')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    remindersEnabled,
+    windowStartMinutes,
+    windowEndMinutes,
+    intervalMinutes,
+    respectMeetings,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergySettingsRow &&
+          other.id == this.id &&
+          other.remindersEnabled == this.remindersEnabled &&
+          other.windowStartMinutes == this.windowStartMinutes &&
+          other.windowEndMinutes == this.windowEndMinutes &&
+          other.intervalMinutes == this.intervalMinutes &&
+          other.respectMeetings == this.respectMeetings);
+}
+
+class EnergySettingsTableCompanion extends UpdateCompanion<EnergySettingsRow> {
+  final Value<int> id;
+  final Value<bool> remindersEnabled;
+  final Value<int> windowStartMinutes;
+  final Value<int> windowEndMinutes;
+  final Value<int> intervalMinutes;
+  final Value<bool> respectMeetings;
+  const EnergySettingsTableCompanion({
+    this.id = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
+    this.windowStartMinutes = const Value.absent(),
+    this.windowEndMinutes = const Value.absent(),
+    this.intervalMinutes = const Value.absent(),
+    this.respectMeetings = const Value.absent(),
+  });
+  EnergySettingsTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.remindersEnabled = const Value.absent(),
+    this.windowStartMinutes = const Value.absent(),
+    this.windowEndMinutes = const Value.absent(),
+    this.intervalMinutes = const Value.absent(),
+    this.respectMeetings = const Value.absent(),
+  });
+  static Insertable<EnergySettingsRow> custom({
+    Expression<int>? id,
+    Expression<bool>? remindersEnabled,
+    Expression<int>? windowStartMinutes,
+    Expression<int>? windowEndMinutes,
+    Expression<int>? intervalMinutes,
+    Expression<bool>? respectMeetings,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (remindersEnabled != null) 'reminders_enabled': remindersEnabled,
+      if (windowStartMinutes != null)
+        'window_start_minutes': windowStartMinutes,
+      if (windowEndMinutes != null) 'window_end_minutes': windowEndMinutes,
+      if (intervalMinutes != null) 'interval_minutes': intervalMinutes,
+      if (respectMeetings != null) 'respect_meetings': respectMeetings,
+    });
+  }
+
+  EnergySettingsTableCompanion copyWith({
+    Value<int>? id,
+    Value<bool>? remindersEnabled,
+    Value<int>? windowStartMinutes,
+    Value<int>? windowEndMinutes,
+    Value<int>? intervalMinutes,
+    Value<bool>? respectMeetings,
+  }) {
+    return EnergySettingsTableCompanion(
+      id: id ?? this.id,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+      windowStartMinutes: windowStartMinutes ?? this.windowStartMinutes,
+      windowEndMinutes: windowEndMinutes ?? this.windowEndMinutes,
+      intervalMinutes: intervalMinutes ?? this.intervalMinutes,
+      respectMeetings: respectMeetings ?? this.respectMeetings,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (remindersEnabled.present) {
+      map['reminders_enabled'] = Variable<bool>(remindersEnabled.value);
+    }
+    if (windowStartMinutes.present) {
+      map['window_start_minutes'] = Variable<int>(windowStartMinutes.value);
+    }
+    if (windowEndMinutes.present) {
+      map['window_end_minutes'] = Variable<int>(windowEndMinutes.value);
+    }
+    if (intervalMinutes.present) {
+      map['interval_minutes'] = Variable<int>(intervalMinutes.value);
+    }
+    if (respectMeetings.present) {
+      map['respect_meetings'] = Variable<bool>(respectMeetings.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergySettingsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('remindersEnabled: $remindersEnabled, ')
+          ..write('windowStartMinutes: $windowStartMinutes, ')
+          ..write('windowEndMinutes: $windowEndMinutes, ')
+          ..write('intervalMinutes: $intervalMinutes, ')
+          ..write('respectMeetings: $respectMeetings')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6348,6 +8111,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $RecurringRemindersTable(this);
   late final $CompletionRecordsTable completionRecords =
       $CompletionRecordsTable(this);
+  late final $EnergySleepsTable energySleeps = $EnergySleepsTable(this);
+  late final $EnergyEntriesTable energyEntries = $EnergyEntriesTable(this);
+  late final $EnergyEntryTagsTable energyEntryTags = $EnergyEntryTagsTable(
+    this,
+  );
+  late final $EnergySettingsTableTable energySettingsTable =
+      $EnergySettingsTableTable(this);
   late final Index idxQuestsMission = Index(
     'idx_quests_mission',
     'CREATE INDEX idx_quests_mission ON quests (mission_id)',
@@ -6368,6 +8138,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_note_nodes_deleted',
     'CREATE INDEX idx_note_nodes_deleted ON note_nodes (deleted_at)',
   );
+  late final Index idxEnergyEntriesRecordedAt = Index(
+    'idx_energy_entries_recorded_at',
+    'CREATE INDEX idx_energy_entries_recorded_at ON energy_entries (recorded_at)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6386,11 +8160,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     timeEntries,
     recurringReminders,
     completionRecords,
+    energySleeps,
+    energyEntries,
+    energyEntryTags,
+    energySettingsTable,
     idxQuestsMission,
     idxQuestsCompleted,
     idxCalendarEventsStart,
     idxNoteNodesParent,
     idxNoteNodesDeleted,
+    idxEnergyEntriesRecordedAt,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6449,6 +8228,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('completion_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'energy_sleeps',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('energy_entries', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'energy_entries',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('energy_entry_tags', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -11334,6 +13127,1390 @@ typedef $$CompletionRecordsTableProcessedTableManager =
       CompletionRecord,
       PrefetchHooks Function({bool reminderId})
     >;
+typedef $$EnergySleepsTableCreateCompanionBuilder =
+    EnergySleepsCompanion Function({
+      Value<int> id,
+      Value<DateTime?> sleepStart,
+      Value<DateTime?> wakeTime,
+      Value<int?> quality,
+      Value<int> nightWakeups,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+    });
+typedef $$EnergySleepsTableUpdateCompanionBuilder =
+    EnergySleepsCompanion Function({
+      Value<int> id,
+      Value<DateTime?> sleepStart,
+      Value<DateTime?> wakeTime,
+      Value<int?> quality,
+      Value<int> nightWakeups,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$EnergySleepsTableReferences
+    extends BaseReferences<_$AppDatabase, $EnergySleepsTable, EnergySleepRow> {
+  $$EnergySleepsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$EnergyEntriesTable, List<EnergyEntryRow>>
+  _energyEntriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.energyEntries,
+    aliasName: 'energy_sleeps__id__energy_entries__sleep_id',
+  );
+
+  $$EnergyEntriesTableProcessedTableManager get energyEntriesRefs {
+    final manager = $$EnergyEntriesTableTableManager(
+      $_db,
+      $_db.energyEntries,
+    ).filter((f) => f.sleepId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_energyEntriesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$EnergySleepsTableFilterComposer
+    extends Composer<_$AppDatabase, $EnergySleepsTable> {
+  $$EnergySleepsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get sleepStart => $composableBuilder(
+    column: $table.sleepStart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get wakeTime => $composableBuilder(
+    column: $table.wakeTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quality => $composableBuilder(
+    column: $table.quality,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nightWakeups => $composableBuilder(
+    column: $table.nightWakeups,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> energyEntriesRefs(
+    Expression<bool> Function($$EnergyEntriesTableFilterComposer f) f,
+  ) {
+    final $$EnergyEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.energyEntries,
+      getReferencedColumn: (t) => t.sleepId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.energyEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergySleepsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EnergySleepsTable> {
+  $$EnergySleepsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get sleepStart => $composableBuilder(
+    column: $table.sleepStart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get wakeTime => $composableBuilder(
+    column: $table.wakeTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quality => $composableBuilder(
+    column: $table.quality,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nightWakeups => $composableBuilder(
+    column: $table.nightWakeups,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EnergySleepsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnergySleepsTable> {
+  $$EnergySleepsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sleepStart => $composableBuilder(
+    column: $table.sleepStart,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get wakeTime =>
+      $composableBuilder(column: $table.wakeTime, builder: (column) => column);
+
+  GeneratedColumn<int> get quality =>
+      $composableBuilder(column: $table.quality, builder: (column) => column);
+
+  GeneratedColumn<int> get nightWakeups => $composableBuilder(
+    column: $table.nightWakeups,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> energyEntriesRefs<T extends Object>(
+    Expression<T> Function($$EnergyEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$EnergyEntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.energyEntries,
+      getReferencedColumn: (t) => t.sleepId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.energyEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergySleepsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnergySleepsTable,
+          EnergySleepRow,
+          $$EnergySleepsTableFilterComposer,
+          $$EnergySleepsTableOrderingComposer,
+          $$EnergySleepsTableAnnotationComposer,
+          $$EnergySleepsTableCreateCompanionBuilder,
+          $$EnergySleepsTableUpdateCompanionBuilder,
+          (EnergySleepRow, $$EnergySleepsTableReferences),
+          EnergySleepRow,
+          PrefetchHooks Function({bool energyEntriesRefs})
+        > {
+  $$EnergySleepsTableTableManager(_$AppDatabase db, $EnergySleepsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnergySleepsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnergySleepsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnergySleepsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime?> sleepStart = const Value.absent(),
+                Value<DateTime?> wakeTime = const Value.absent(),
+                Value<int?> quality = const Value.absent(),
+                Value<int> nightWakeups = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => EnergySleepsCompanion(
+                id: id,
+                sleepStart: sleepStart,
+                wakeTime: wakeTime,
+                quality: quality,
+                nightWakeups: nightWakeups,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime?> sleepStart = const Value.absent(),
+                Value<DateTime?> wakeTime = const Value.absent(),
+                Value<int?> quality = const Value.absent(),
+                Value<int> nightWakeups = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => EnergySleepsCompanion.insert(
+                id: id,
+                sleepStart: sleepStart,
+                wakeTime: wakeTime,
+                quality: quality,
+                nightWakeups: nightWakeups,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EnergySleepsTable, EnergySleepRow>(table),
+                  $$EnergySleepsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({energyEntriesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (energyEntriesRefs) db.energyEntries,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (energyEntriesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      EnergySleepRow,
+                      $EnergySleepsTable,
+                      EnergyEntryRow,
+                      $EnergyEntriesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$EnergySleepsTableReferences
+                          ._energyEntriesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$EnergySleepsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).energyEntriesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'sleep_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EnergySleepsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnergySleepsTable,
+      EnergySleepRow,
+      $$EnergySleepsTableFilterComposer,
+      $$EnergySleepsTableOrderingComposer,
+      $$EnergySleepsTableAnnotationComposer,
+      $$EnergySleepsTableCreateCompanionBuilder,
+      $$EnergySleepsTableUpdateCompanionBuilder,
+      (EnergySleepRow, $$EnergySleepsTableReferences),
+      EnergySleepRow,
+      PrefetchHooks Function({bool energyEntriesRefs})
+    >;
+typedef $$EnergyEntriesTableCreateCompanionBuilder =
+    EnergyEntriesCompanion Function({
+      Value<int> id,
+      required String kind,
+      required DateTime recordedAt,
+      required int utcOffsetMinutes,
+      Value<int?> energy,
+      Value<int?> mood,
+      Value<int?> focus,
+      Value<String?> note,
+      Value<int?> sleepId,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+    });
+typedef $$EnergyEntriesTableUpdateCompanionBuilder =
+    EnergyEntriesCompanion Function({
+      Value<int> id,
+      Value<String> kind,
+      Value<DateTime> recordedAt,
+      Value<int> utcOffsetMinutes,
+      Value<int?> energy,
+      Value<int?> mood,
+      Value<int?> focus,
+      Value<String?> note,
+      Value<int?> sleepId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$EnergyEntriesTableReferences
+    extends BaseReferences<_$AppDatabase, $EnergyEntriesTable, EnergyEntryRow> {
+  $$EnergyEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $EnergySleepsTable _sleepIdTable(_$AppDatabase db) => db.energySleeps
+      .createAlias('energy_entries__sleep_id__energy_sleeps__id');
+
+  $$EnergySleepsTableProcessedTableManager? get sleepId {
+    final $_column = $_itemColumn<int>('sleep_id');
+    if ($_column == null) return null;
+    final manager = $$EnergySleepsTableTableManager(
+      $_db,
+      $_db.energySleeps,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sleepIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$EnergyEntryTagsTable, List<EnergyEntryTagRow>>
+  _energyEntryTagsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.energyEntryTags,
+    aliasName: 'energy_entries__id__energy_entry_tags__entry_id',
+  );
+
+  $$EnergyEntryTagsTableProcessedTableManager get energyEntryTagsRefs {
+    final manager = $$EnergyEntryTagsTableTableManager(
+      $_db,
+      $_db.energyEntryTags,
+    ).filter((f) => f.entryId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _energyEntryTagsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$EnergyEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $EnergyEntriesTable> {
+  $$EnergyEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get energy => $composableBuilder(
+    column: $table.energy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get focus => $composableBuilder(
+    column: $table.focus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EnergySleepsTableFilterComposer get sleepId {
+    final $$EnergySleepsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sleepId,
+      referencedTable: $db.energySleeps,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergySleepsTableFilterComposer(
+            $db: $db,
+            $table: $db.energySleeps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> energyEntryTagsRefs(
+    Expression<bool> Function($$EnergyEntryTagsTableFilterComposer f) f,
+  ) {
+    final $$EnergyEntryTagsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.energyEntryTags,
+      getReferencedColumn: (t) => t.entryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntryTagsTableFilterComposer(
+            $db: $db,
+            $table: $db.energyEntryTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergyEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $EnergyEntriesTable> {
+  $$EnergyEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get energy => $composableBuilder(
+    column: $table.energy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get focus => $composableBuilder(
+    column: $table.focus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EnergySleepsTableOrderingComposer get sleepId {
+    final $$EnergySleepsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sleepId,
+      referencedTable: $db.energySleeps,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergySleepsTableOrderingComposer(
+            $db: $db,
+            $table: $db.energySleeps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnergyEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnergyEntriesTable> {
+  $$EnergyEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get recordedAt => $composableBuilder(
+    column: $table.recordedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get energy =>
+      $composableBuilder(column: $table.energy, builder: (column) => column);
+
+  GeneratedColumn<int> get mood =>
+      $composableBuilder(column: $table.mood, builder: (column) => column);
+
+  GeneratedColumn<int> get focus =>
+      $composableBuilder(column: $table.focus, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$EnergySleepsTableAnnotationComposer get sleepId {
+    final $$EnergySleepsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sleepId,
+      referencedTable: $db.energySleeps,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergySleepsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.energySleeps,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> energyEntryTagsRefs<T extends Object>(
+    Expression<T> Function($$EnergyEntryTagsTableAnnotationComposer a) f,
+  ) {
+    final $$EnergyEntryTagsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.energyEntryTags,
+      getReferencedColumn: (t) => t.entryId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntryTagsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.energyEntryTags,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergyEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnergyEntriesTable,
+          EnergyEntryRow,
+          $$EnergyEntriesTableFilterComposer,
+          $$EnergyEntriesTableOrderingComposer,
+          $$EnergyEntriesTableAnnotationComposer,
+          $$EnergyEntriesTableCreateCompanionBuilder,
+          $$EnergyEntriesTableUpdateCompanionBuilder,
+          (EnergyEntryRow, $$EnergyEntriesTableReferences),
+          EnergyEntryRow,
+          PrefetchHooks Function({bool sleepId, bool energyEntryTagsRefs})
+        > {
+  $$EnergyEntriesTableTableManager(_$AppDatabase db, $EnergyEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnergyEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnergyEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnergyEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<DateTime> recordedAt = const Value.absent(),
+                Value<int> utcOffsetMinutes = const Value.absent(),
+                Value<int?> energy = const Value.absent(),
+                Value<int?> mood = const Value.absent(),
+                Value<int?> focus = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int?> sleepId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => EnergyEntriesCompanion(
+                id: id,
+                kind: kind,
+                recordedAt: recordedAt,
+                utcOffsetMinutes: utcOffsetMinutes,
+                energy: energy,
+                mood: mood,
+                focus: focus,
+                note: note,
+                sleepId: sleepId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kind,
+                required DateTime recordedAt,
+                required int utcOffsetMinutes,
+                Value<int?> energy = const Value.absent(),
+                Value<int?> mood = const Value.absent(),
+                Value<int?> focus = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<int?> sleepId = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+              }) => EnergyEntriesCompanion.insert(
+                id: id,
+                kind: kind,
+                recordedAt: recordedAt,
+                utcOffsetMinutes: utcOffsetMinutes,
+                energy: energy,
+                mood: mood,
+                focus: focus,
+                note: note,
+                sleepId: sleepId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EnergyEntriesTable, EnergyEntryRow>(table),
+                  $$EnergyEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({sleepId = false, energyEntryTagsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (energyEntryTagsRefs) db.energyEntryTags,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (sleepId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.sleepId,
+                            referencedTable: $$EnergyEntriesTableReferences
+                                ._sleepIdTable(db),
+                            referencedColumn: $$EnergyEntriesTableReferences
+                                ._sleepIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (energyEntryTagsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          EnergyEntryRow,
+                          $EnergyEntriesTable,
+                          EnergyEntryTagRow,
+                          $EnergyEntryTagsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$EnergyEntriesTableReferences
+                              ._energyEntryTagsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$EnergyEntriesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).energyEntryTagsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'entry_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$EnergyEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnergyEntriesTable,
+      EnergyEntryRow,
+      $$EnergyEntriesTableFilterComposer,
+      $$EnergyEntriesTableOrderingComposer,
+      $$EnergyEntriesTableAnnotationComposer,
+      $$EnergyEntriesTableCreateCompanionBuilder,
+      $$EnergyEntriesTableUpdateCompanionBuilder,
+      (EnergyEntryRow, $$EnergyEntriesTableReferences),
+      EnergyEntryRow,
+      PrefetchHooks Function({bool sleepId, bool energyEntryTagsRefs})
+    >;
+typedef $$EnergyEntryTagsTableCreateCompanionBuilder =
+    EnergyEntryTagsCompanion Function({
+      required int entryId,
+      required String tagKey,
+      Value<int> rowid,
+    });
+typedef $$EnergyEntryTagsTableUpdateCompanionBuilder =
+    EnergyEntryTagsCompanion Function({
+      Value<int> entryId,
+      Value<String> tagKey,
+      Value<int> rowid,
+    });
+
+final class $$EnergyEntryTagsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $EnergyEntryTagsTable,
+          EnergyEntryTagRow
+        > {
+  $$EnergyEntryTagsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $EnergyEntriesTable _entryIdTable(_$AppDatabase db) => db.energyEntries
+      .createAlias('energy_entry_tags__entry_id__energy_entries__id');
+
+  $$EnergyEntriesTableProcessedTableManager get entryId {
+    final $_column = $_itemColumn<int>('entry_id')!;
+
+    final manager = $$EnergyEntriesTableTableManager(
+      $_db,
+      $_db.energyEntries,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_entryIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$EnergyEntryTagsTableFilterComposer
+    extends Composer<_$AppDatabase, $EnergyEntryTagsTable> {
+  $$EnergyEntryTagsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get tagKey => $composableBuilder(
+    column: $table.tagKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$EnergyEntriesTableFilterComposer get entryId {
+    final $$EnergyEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.energyEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.energyEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnergyEntryTagsTableOrderingComposer
+    extends Composer<_$AppDatabase, $EnergyEntryTagsTable> {
+  $$EnergyEntryTagsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get tagKey => $composableBuilder(
+    column: $table.tagKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$EnergyEntriesTableOrderingComposer get entryId {
+    final $$EnergyEntriesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.energyEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntriesTableOrderingComposer(
+            $db: $db,
+            $table: $db.energyEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnergyEntryTagsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnergyEntryTagsTable> {
+  $$EnergyEntryTagsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get tagKey =>
+      $composableBuilder(column: $table.tagKey, builder: (column) => column);
+
+  $$EnergyEntriesTableAnnotationComposer get entryId {
+    final $$EnergyEntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.entryId,
+      referencedTable: $db.energyEntries,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EnergyEntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.energyEntries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$EnergyEntryTagsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnergyEntryTagsTable,
+          EnergyEntryTagRow,
+          $$EnergyEntryTagsTableFilterComposer,
+          $$EnergyEntryTagsTableOrderingComposer,
+          $$EnergyEntryTagsTableAnnotationComposer,
+          $$EnergyEntryTagsTableCreateCompanionBuilder,
+          $$EnergyEntryTagsTableUpdateCompanionBuilder,
+          (EnergyEntryTagRow, $$EnergyEntryTagsTableReferences),
+          EnergyEntryTagRow,
+          PrefetchHooks Function({bool entryId})
+        > {
+  $$EnergyEntryTagsTableTableManager(
+    _$AppDatabase db,
+    $EnergyEntryTagsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnergyEntryTagsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnergyEntryTagsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$EnergyEntryTagsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> entryId = const Value.absent(),
+                Value<String> tagKey = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnergyEntryTagsCompanion(
+                entryId: entryId,
+                tagKey: tagKey,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int entryId,
+                required String tagKey,
+                Value<int> rowid = const Value.absent(),
+              }) => EnergyEntryTagsCompanion.insert(
+                entryId: entryId,
+                tagKey: tagKey,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EnergyEntryTagsTable, EnergyEntryTagRow>(table),
+                  $$EnergyEntryTagsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({entryId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (entryId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.entryId,
+                        referencedTable: $$EnergyEntryTagsTableReferences
+                            ._entryIdTable(db),
+                        referencedColumn: $$EnergyEntryTagsTableReferences
+                            ._entryIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EnergyEntryTagsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnergyEntryTagsTable,
+      EnergyEntryTagRow,
+      $$EnergyEntryTagsTableFilterComposer,
+      $$EnergyEntryTagsTableOrderingComposer,
+      $$EnergyEntryTagsTableAnnotationComposer,
+      $$EnergyEntryTagsTableCreateCompanionBuilder,
+      $$EnergyEntryTagsTableUpdateCompanionBuilder,
+      (EnergyEntryTagRow, $$EnergyEntryTagsTableReferences),
+      EnergyEntryTagRow,
+      PrefetchHooks Function({bool entryId})
+    >;
+typedef $$EnergySettingsTableTableCreateCompanionBuilder =
+    EnergySettingsTableCompanion Function({
+      Value<int> id,
+      Value<bool> remindersEnabled,
+      Value<int> windowStartMinutes,
+      Value<int> windowEndMinutes,
+      Value<int> intervalMinutes,
+      Value<bool> respectMeetings,
+    });
+typedef $$EnergySettingsTableTableUpdateCompanionBuilder =
+    EnergySettingsTableCompanion Function({
+      Value<int> id,
+      Value<bool> remindersEnabled,
+      Value<int> windowStartMinutes,
+      Value<int> windowEndMinutes,
+      Value<int> intervalMinutes,
+      Value<bool> respectMeetings,
+    });
+
+class $$EnergySettingsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $EnergySettingsTableTable> {
+  $$EnergySettingsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get windowStartMinutes => $composableBuilder(
+    column: $table.windowStartMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get windowEndMinutes => $composableBuilder(
+    column: $table.windowEndMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get intervalMinutes => $composableBuilder(
+    column: $table.intervalMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get respectMeetings => $composableBuilder(
+    column: $table.respectMeetings,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$EnergySettingsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $EnergySettingsTableTable> {
+  $$EnergySettingsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get windowStartMinutes => $composableBuilder(
+    column: $table.windowStartMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get windowEndMinutes => $composableBuilder(
+    column: $table.windowEndMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intervalMinutes => $composableBuilder(
+    column: $table.intervalMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get respectMeetings => $composableBuilder(
+    column: $table.respectMeetings,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$EnergySettingsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $EnergySettingsTableTable> {
+  $$EnergySettingsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get remindersEnabled => $composableBuilder(
+    column: $table.remindersEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get windowStartMinutes => $composableBuilder(
+    column: $table.windowStartMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get windowEndMinutes => $composableBuilder(
+    column: $table.windowEndMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get intervalMinutes => $composableBuilder(
+    column: $table.intervalMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get respectMeetings => $composableBuilder(
+    column: $table.respectMeetings,
+    builder: (column) => column,
+  );
+}
+
+class $$EnergySettingsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $EnergySettingsTableTable,
+          EnergySettingsRow,
+          $$EnergySettingsTableTableFilterComposer,
+          $$EnergySettingsTableTableOrderingComposer,
+          $$EnergySettingsTableTableAnnotationComposer,
+          $$EnergySettingsTableTableCreateCompanionBuilder,
+          $$EnergySettingsTableTableUpdateCompanionBuilder,
+          (
+            EnergySettingsRow,
+            BaseReferences<
+              _$AppDatabase,
+              $EnergySettingsTableTable,
+              EnergySettingsRow
+            >,
+          ),
+          EnergySettingsRow,
+          PrefetchHooks Function()
+        > {
+  $$EnergySettingsTableTableTableManager(
+    _$AppDatabase db,
+    $EnergySettingsTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$EnergySettingsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$EnergySettingsTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$EnergySettingsTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
+                Value<int> windowStartMinutes = const Value.absent(),
+                Value<int> windowEndMinutes = const Value.absent(),
+                Value<int> intervalMinutes = const Value.absent(),
+                Value<bool> respectMeetings = const Value.absent(),
+              }) => EnergySettingsTableCompanion(
+                id: id,
+                remindersEnabled: remindersEnabled,
+                windowStartMinutes: windowStartMinutes,
+                windowEndMinutes: windowEndMinutes,
+                intervalMinutes: intervalMinutes,
+                respectMeetings: respectMeetings,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> remindersEnabled = const Value.absent(),
+                Value<int> windowStartMinutes = const Value.absent(),
+                Value<int> windowEndMinutes = const Value.absent(),
+                Value<int> intervalMinutes = const Value.absent(),
+                Value<bool> respectMeetings = const Value.absent(),
+              }) => EnergySettingsTableCompanion.insert(
+                id: id,
+                remindersEnabled: remindersEnabled,
+                windowStartMinutes: windowStartMinutes,
+                windowEndMinutes: windowEndMinutes,
+                intervalMinutes: intervalMinutes,
+                respectMeetings: respectMeetings,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$EnergySettingsTableTable, EnergySettingsRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $EnergySettingsTableTable,
+                    EnergySettingsRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$EnergySettingsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $EnergySettingsTableTable,
+      EnergySettingsRow,
+      $$EnergySettingsTableTableFilterComposer,
+      $$EnergySettingsTableTableOrderingComposer,
+      $$EnergySettingsTableTableAnnotationComposer,
+      $$EnergySettingsTableTableCreateCompanionBuilder,
+      $$EnergySettingsTableTableUpdateCompanionBuilder,
+      (
+        EnergySettingsRow,
+        BaseReferences<
+          _$AppDatabase,
+          $EnergySettingsTableTable,
+          EnergySettingsRow
+        >,
+      ),
+      EnergySettingsRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11364,4 +14541,12 @@ class $AppDatabaseManager {
       $$RecurringRemindersTableTableManager(_db, _db.recurringReminders);
   $$CompletionRecordsTableTableManager get completionRecords =>
       $$CompletionRecordsTableTableManager(_db, _db.completionRecords);
+  $$EnergySleepsTableTableManager get energySleeps =>
+      $$EnergySleepsTableTableManager(_db, _db.energySleeps);
+  $$EnergyEntriesTableTableManager get energyEntries =>
+      $$EnergyEntriesTableTableManager(_db, _db.energyEntries);
+  $$EnergyEntryTagsTableTableManager get energyEntryTags =>
+      $$EnergyEntryTagsTableTableManager(_db, _db.energyEntryTags);
+  $$EnergySettingsTableTableTableManager get energySettingsTable =>
+      $$EnergySettingsTableTableTableManager(_db, _db.energySettingsTable);
 }

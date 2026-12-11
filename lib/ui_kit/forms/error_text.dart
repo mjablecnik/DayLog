@@ -23,5 +23,10 @@ String domainErrorText(AppLocalizations l, DomainError e) {
     ValidationError() => l.error_validation,
     NotFoundError() || InvalidStateError() => l.error_itemChanged,
     StorageError() => l.error_storage,
+    FutureTimeError() => l.energy_errorFuture,
+    SleepOrderError() => l.energy_errorSleepOrder,
+    MorningExistsError() => l.energy_errorMorningExists,
+    InvalidWindowError() => l.energy_errorWindow,
+    MissingValueError() || BlankNoteError() => l.error_validation,
   };
 }

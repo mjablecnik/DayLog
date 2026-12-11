@@ -52,3 +52,53 @@ final class StorageError extends DomainError {
   @override
   String get message => 'storage failure: $cause';
 }
+
+/// An Energy entry or sleep time is later than now.
+final class FutureTimeError extends DomainError {
+  const FutureTimeError();
+
+  @override
+  String get message => 'the time is in the future';
+}
+
+/// The sleep start is not before the wake time.
+final class SleepOrderError extends DomainError {
+  const SleepOrderError();
+
+  @override
+  String get message => 'the sleep start is not before the wake time';
+}
+
+/// A check or morning entry without energy or mood.
+final class MissingValueError extends DomainError {
+  const MissingValueError(this.field);
+
+  final String field;
+
+  @override
+  String get message => 'missing value: $field';
+}
+
+/// A note entry without text.
+final class BlankNoteError extends DomainError {
+  const BlankNoteError();
+
+  @override
+  String get message => 'the note is blank';
+}
+
+/// The reminder window ends at or before its start, or the interval is not offered.
+final class InvalidWindowError extends DomainError {
+  const InvalidWindowError();
+
+  @override
+  String get message => 'the reminder window is invalid';
+}
+
+/// A second morning entry for one Energy_Day.
+final class MorningExistsError extends DomainError {
+  const MorningExistsError();
+
+  @override
+  String get message => 'the day already has a morning entry';
+}

@@ -9,8 +9,8 @@ loading the data of the two old apps.
 
 ## Navigation
 
-- The module bar shows Timer, History and Statistics in **Time**, Quests and Missions in **Quests**, and
-  one tab each in **Calendar**, **Notes** and **Settings**.
+- The module bar shows Timer, History and Statistics in **Time**, Quests and Missions in **Quests**, Calendar
+  and Notes in **Office** (Kancelář), and one tab in **Settings**. The drawer groups the same pages in sections.
 - Tap the module button to pick a module, or swipe across it to return to the previous module. The app
   remembers each module's last page during a session and restores the most recently shown page after restart.
 - Settings → Experiments controls which side holds the module button, whether the side drawer is available,

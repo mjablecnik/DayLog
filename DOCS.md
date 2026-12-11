@@ -65,7 +65,7 @@ page in the shell and, if it has settings, a group passed to `SettingsScreen.mod
 
 ### Navigation
 
-`Destination` lists the pages and defines their deep-link names. `Module` groups these pages and `ShellLocation`
+`Destination` lists the pages and defines their deep-link names. `Module` groups these pages (Time, Quests, Office = Calendar + Notes, Settings; the launcher draws an odd last tile at full width) and `ShellLocation`
 tracks the current module, previous module and last page per module. `AppShell` keeps the pages mounted in an
 `IndexedStack`. The module button opens the launcher, and a horizontal drag returns to the previous module.
 `UiPreferencesStore` saves the last location and experiment settings on the device. The importer skips `ui_`

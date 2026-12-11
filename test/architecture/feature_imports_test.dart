@@ -14,6 +14,9 @@ const Set<String> _planner = <String>{'quests', 'calendar', 'notes', 'settings'}
 
 const String _timeTracking = 'time_tracking';
 
+/// The Energy module: it may use the shared folders, the database and the Calendar's data and services.
+const String _energy = 'energy';
+
 /// Folders that compose the app and may import every feature.
 const Set<String> _composition = <String>{'shell'};
 
@@ -44,19 +47,49 @@ Iterable<(String, String)> _imports() sync* {
 void main() {
   final List<(String, String)> imports = _imports().toList();
 
+  test('the Energy module imports only shared folders, the database and the Calendar data and services', () {
+    final List<String> bad = <String>[
+      for (final (String from, String to) in imports)
+        if (_folder(from) == _energy &&
+            _folder(to) != _energy &&
+            !_shared.contains(_folder(to)) &&
+            _folder(to) != 'database' &&
+            !to.startsWith('calendar/services/') &&
+            !to.startsWith('calendar/data/'))
+          '$from -> $to',
+    ];
+    expect(bad, isEmpty);
+  });
+
+  test('only the shell, the database and startup import the Energy module', () {
+    final List<String> bad = <String>[
+      for (final (String from, String to) in imports)
+        if (_folder(to) == _energy &&
+            _folder(from) != _energy &&
+            _folder(from) != 'shell' &&
+            _folder(from) != 'database' &&
+            from != 'startup.dart')
+          '$from -> $to',
+    ];
+    expect(bad, isEmpty);
+  });
+
   test('lib/ has the expected top-level folders', () {
     final Set<String> found = <String>{
       for (final FileSystemEntity e in Directory('lib').listSync())
         if (e is Directory) p.basename(e.path),
     };
-    expect(found.difference(<String>{..._shared, ..._planner, ..._composition, 'database', _timeTracking}), isEmpty);
+    expect(found.difference(<String>{..._shared, ..._planner, ..._composition, 'database', _timeTracking, _energy}), isEmpty);
   });
 
   test('shared folders import no feature', () {
     final List<String> bad = <String>[
       for (final (String from, String to) in imports)
         if (_shared.contains(_folder(from)) &&
-            (_planner.contains(_folder(to)) || _folder(to) == _timeTracking || _composition.contains(_folder(to))))
+            (_planner.contains(_folder(to)) ||
+                _folder(to) == _timeTracking ||
+                _folder(to) == _energy ||
+                _composition.contains(_folder(to))))
           '$from -> $to',
     ];
     expect(bad, isEmpty);

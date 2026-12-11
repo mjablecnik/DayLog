@@ -27,7 +27,7 @@ mockup and a spec requirement differ, the requirement wins.
 ## Decisions
 
 ### Scope and placement
-- A new module `Module.energy` with three pages: **Záznam** (record, home), **Den** (day overview), **Historie**
+- A new module `Module.energy` (the fourth launcher tile after the Office module of spec 008, its own Drawer section „Energie“) with three pages: **Záznam** (record, home), **Den** (day overview), **Historie**
   (month calendar). A fifth tile in the module launcher, deep link `daylog://energy`.
 - Version `1.1.0-dev.0` via `scripts/release.sh`. This is the first feature that neither TimeLog nor QuestLog had:
   the "pure move" rule in `CLAUDE.md` gets an exception for this module.

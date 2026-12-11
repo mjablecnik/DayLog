@@ -267,6 +267,7 @@ code { font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="13.5" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2.5 13h19M10.5 13v1.5h3V13"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
@@ -337,7 +338,7 @@ code { font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border
   <div><div class="eyebrow">Shrnutí</div><h2>Rozhodnutí</h2></div>
   <div class="panel"><div class="tbl"><table>
     <tr><th>Téma</th><th>Rozhodnutí</th></tr>
-    <tr><td>Kde modul je</td><td>Nový modul DayLogu „Energie“ (dlaždice v nabídce modulů), stránky Záznam, Den, Historie. Odkaz <code>daylog://energy</code>. Verze <code>1.1.0-dev.0</code>.</td></tr>
+    <tr><td>Kde modul je</td><td>Nový modul DayLogu „Energie“ (čtvrtá dlaždice v nabídce modulů vedle Kanceláře, spec 008; v bočním panelu sekce „Energie“), stránky Záznam, Den, Historie. Odkaz <code>daylog://energy</code>. Verze <code>1.1.0-dev.0</code>.</td></tr>
     <tr><td>Ranní záznam</td><td>První záznam dne, den začíná ve 4:00 jako jinde v DayLogu. Čas probuzení je předvyplněn na „teď“ a jde změnit. Čas usnutí je z „Jdu spát“; když chybí, formulář se na něj zeptá. Délka spánku se počítá. Kvalita spánku 1–5, probuzení v noci (krokovač, výchozí 0), energie, nálada, soustředění, poznámka. Štítky ne.</td></tr>
     <tr><td>Denní záznam</td><td>Pole „Co se změnilo?“, energie, nálada, soustředění na posledních hodnotách, štítky. „Beze změny“ uloží kopii posledních hodnot s aktuálním časem.</td></tr>
     <tr><td>Samostatná poznámka</td><td>Text a štítky, bez čísel. V grafu jako značka na časové ose, do průměrů se nepočítá.</td></tr>
@@ -415,17 +416,16 @@ const erow = (d) => `<div class="erow"><div class="t">${d.t}</div><div class="gr
   ${d.note ? `<div class="nt">${d.note}</div>` : ''}</div></div>`;
 
 const M = {};
-M.launcher = ['Nabídka modulů', 'Energie je pátá dlaždice. Podtitulek vyjmenuje její tři stránky.', `
+M.launcher = ['Nabídka modulů', 'Energie je čtvrtá dlaždice vedle Kanceláře (spec 008). Podtitulek vyjmenuje její tři stránky.', `
   <div class="tb"><div class="ttl" style="opacity:.25">Časovač</div></div><div style="flex:1"></div>
   <div class="scrim"></div>
   <div class="sheet"><div class="handle"></div><div class="sheet-h"><div class="st">Moduly</div><div class="ib t">${I('x')}</div></div>
     <div class="tiles">
       <div class="tile"><div class="mi">${I('clock')}</div><div class="mn">Časovač</div><div class="ms">Časovač · Historie · Statistiky</div></div>
       <div class="tile"><div class="mi">${I('quests')}</div><div class="mn">Questy</div><div class="ms">Questy · Mise</div></div>
-      <div class="tile"><div class="mi">${I('cal')}</div><div class="mn">Kalendář</div><div class="ms">Kalendář</div></div>
-      <div class="tile"><div class="mi">${I('pen')}</div><div class="mn">Poznámky</div><div class="ms">Poznámky</div></div>
+      <div class="tile"><div class="mi">${I('case')}</div><div class="mn">Kancelář</div><div class="ms">Kalendář · Poznámky</div></div>
       <div class="tile on"><div class="mi">${I('bolt')}</div><div class="mn">Energie</div><div class="ms">Záznam · Den · Historie</div></div>
-      <div class="tile" style="min-height:0;align-content:center;grid-template-columns:auto 1fr;align-items:center"><div class="mi">${I('gear')}</div><div class="mn">Nastavení</div></div>
+      <div class="tile" style="grid-column:1/-1;min-height:0;align-content:center;grid-template-columns:auto 1fr;align-items:center"><div class="mi">${I('gear')}</div><div class="mn">Nastavení</div></div>
     </div></div>`];
 
 M.home = ['Záznam (hlavní stránka)', 'Nahoře poslední stav a další připomínka. Akce jsou dole na dosah palce: nad lištou velké „Nový záznam“, hned nad ním Poznámka a „Jdu spát“.', `

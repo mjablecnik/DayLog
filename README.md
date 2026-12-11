@@ -29,7 +29,9 @@ Every feature in detail: [FEATURES.md](./FEATURES.md).
 
 <a href="screenshots/01-timer.png"><img src="screenshots/01-timer.png" width="23%" alt="The timer"></a>&nbsp;&nbsp;<a href="screenshots/02-history.png"><img src="screenshots/02-history.png" width="23%" alt="History of the day"></a>&nbsp;&nbsp;<a href="screenshots/03-statistics.png"><img src="screenshots/03-statistics.png" width="23%" alt="Statistics"></a>&nbsp;&nbsp;<a href="screenshots/04-board.png"><img src="screenshots/04-board.png" width="23%" alt="The Board with quests"></a>
 
-<a href="screenshots/05-missions.png"><img src="screenshots/05-missions.png" width="23%" alt="Missions"></a>&nbsp;&nbsp;<a href="screenshots/06-calendar.png"><img src="screenshots/06-calendar.png" width="23%" alt="The calendar month"></a>&nbsp;&nbsp;<a href="screenshots/07-settings.png"><img src="screenshots/07-settings.png" width="23%" alt="Settings"></a>&nbsp;&nbsp;<a href="screenshots/08-drawer.png"><img src="screenshots/08-drawer.png" width="23%" alt="The side drawer"></a>
+<a href="screenshots/05-missions.png"><img src="screenshots/05-missions.png" width="23%" alt="Missions"></a>&nbsp;&nbsp;<a href="screenshots/06-calendar.png"><img src="screenshots/06-calendar.png" width="23%" alt="The calendar in the Office module"></a>&nbsp;&nbsp;<a href="screenshots/07-settings.png"><img src="screenshots/07-settings.png" width="23%" alt="Settings"></a>&nbsp;&nbsp;<a href="screenshots/08-drawer.png"><img src="screenshots/08-drawer.png" width="23%" alt="The side drawer"></a>
+
+<a href="screenshots/09-energy.png"><img src="screenshots/09-energy.png" width="23%" alt="Energy: the record page"></a>&nbsp;&nbsp;<a href="screenshots/10-energy-day.png"><img src="screenshots/10-energy-day.png" width="23%" alt="Energy: the day with its chart"></a>
 
 ## 🔧 Prerequisites
 

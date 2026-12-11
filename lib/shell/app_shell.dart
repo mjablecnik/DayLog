@@ -235,7 +235,7 @@ class _AppShellState extends ConsumerState<AppShell>
     _select(Destination.energy);
     // The page must be on screen before a sheet opens above it.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) openNewEntry(context, ref);
+      if (mounted) openNewEntry(context, ref, snackClearance: recordSnackClearance);
     });
   }
 

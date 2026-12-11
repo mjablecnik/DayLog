@@ -2302,6 +2302,9 @@
     "description": "Time tracking text: \"End time must be after start time.\""
   },
   "time_errorOverlapEdit": "Upravit ten záznam",
+  "@time_errorOverlapEdit": {
+    "description": "Action in the overlap message that opens the conflicting entry for editing."
+  },
   "time_errorOverlap": "Čas se kryje se záznamem {start}–{end}. Nejdřív upravte ten.",
   "@time_errorOverlap": {
     "description": "Time tracking text: \"The time overlaps the entry {start}–{end}. Fix that one first.\" Shown when a manual or edited entry shares time with a stored entry.",
@@ -3049,7 +3052,9 @@
     "description": "Time tracking text: word shown next to the remaining time of a paused timer in the Live Activity"
   },
   "time_historySwipeHint": "Klepnutím upravíš · tažením doleva smažeš",
-  "@time_historySwipeHint": {"description": "Hint for tapping or swiping History rows."},
+  "@time_historySwipeHint": {
+    "description": "Hint for tapping or swiping History rows."
+  },
   "time_historyGap": "pauza {duration}",
   "@time_historyGap": {
     "description": "Gap row in the History list: the unrecorded time between two entries, e.g. \"pauza 48m\".",
@@ -3060,11 +3065,17 @@
     }
   },
   "time_reminderSwipeHint": "Klepnutím upravíš · tažením doleva smažeš · kroužkem označíš jako hotové",
-  "@time_reminderSwipeHint": {"description": "Hint for interacting with reminder rows."},
+  "@time_reminderSwipeHint": {
+    "description": "Hint for interacting with reminder rows."
+  },
   "time_timerLogCaption": "Zapsat",
   "time_timerFinishCaption": "Dokončit",
-  "@time_timerLogCaption": {"description": "Caption under the timer log action."},
-  "@time_timerFinishCaption": {"description": "Caption under the timer finish action."},
+  "@time_timerLogCaption": {
+    "description": "Caption under the timer log action."
+  },
+  "@time_timerFinishCaption": {
+    "description": "Caption under the timer finish action."
+  },
   "settings_groupAppearanceLanguage": "Vzhled a jazyk",
   "@settings_groupAppearanceLanguage": {
     "description": "Group for appearance and language settings."
@@ -3091,16 +3102,39 @@
   },
   "time_statsTracked": "Sledováno",
   "time_statsUntracked": "Nesledováno",
-  "@time_statsTracked": {"description": "Tracked time total."},
-  "@time_statsUntracked": {"description": "Untracked time total."},
+  "@time_statsTracked": {
+    "description": "Tracked time total."
+  },
+  "@time_statsUntracked": {
+    "description": "Untracked time total."
+  },
   "time_reminderMinutesUnit": "minut",
   "time_reminderWindow": "{from}–{to} · každých {minutes} min",
-  "@time_reminderMinutesUnit": {"description": "Unit of the reminder interval selector."},
-  "@time_reminderWindow": {"description": "Time window and repeat interval of a reminder.", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}, "minutes": {"type": "int"}}},
+  "@time_reminderMinutesUnit": {
+    "description": "Unit of the reminder interval selector."
+  },
+  "@time_reminderWindow": {
+    "description": "Time window and repeat interval of a reminder.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "time_previousPeriod": "Předchozí období",
   "time_nextPeriod": "Následující období",
-  "@time_previousPeriod": {"description": "Previous day or week in time tracking."},
-  "@time_nextPeriod": {"description": "Next day or week in time tracking."},
+  "@time_previousPeriod": {
+    "description": "Previous day or week in time tracking."
+  },
+  "@time_nextPeriod": {
+    "description": "Next day or week in time tracking."
+  },
   "shell_modulesTitle": "Moduly",
   "@shell_modulesTitle": {
     "description": "Module launcher title."
@@ -3181,5 +3215,907 @@
   "settings_titleWeight": "Tloušťka nadpisů",
   "@settings_titleWeight": {
     "description": "Set the font weight of page and sheet titles."
+  },
+  "energy_moduleName": "Energie",
+  "@energy_moduleName": {
+    "description": "Name of the Energy module."
+  },
+  "energy_drawerSection": "Energie",
+  "@energy_drawerSection": {
+    "description": "Heading of the drawer section with the Energy pages."
+  },
+  "energy_tabRecord": "Záznam",
+  "@energy_tabRecord": {
+    "description": "Energy module page: the home with the last state and the actions."
+  },
+  "energy_tabDay": "Den",
+  "@energy_tabDay": {
+    "description": "Energy module page: the overview of one day."
+  },
+  "energy_tabHistory": "Historie",
+  "@energy_tabHistory": {
+    "description": "Energy module page: the month calendar of records."
+  },
+  "energy_recordTitle": "Energie",
+  "@energy_recordTitle": {
+    "description": "Title of the Energy record page."
+  },
+  "energy_lastCaption": "Naposledy · {time}",
+  "@energy_lastCaption": {
+    "description": "Caption of the last-state card with the time of the last entry.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_agoNow": "právě teď",
+  "@energy_agoNow": {
+    "description": "Time since the last entry, under a minute."
+  },
+  "energy_agoMinutes": "před {minutes} min",
+  "@energy_agoMinutes": {
+    "description": "Time since the last entry in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_agoHours": "před {hours} h",
+  "@energy_agoHours": {
+    "description": "Time since the last entry in hours.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_agoDays": "před {days} d",
+  "@energy_agoDays": {
+    "description": "Time since the last entry in days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_moodValue": "{mood} / 5",
+  "@energy_moodValue": {
+    "description": "The mood of the last entry out of five.",
+    "placeholders": {
+      "mood": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_moodLabel": "nálada",
+  "@energy_moodLabel": {
+    "description": "Caption under the mood value of the last-state card."
+  },
+  "energy_focusChip": "soustředění {focus} %",
+  "@energy_focusChip": {
+    "description": "Chip with the focus of the last entry.",
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_emptyCardTitle": "Zatím žádný záznam",
+  "@energy_emptyCardTitle": {
+    "description": "Title of the empty last-state card."
+  },
+  "energy_emptyCardBody": "Zapiš, jak se právě cítíš.",
+  "@energy_emptyCardBody": {
+    "description": "Body of the empty last-state card."
+  },
+  "energy_nextReminder": "Další připomínka v {time}",
+  "@energy_nextReminder": {
+    "description": "Record page row with the time of the next reminder.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_noNextReminder": "Dnes už žádná připomínka",
+  "@energy_noNextReminder": {
+    "description": "Record page row when no reminder is scheduled."
+  },
+  "energy_remindersOff": "Připomínky vypnuté",
+  "@energy_remindersOff": {
+    "description": "Record page row when reminders are switched off."
+  },
+  "energy_notificationsDenied": "Notifikace nejsou povolené v nastavení iPhonu",
+  "@energy_notificationsDenied": {
+    "description": "Hint shown when notifications are not permitted."
+  },
+  "energy_intervalEveryMinutes": "každých {minutes} min",
+  "@energy_intervalEveryMinutes": {
+    "description": "Reminder interval in minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_intervalEveryHour": "každou hodinu",
+  "@energy_intervalEveryHour": {
+    "description": "Reminder interval of one hour."
+  },
+  "energy_windowSummary": "{interval}, {from}–{to}",
+  "@energy_windowSummary": {
+    "description": "Reminder interval and active window on the record page.",
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_todayRow": "{count, plural, one{Dnes {count} záznam} few{Dnes {count} záznamy} other{Dnes {count} záznamů}} · Ø {average} %",
+  "@energy_todayRow": {
+    "description": "Record page row with today's entry count and average energy.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_todayRowEmpty": "Dnes zatím bez záznamu",
+  "@energy_todayRowEmpty": {
+    "description": "Record page row when today has no entries."
+  },
+  "energy_todaySleep": "spánek {length}",
+  "@energy_todaySleep": {
+    "description": "Sleep length in the today row.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_newEntry": "Nový záznam",
+  "@energy_newEntry": {
+    "description": "Primary button of the record page."
+  },
+  "energy_note": "Poznámka",
+  "@energy_note": {
+    "description": "Button and title of a standalone note."
+  },
+  "energy_goToSleep": "Jdu spát",
+  "@energy_goToSleep": {
+    "description": "Button that starts the night."
+  },
+  "energy_wakeUp": "Vstávám · ranní záznam",
+  "@energy_wakeUp": {
+    "description": "Primary button while asleep."
+  },
+  "energy_cancelSleep": "Zrušit spánek",
+  "@energy_cancelSleep": {
+    "description": "Button that removes the open sleep."
+  },
+  "energy_nightTitle": "Dobrou noc",
+  "@energy_nightTitle": {
+    "description": "Title of the night card."
+  },
+  "energy_nightBody": "Připomínky jsou ztišené do rána.",
+  "@energy_nightBody": {
+    "description": "Body of the night card."
+  },
+  "energy_asleepSince": "Spíš od",
+  "@energy_asleepSince": {
+    "description": "Label of the sleep start chip on the night card."
+  },
+  "energy_entryTitle": "Jak se teď cítíš?",
+  "@energy_entryTitle": {
+    "description": "Title of the entry sheet."
+  },
+  "energy_editTitle": "Upravit záznam",
+  "@energy_editTitle": {
+    "description": "Title of the edit sheets."
+  },
+  "energy_energy": "Energie",
+  "@energy_energy": {
+    "description": "Label of the energy slider."
+  },
+  "energy_energyMin": "0 · úplně bez energie",
+  "@energy_energyMin": {
+    "description": "Low end of the energy scale."
+  },
+  "energy_energyMax": "100 · plná energie",
+  "@energy_energyMax": {
+    "description": "High end of the energy scale."
+  },
+  "energy_mood": "Nálada",
+  "@energy_mood": {
+    "description": "Label of the mood scale."
+  },
+  "energy_moodMin": "1 · mizerná",
+  "@energy_moodMin": {
+    "description": "Low end of the mood scale."
+  },
+  "energy_moodMax": "5 · skvělá",
+  "@energy_moodMax": {
+    "description": "High end of the mood scale."
+  },
+  "energy_focus": "Soustředění",
+  "@energy_focus": {
+    "description": "Label of the focus slider."
+  },
+  "energy_optional": "nepovinné",
+  "@energy_optional": {
+    "description": "Marks an optional field."
+  },
+  "energy_focusMin": "0 · nesoustředím se",
+  "@energy_focusMin": {
+    "description": "Low end of the focus scale."
+  },
+  "energy_focusMax": "100 · plně soustředěný",
+  "@energy_focusMax": {
+    "description": "High end of the focus scale."
+  },
+  "energy_unset": "nevyplněno",
+  "@energy_unset": {
+    "description": "Shown on an empty optional slider."
+  },
+  "energy_clearValue": "Odebrat hodnotu",
+  "@energy_clearValue": {
+    "description": "Semantic label of the button that clears an optional value."
+  },
+  "energy_lastTick": "naposledy {value} %",
+  "@energy_lastTick": {
+    "description": "Hint above the energy slider with the previous value.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_percent": "{value} %",
+  "@energy_percent": {
+    "description": "A percentage value.",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_entryNoteHint": "Co se změnilo?",
+  "@energy_entryNoteHint": {
+    "description": "Placeholder of the note field of the entry sheet."
+  },
+  "energy_unchanged": "Beze změny",
+  "@energy_unchanged": {
+    "description": "Button that saves the last values again."
+  },
+  "energy_save": "Uložit",
+  "@energy_save": {
+    "description": "Save button of the entry sheet."
+  },
+  "energy_delete": "Smazat",
+  "@energy_delete": {
+    "description": "Delete button of the edit sheets."
+  },
+  "energy_morningTitle": "Dobré ráno",
+  "@energy_morningTitle": {
+    "description": "Title of the morning sheet."
+  },
+  "energy_sleepQuality": "Kvalita spánku",
+  "@energy_sleepQuality": {
+    "description": "Label of the sleep quality scale."
+  },
+  "energy_sleepQualityHint": "1 mizerně · 5 výborně",
+  "@energy_sleepQualityHint": {
+    "description": "Both ends of the sleep quality scale."
+  },
+  "energy_sleepQualityMin": "mizerně",
+  "@energy_sleepQualityMin": {
+    "description": "Low end of the sleep quality scale."
+  },
+  "energy_sleepQualityMax": "výborně",
+  "@energy_sleepQualityMax": {
+    "description": "High end of the sleep quality scale."
+  },
+  "energy_nightWakeups": "Vzbudil ses v noci",
+  "@energy_nightWakeups": {
+    "description": "Label of the night wake-ups stepper."
+  },
+  "energy_wakeupsValue": "{count}×",
+  "@energy_wakeupsValue": {
+    "description": "Number of night wake-ups.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_sleepAdd": "Doplnit",
+  "@energy_sleepAdd": {
+    "description": "Sleep start chip text when the start is unknown."
+  },
+  "energy_sleepStartChip": "Usnutí",
+  "@energy_sleepStartChip": {
+    "description": "Semantic label of the sleep start chip."
+  },
+  "energy_wakeChip": "Probuzení",
+  "@energy_wakeChip": {
+    "description": "Semantic label of the wake time chip."
+  },
+  "energy_durationHoursMinutes": "{hours} h {minutes} min",
+  "@energy_durationHoursMinutes": {
+    "description": "A duration in hours and minutes.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_durationMinutes": "{minutes} min",
+  "@energy_durationMinutes": {
+    "description": "A duration under an hour.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_morningNoteHint": "Jak se dnes cítíš?",
+  "@energy_morningNoteHint": {
+    "description": "Placeholder of the note field of the morning sheet."
+  },
+  "energy_saveMorning": "Uložit ráno",
+  "@energy_saveMorning": {
+    "description": "Save button of the morning sheet."
+  },
+  "energy_noteTitle": "Poznámka",
+  "@energy_noteTitle": {
+    "description": "Title of the note sheet."
+  },
+  "energy_noteHint": "Co máš na mysli?",
+  "@energy_noteHint": {
+    "description": "Placeholder of the note sheet field."
+  },
+  "energy_saveNote": "Uložit poznámku",
+  "@energy_saveNote": {
+    "description": "Save button of the note sheet."
+  },
+  "energy_sleepDialogTitle": "Jdeš spát?",
+  "@energy_sleepDialogTitle": {
+    "description": "Title of the sleep dialog."
+  },
+  "energy_sleepDialogBody": "Uložím čas usnutí a do rána ti nepřijde žádná připomínka.",
+  "@energy_sleepDialogBody": {
+    "description": "Body of the sleep dialog."
+  },
+  "energy_goodNight": "Dobrou noc",
+  "@energy_goodNight": {
+    "description": "Confirm button of the sleep dialog."
+  },
+  "energy_timeChip": "Čas {time}",
+  "@energy_timeChip": {
+    "description": "Semantic label of a time chip.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_errorFuture": "Čas nemůže být v budoucnu",
+  "@energy_errorFuture": {
+    "description": "Error when the recorded time is later than now."
+  },
+  "energy_errorSleepOrder": "Usnutí musí být před probuzením",
+  "@energy_errorSleepOrder": {
+    "description": "Error when the sleep start is not before the wake time."
+  },
+  "energy_errorMorningExists": "Ranní záznam pro tento den už existuje",
+  "@energy_errorMorningExists": {
+    "description": "Error when a second morning entry is saved for one day."
+  },
+  "energy_errorWindow": "Konec musí být po začátku",
+  "@energy_errorWindow": {
+    "description": "Error for an invalid reminder window."
+  },
+  "energy_entrySaved": "Záznam uložen",
+  "@energy_entrySaved": {
+    "description": "Snackbar after saving an entry."
+  },
+  "energy_noteSaved": "Poznámka uložena",
+  "@energy_noteSaved": {
+    "description": "Snackbar after saving a note."
+  },
+  "energy_entryDeleted": "Záznam smazán",
+  "@energy_entryDeleted": {
+    "description": "Snackbar after deleting an entry."
+  },
+  "energy_undo": "Zpět",
+  "@energy_undo": {
+    "description": "Undo action of the delete snackbar."
+  },
+  "energy_deleteTitle": "Smazat záznam?",
+  "@energy_deleteTitle": {
+    "description": "Title of the delete confirmation."
+  },
+  "energy_deleteBody": "Záznam se smaže i s jeho štítky.",
+  "@energy_deleteBody": {
+    "description": "Body of the delete confirmation."
+  },
+  "energy_deleteMorningBody": "Smaže se i s ním spojený spánek.",
+  "@energy_deleteMorningBody": {
+    "description": "Body of the delete confirmation of a morning entry."
+  },
+  "energy_tagsRow": "Štítky",
+  "@energy_tagsRow": {
+    "description": "Label of the tag row."
+  },
+  "energy_tagsRowEmpty": "Štítky · nepovinné",
+  "@energy_tagsRowEmpty": {
+    "description": "Tag row text when no tag is selected."
+  },
+  "energy_tagsMore": "+{count}",
+  "@energy_tagsMore": {
+    "description": "Chip with the number of tags that do not fit in the tag row.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_tagPickerTitle": "Štítky",
+  "@energy_tagPickerTitle": {
+    "description": "Title of the tag picker."
+  },
+  "energy_tagPickerDone": "Hotovo · {count}",
+  "@energy_tagPickerDone": {
+    "description": "Button of the tag picker with the number of selected tags.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_groupFood": "Jídlo a pití",
+  "@energy_groupFood": {
+    "description": "Tag group caption."
+  },
+  "energy_groupMovement": "Pohyb",
+  "@energy_groupMovement": {
+    "description": "Tag group caption."
+  },
+  "energy_groupBody": "Tělo",
+  "@energy_groupBody": {
+    "description": "Tag group caption."
+  },
+  "energy_groupWork": "Práce a lidi",
+  "@energy_groupWork": {
+    "description": "Tag group caption."
+  },
+  "energy_groupLeisure": "Volno",
+  "@energy_groupLeisure": {
+    "description": "Tag group caption."
+  },
+  "energy_tagCoffee": "Káva",
+  "@energy_tagCoffee": {
+    "description": "Tag label."
+  },
+  "energy_tagTea": "Čaj",
+  "@energy_tagTea": {
+    "description": "Tag label."
+  },
+  "energy_tagEnergyDrink": "Energetický nápoj",
+  "@energy_tagEnergyDrink": {
+    "description": "Tag label."
+  },
+  "energy_tagMeal": "Jídlo",
+  "@energy_tagMeal": {
+    "description": "Tag label."
+  },
+  "energy_tagSnack": "Svačina",
+  "@energy_tagSnack": {
+    "description": "Tag label."
+  },
+  "energy_tagSweets": "Sladké",
+  "@energy_tagSweets": {
+    "description": "Tag label."
+  },
+  "energy_tagWater": "Voda",
+  "@energy_tagWater": {
+    "description": "Tag label."
+  },
+  "energy_tagAlcohol": "Alkohol",
+  "@energy_tagAlcohol": {
+    "description": "Tag label."
+  },
+  "energy_tagFitness": "Fitness",
+  "@energy_tagFitness": {
+    "description": "Tag label."
+  },
+  "energy_tagSport": "Sport",
+  "@energy_tagSport": {
+    "description": "Tag label."
+  },
+  "energy_tagDance": "Tanec",
+  "@energy_tagDance": {
+    "description": "Tag label."
+  },
+  "energy_tagWalk": "Procházka / venku",
+  "@energy_tagWalk": {
+    "description": "Tag label."
+  },
+  "energy_tagNap": "Šlofík",
+  "@energy_tagNap": {
+    "description": "Tag label."
+  },
+  "energy_tagPain": "Bolest / nemoc",
+  "@energy_tagPain": {
+    "description": "Tag label."
+  },
+  "energy_tagRest": "Odpočinek",
+  "@energy_tagRest": {
+    "description": "Tag label."
+  },
+  "energy_tagDeepWork": "Soustředěná práce",
+  "@energy_tagDeepWork": {
+    "description": "Tag label."
+  },
+  "energy_tagMeeting": "Schůzka",
+  "@energy_tagMeeting": {
+    "description": "Tag label."
+  },
+  "energy_tagFriends": "Setkání s přáteli",
+  "@energy_tagFriends": {
+    "description": "Tag label."
+  },
+  "energy_tagStress": "Stres",
+  "@energy_tagStress": {
+    "description": "Tag label."
+  },
+  "energy_tagTv": "TV",
+  "@energy_tagTv": {
+    "description": "Tag label."
+  },
+  "energy_tagPcGames": "Hry na PC",
+  "@energy_tagPcGames": {
+    "description": "Tag label."
+  },
+  "energy_tagPhone": "Mobil / sociální sítě",
+  "@energy_tagPhone": {
+    "description": "Tag label."
+  },
+  "energy_dayToday": "Dnes",
+  "@energy_dayToday": {
+    "description": "Day page title for today."
+  },
+  "energy_prevDay": "Předchozí den",
+  "@energy_prevDay": {
+    "description": "Semantic label of the previous day button."
+  },
+  "energy_nextDay": "Další den",
+  "@energy_nextDay": {
+    "description": "Semantic label of the next day button."
+  },
+  "energy_addEntry": "Přidat záznam",
+  "@energy_addEntry": {
+    "description": "Add action of the day page and its empty state."
+  },
+  "energy_summaryEntries": "{count, plural, one{záznam} few{záznamy} other{záznamů}}",
+  "@energy_summaryEntries": {
+    "description": "Caption under the entry count tile: the noun only (the English text starts with a space that the UI trims, so the placeholder check sees only the count).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_summaryAverage": "Ø energie",
+  "@energy_summaryAverage": {
+    "description": "Caption of the average energy tile."
+  },
+  "energy_summaryMaxMin": "max / min",
+  "@energy_summaryMaxMin": {
+    "description": "Caption of the highest and lowest energy tile."
+  },
+  "energy_summaryMood": "Ø nálada",
+  "@energy_summaryMood": {
+    "description": "Caption of the average mood tile."
+  },
+  "energy_sleepLine": "{length} spánku · kvalita {quality} · {wakeups}× vzhůru",
+  "@energy_sleepLine": {
+    "description": "Sleep summary line of the day page.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "quality": {
+        "type": "int"
+      },
+      "wakeups": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_sleepLineUnknown": "Spánek · kvalita {quality} · {wakeups}× vzhůru",
+  "@energy_sleepLineUnknown": {
+    "description": "Sleep summary line when the start is unknown.",
+    "placeholders": {
+      "quality": {
+        "type": "int"
+      },
+      "wakeups": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_legendEnergy": "Energie",
+  "@energy_legendEnergy": {
+    "description": "Chart legend."
+  },
+  "energy_legendMood": "Nálada",
+  "@energy_legendMood": {
+    "description": "Chart legend."
+  },
+  "energy_legendMeeting": "Schůzka",
+  "@energy_legendMeeting": {
+    "description": "Chart legend."
+  },
+  "energy_legendNote": "Poznámka",
+  "@energy_legendNote": {
+    "description": "Chart legend."
+  },
+  "energy_fewEntriesHint": "{count, plural, one{{count} záznam nemusí vystihnout celý den.} few{{count} záznamy nemusí vystihnout celý den.} other{{count} záznamů nemusí vystihnout celý den.}}",
+  "@energy_fewEntriesHint": {
+    "description": "Hint under the chart when the day has fewer than four entries.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_dayEmptyTitle": "Tento den nemá záznamy",
+  "@energy_dayEmptyTitle": {
+    "description": "Title of the empty day state."
+  },
+  "energy_dayEmptyBody": "Přidej záznam, ať je z čeho kreslit.",
+  "@energy_dayEmptyBody": {
+    "description": "Body of the empty day state."
+  },
+  "energy_chartPoint": "{time}, energie {energy} %, nálada {mood}",
+  "@energy_chartPoint": {
+    "description": "Semantic label of a chart point.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "energy": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_chartNoteMarker": "{time}, poznámka",
+  "@energy_chartNoteMarker": {
+    "description": "Semantic label of a chart note marker.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_chartMeeting": "Schůzka {from}–{to}",
+  "@energy_chartMeeting": {
+    "description": "Semantic label of a chart meeting band.",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_popoverValues": "energie {energy} %, nálada {mood}",
+  "@energy_popoverValues": {
+    "description": "Values line of the chart popover.",
+    "placeholders": {
+      "energy": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_entryMeta": "energie {energy} %",
+  "@energy_entryMeta": {
+    "description": "Energy in an entry list row.",
+    "placeholders": {
+      "energy": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_entryMoodMeta": "nálada {mood}",
+  "@energy_entryMoodMeta": {
+    "description": "Mood in an entry list row.",
+    "placeholders": {
+      "mood": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_entryFocusMeta": "soustředění {focus} %",
+  "@energy_entryFocusMeta": {
+    "description": "Focus in an entry list row.",
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_entryKindNote": "Poznámka",
+  "@energy_entryKindNote": {
+    "description": "Entry list row kind label of a note."
+  },
+  "energy_entryKindMorning": "Ráno",
+  "@energy_entryKindMorning": {
+    "description": "Entry list row kind label of a morning entry."
+  },
+  "energy_historyPrevMonth": "Předchozí měsíc",
+  "@energy_historyPrevMonth": {
+    "description": "Semantic label of the previous month button."
+  },
+  "energy_historyNextMonth": "Další měsíc",
+  "@energy_historyNextMonth": {
+    "description": "Semantic label of the next month button."
+  },
+  "energy_historyDayRow": "{date} · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø {average} % · nálada {mood}",
+  "@energy_historyDayRow": {
+    "description": "Row under the history grid with the selected day.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_historyDayEmpty": "{date} · bez záznamů",
+  "@energy_historyDayEmpty": {
+    "description": "Row under the history grid for a day without entries.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_settingsReminders": "Energie · připomínky",
+  "@energy_settingsReminders": {
+    "description": "Settings group title."
+  },
+  "energy_settingsData": "Energie · data",
+  "@energy_settingsData": {
+    "description": "Settings group title."
+  },
+  "energy_settingsRemindersRow": "Připomínky",
+  "@energy_settingsRemindersRow": {
+    "description": "Settings row: reminders switch."
+  },
+  "energy_settingsWindow": "Aktivní okno",
+  "@energy_settingsWindow": {
+    "description": "Settings row: the reminder window."
+  },
+  "energy_settingsWindowStart": "Začátek okna",
+  "@energy_settingsWindowStart": {
+    "description": "Title of the window start time picker."
+  },
+  "energy_settingsWindowEnd": "Konec okna",
+  "@energy_settingsWindowEnd": {
+    "description": "Title of the window end time picker."
+  },
+  "energy_settingsInterval": "Interval",
+  "@energy_settingsInterval": {
+    "description": "Settings row: the reminder interval."
+  },
+  "energy_interval30": "30 min",
+  "@energy_interval30": {
+    "description": "Reminder interval option."
+  },
+  "energy_interval45": "45 min",
+  "@energy_interval45": {
+    "description": "Reminder interval option."
+  },
+  "energy_interval60": "1 h",
+  "@energy_interval60": {
+    "description": "Reminder interval option."
+  },
+  "energy_interval90": "1,5 h",
+  "@energy_interval90": {
+    "description": "Reminder interval option."
+  },
+  "energy_interval120": "2 h",
+  "@energy_interval120": {
+    "description": "Reminder interval option."
+  },
+  "energy_settingsMeetings": "Nerušit při schůzkách",
+  "@energy_settingsMeetings": {
+    "description": "Settings row: skip reminders during meetings."
+  },
+  "energy_settingsMeetingsSub": "události z Kalendáře s časem",
+  "@energy_settingsMeetingsSub": {
+    "description": "Subtitle of the skip meetings row."
+  },
+  "energy_settingsSound": "Zvuk připomínky",
+  "@energy_settingsSound": {
+    "description": "Settings row: the reminder sound."
+  },
+  "energy_soundName": "Kapka",
+  "@energy_soundName": {
+    "description": "Name of the bundled reminder sound."
+  },
+  "energy_settingsExport": "Exportovat do CSV",
+  "@energy_settingsExport": {
+    "description": "Settings row: CSV export."
+  },
+  "energy_exportEmpty": "Zatím nejsou žádné záznamy",
+  "@energy_exportEmpty": {
+    "description": "Snackbar when there is nothing to export."
+  },
+  "energy_exportFailed": "Export se nepodařil",
+  "@energy_exportFailed": {
+    "description": "Snackbar when the CSV export fails."
+  },
+  "energy_notificationTitle": "Jak se teď cítíš?",
+  "@energy_notificationTitle": {
+    "description": "Title of the reminder notification."
+  },
+  "energy_notificationBody": "Naposledy {energy} % ({time}). Co se změnilo?",
+  "@energy_notificationBody": {
+    "description": "Body of the reminder notification.",
+    "placeholders": {
+      "energy": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_notificationMorningTitle": "Dobré ráno",
+  "@energy_notificationMorningTitle": {
+    "description": "Title of the morning reminder notification."
+  },
+  "energy_notificationMorningBody": "Jak ses vyspal? Přidej ranní záznam.",
+  "@energy_notificationMorningBody": {
+    "description": "Body of the morning reminder notification."
+  },
+  "energy_actionUnchanged": "Beze změny",
+  "@energy_actionUnchanged": {
+    "description": "Notification action that saves the last values."
+  },
+  "energy_actionWrite": "Zapsat",
+  "@energy_actionWrite": {
+    "description": "Notification action that opens the entry form."
   }
 }

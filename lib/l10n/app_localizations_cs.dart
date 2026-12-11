@@ -2409,4 +2409,626 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settings_titleWeight => 'Tloušťka nadpisů';
+
+  @override
+  String get energy_moduleName => 'Energie';
+
+  @override
+  String get energy_drawerSection => 'Energie';
+
+  @override
+  String get energy_tabRecord => 'Záznam';
+
+  @override
+  String get energy_tabDay => 'Den';
+
+  @override
+  String get energy_tabHistory => 'Historie';
+
+  @override
+  String get energy_recordTitle => 'Energie';
+
+  @override
+  String energy_lastCaption(String time) {
+    return 'Naposledy · $time';
+  }
+
+  @override
+  String get energy_agoNow => 'právě teď';
+
+  @override
+  String energy_agoMinutes(int minutes) {
+    return 'před $minutes min';
+  }
+
+  @override
+  String energy_agoHours(int hours) {
+    return 'před $hours h';
+  }
+
+  @override
+  String energy_agoDays(int days) {
+    return 'před $days d';
+  }
+
+  @override
+  String energy_moodValue(int mood) {
+    return '$mood / 5';
+  }
+
+  @override
+  String get energy_moodLabel => 'nálada';
+
+  @override
+  String energy_focusChip(int focus) {
+    return 'soustředění $focus %';
+  }
+
+  @override
+  String get energy_emptyCardTitle => 'Zatím žádný záznam';
+
+  @override
+  String get energy_emptyCardBody => 'Zapiš, jak se právě cítíš.';
+
+  @override
+  String energy_nextReminder(String time) {
+    return 'Další připomínka v $time';
+  }
+
+  @override
+  String get energy_noNextReminder => 'Dnes už žádná připomínka';
+
+  @override
+  String get energy_remindersOff => 'Připomínky vypnuté';
+
+  @override
+  String get energy_notificationsDenied =>
+      'Notifikace nejsou povolené v nastavení iPhonu';
+
+  @override
+  String energy_intervalEveryMinutes(int minutes) {
+    return 'každých $minutes min';
+  }
+
+  @override
+  String get energy_intervalEveryHour => 'každou hodinu';
+
+  @override
+  String energy_windowSummary(String interval, String from, String to) {
+    return '$interval, $from–$to';
+  }
+
+  @override
+  String energy_todayRow(int count, int average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dnes $count záznamů',
+      few: 'Dnes $count záznamy',
+      one: 'Dnes $count záznam',
+    );
+    return '$_temp0 · Ø $average %';
+  }
+
+  @override
+  String get energy_todayRowEmpty => 'Dnes zatím bez záznamu';
+
+  @override
+  String energy_todaySleep(String length) {
+    return 'spánek $length';
+  }
+
+  @override
+  String get energy_newEntry => 'Nový záznam';
+
+  @override
+  String get energy_note => 'Poznámka';
+
+  @override
+  String get energy_goToSleep => 'Jdu spát';
+
+  @override
+  String get energy_wakeUp => 'Vstávám · ranní záznam';
+
+  @override
+  String get energy_cancelSleep => 'Zrušit spánek';
+
+  @override
+  String get energy_nightTitle => 'Dobrou noc';
+
+  @override
+  String get energy_nightBody => 'Připomínky jsou ztišené do rána.';
+
+  @override
+  String get energy_asleepSince => 'Spíš od';
+
+  @override
+  String get energy_entryTitle => 'Jak se teď cítíš?';
+
+  @override
+  String get energy_editTitle => 'Upravit záznam';
+
+  @override
+  String get energy_energy => 'Energie';
+
+  @override
+  String get energy_energyMin => '0 · úplně bez energie';
+
+  @override
+  String get energy_energyMax => '100 · plná energie';
+
+  @override
+  String get energy_mood => 'Nálada';
+
+  @override
+  String get energy_moodMin => '1 · mizerná';
+
+  @override
+  String get energy_moodMax => '5 · skvělá';
+
+  @override
+  String get energy_focus => 'Soustředění';
+
+  @override
+  String get energy_optional => 'nepovinné';
+
+  @override
+  String get energy_focusMin => '0 · nesoustředím se';
+
+  @override
+  String get energy_focusMax => '100 · plně soustředěný';
+
+  @override
+  String get energy_unset => 'nevyplněno';
+
+  @override
+  String get energy_clearValue => 'Odebrat hodnotu';
+
+  @override
+  String energy_lastTick(int value) {
+    return 'naposledy $value %';
+  }
+
+  @override
+  String energy_percent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String get energy_entryNoteHint => 'Co se změnilo?';
+
+  @override
+  String get energy_unchanged => 'Beze změny';
+
+  @override
+  String get energy_save => 'Uložit';
+
+  @override
+  String get energy_delete => 'Smazat';
+
+  @override
+  String get energy_morningTitle => 'Dobré ráno';
+
+  @override
+  String get energy_sleepQuality => 'Kvalita spánku';
+
+  @override
+  String get energy_sleepQualityHint => '1 mizerně · 5 výborně';
+
+  @override
+  String get energy_sleepQualityMin => 'mizerně';
+
+  @override
+  String get energy_sleepQualityMax => 'výborně';
+
+  @override
+  String get energy_nightWakeups => 'Vzbudil ses v noci';
+
+  @override
+  String energy_wakeupsValue(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get energy_sleepAdd => 'Doplnit';
+
+  @override
+  String get energy_sleepStartChip => 'Usnutí';
+
+  @override
+  String get energy_wakeChip => 'Probuzení';
+
+  @override
+  String energy_durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String energy_durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get energy_morningNoteHint => 'Jak se dnes cítíš?';
+
+  @override
+  String get energy_saveMorning => 'Uložit ráno';
+
+  @override
+  String get energy_noteTitle => 'Poznámka';
+
+  @override
+  String get energy_noteHint => 'Co máš na mysli?';
+
+  @override
+  String get energy_saveNote => 'Uložit poznámku';
+
+  @override
+  String get energy_sleepDialogTitle => 'Jdeš spát?';
+
+  @override
+  String get energy_sleepDialogBody =>
+      'Uložím čas usnutí a do rána ti nepřijde žádná připomínka.';
+
+  @override
+  String get energy_goodNight => 'Dobrou noc';
+
+  @override
+  String energy_timeChip(String time) {
+    return 'Čas $time';
+  }
+
+  @override
+  String get energy_errorFuture => 'Čas nemůže být v budoucnu';
+
+  @override
+  String get energy_errorSleepOrder => 'Usnutí musí být před probuzením';
+
+  @override
+  String get energy_errorMorningExists =>
+      'Ranní záznam pro tento den už existuje';
+
+  @override
+  String get energy_errorWindow => 'Konec musí být po začátku';
+
+  @override
+  String get energy_entrySaved => 'Záznam uložen';
+
+  @override
+  String get energy_noteSaved => 'Poznámka uložena';
+
+  @override
+  String get energy_entryDeleted => 'Záznam smazán';
+
+  @override
+  String get energy_undo => 'Zpět';
+
+  @override
+  String get energy_deleteTitle => 'Smazat záznam?';
+
+  @override
+  String get energy_deleteBody => 'Záznam se smaže i s jeho štítky.';
+
+  @override
+  String get energy_deleteMorningBody => 'Smaže se i s ním spojený spánek.';
+
+  @override
+  String get energy_tagsRow => 'Štítky';
+
+  @override
+  String get energy_tagsRowEmpty => 'Štítky · nepovinné';
+
+  @override
+  String energy_tagsMore(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get energy_tagPickerTitle => 'Štítky';
+
+  @override
+  String energy_tagPickerDone(int count) {
+    return 'Hotovo · $count';
+  }
+
+  @override
+  String get energy_groupFood => 'Jídlo a pití';
+
+  @override
+  String get energy_groupMovement => 'Pohyb';
+
+  @override
+  String get energy_groupBody => 'Tělo';
+
+  @override
+  String get energy_groupWork => 'Práce a lidi';
+
+  @override
+  String get energy_groupLeisure => 'Volno';
+
+  @override
+  String get energy_tagCoffee => 'Káva';
+
+  @override
+  String get energy_tagTea => 'Čaj';
+
+  @override
+  String get energy_tagEnergyDrink => 'Energetický nápoj';
+
+  @override
+  String get energy_tagMeal => 'Jídlo';
+
+  @override
+  String get energy_tagSnack => 'Svačina';
+
+  @override
+  String get energy_tagSweets => 'Sladké';
+
+  @override
+  String get energy_tagWater => 'Voda';
+
+  @override
+  String get energy_tagAlcohol => 'Alkohol';
+
+  @override
+  String get energy_tagFitness => 'Fitness';
+
+  @override
+  String get energy_tagSport => 'Sport';
+
+  @override
+  String get energy_tagDance => 'Tanec';
+
+  @override
+  String get energy_tagWalk => 'Procházka / venku';
+
+  @override
+  String get energy_tagNap => 'Šlofík';
+
+  @override
+  String get energy_tagPain => 'Bolest / nemoc';
+
+  @override
+  String get energy_tagRest => 'Odpočinek';
+
+  @override
+  String get energy_tagDeepWork => 'Soustředěná práce';
+
+  @override
+  String get energy_tagMeeting => 'Schůzka';
+
+  @override
+  String get energy_tagFriends => 'Setkání s přáteli';
+
+  @override
+  String get energy_tagStress => 'Stres';
+
+  @override
+  String get energy_tagTv => 'TV';
+
+  @override
+  String get energy_tagPcGames => 'Hry na PC';
+
+  @override
+  String get energy_tagPhone => 'Mobil / sociální sítě';
+
+  @override
+  String get energy_dayToday => 'Dnes';
+
+  @override
+  String get energy_prevDay => 'Předchozí den';
+
+  @override
+  String get energy_nextDay => 'Další den';
+
+  @override
+  String get energy_addEntry => 'Přidat záznam';
+
+  @override
+  String energy_summaryEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'záznamů',
+      few: 'záznamy',
+      one: 'záznam',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get energy_summaryAverage => 'Ø energie';
+
+  @override
+  String get energy_summaryMaxMin => 'max / min';
+
+  @override
+  String get energy_summaryMood => 'Ø nálada';
+
+  @override
+  String energy_sleepLine(String length, int quality, int wakeups) {
+    return '$length spánku · kvalita $quality · $wakeups× vzhůru';
+  }
+
+  @override
+  String energy_sleepLineUnknown(int quality, int wakeups) {
+    return 'Spánek · kvalita $quality · $wakeups× vzhůru';
+  }
+
+  @override
+  String get energy_legendEnergy => 'Energie';
+
+  @override
+  String get energy_legendMood => 'Nálada';
+
+  @override
+  String get energy_legendMeeting => 'Schůzka';
+
+  @override
+  String get energy_legendNote => 'Poznámka';
+
+  @override
+  String energy_fewEntriesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamů nemusí vystihnout celý den.',
+      few: '$count záznamy nemusí vystihnout celý den.',
+      one: '$count záznam nemusí vystihnout celý den.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get energy_dayEmptyTitle => 'Tento den nemá záznamy';
+
+  @override
+  String get energy_dayEmptyBody => 'Přidej záznam, ať je z čeho kreslit.';
+
+  @override
+  String energy_chartPoint(String time, int energy, int mood) {
+    return '$time, energie $energy %, nálada $mood';
+  }
+
+  @override
+  String energy_chartNoteMarker(String time) {
+    return '$time, poznámka';
+  }
+
+  @override
+  String energy_chartMeeting(String from, String to) {
+    return 'Schůzka $from–$to';
+  }
+
+  @override
+  String energy_popoverValues(int energy, int mood) {
+    return 'energie $energy %, nálada $mood';
+  }
+
+  @override
+  String energy_entryMeta(int energy) {
+    return 'energie $energy %';
+  }
+
+  @override
+  String energy_entryMoodMeta(int mood) {
+    return 'nálada $mood';
+  }
+
+  @override
+  String energy_entryFocusMeta(int focus) {
+    return 'soustředění $focus %';
+  }
+
+  @override
+  String get energy_entryKindNote => 'Poznámka';
+
+  @override
+  String get energy_entryKindMorning => 'Ráno';
+
+  @override
+  String get energy_historyPrevMonth => 'Předchozí měsíc';
+
+  @override
+  String get energy_historyNextMonth => 'Další měsíc';
+
+  @override
+  String energy_historyDayRow(
+    String date,
+    int count,
+    int average,
+    String mood,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamů',
+      few: '$count záznamy',
+      one: '$count záznam',
+    );
+    return '$date · $_temp0 · Ø $average % · nálada $mood';
+  }
+
+  @override
+  String energy_historyDayEmpty(String date) {
+    return '$date · bez záznamů';
+  }
+
+  @override
+  String get energy_settingsReminders => 'Energie · připomínky';
+
+  @override
+  String get energy_settingsData => 'Energie · data';
+
+  @override
+  String get energy_settingsRemindersRow => 'Připomínky';
+
+  @override
+  String get energy_settingsWindow => 'Aktivní okno';
+
+  @override
+  String get energy_settingsWindowStart => 'Začátek okna';
+
+  @override
+  String get energy_settingsWindowEnd => 'Konec okna';
+
+  @override
+  String get energy_settingsInterval => 'Interval';
+
+  @override
+  String get energy_interval30 => '30 min';
+
+  @override
+  String get energy_interval45 => '45 min';
+
+  @override
+  String get energy_interval60 => '1 h';
+
+  @override
+  String get energy_interval90 => '1,5 h';
+
+  @override
+  String get energy_interval120 => '2 h';
+
+  @override
+  String get energy_settingsMeetings => 'Nerušit při schůzkách';
+
+  @override
+  String get energy_settingsMeetingsSub => 'události z Kalendáře s časem';
+
+  @override
+  String get energy_settingsSound => 'Zvuk připomínky';
+
+  @override
+  String get energy_soundName => 'Kapka';
+
+  @override
+  String get energy_settingsExport => 'Exportovat do CSV';
+
+  @override
+  String get energy_exportEmpty => 'Zatím nejsou žádné záznamy';
+
+  @override
+  String get energy_exportFailed => 'Export se nepodařil';
+
+  @override
+  String get energy_notificationTitle => 'Jak se teď cítíš?';
+
+  @override
+  String energy_notificationBody(int energy, String time) {
+    return 'Naposledy $energy % ($time). Co se změnilo?';
+  }
+
+  @override
+  String get energy_notificationMorningTitle => 'Dobré ráno';
+
+  @override
+  String get energy_notificationMorningBody =>
+      'Jak ses vyspal? Přidej ranní záznam.';
+
+  @override
+  String get energy_actionUnchanged => 'Beze změny';
+
+  @override
+  String get energy_actionWrite => 'Zapsat';
 }

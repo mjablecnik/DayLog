@@ -2648,7 +2648,7 @@ abstract class AppLocalizations {
   /// **'Konec musí být po začátku.'**
   String get time_errorEndBeforeStart;
 
-  /// No description provided for @time_errorOverlapEdit.
+  /// Action in the overlap message that opens the conflicting entry for editing.
   ///
   /// In cs, this message translates to:
   /// **'Upravit ten záznam'**
@@ -3810,6 +3810,1044 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Tloušťka nadpisů'**
   String get settings_titleWeight;
+
+  /// Name of the Energy module.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie'**
+  String get energy_moduleName;
+
+  /// Heading of the drawer section with the Energy pages.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie'**
+  String get energy_drawerSection;
+
+  /// Energy module page: the home with the last state and the actions.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznam'**
+  String get energy_tabRecord;
+
+  /// Energy module page: the overview of one day.
+  ///
+  /// In cs, this message translates to:
+  /// **'Den'**
+  String get energy_tabDay;
+
+  /// Energy module page: the month calendar of records.
+  ///
+  /// In cs, this message translates to:
+  /// **'Historie'**
+  String get energy_tabHistory;
+
+  /// Title of the Energy record page.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie'**
+  String get energy_recordTitle;
+
+  /// Caption of the last-state card with the time of the last entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Naposledy · {time}'**
+  String energy_lastCaption(String time);
+
+  /// Time since the last entry, under a minute.
+  ///
+  /// In cs, this message translates to:
+  /// **'právě teď'**
+  String get energy_agoNow;
+
+  /// Time since the last entry in minutes.
+  ///
+  /// In cs, this message translates to:
+  /// **'před {minutes} min'**
+  String energy_agoMinutes(int minutes);
+
+  /// Time since the last entry in hours.
+  ///
+  /// In cs, this message translates to:
+  /// **'před {hours} h'**
+  String energy_agoHours(int hours);
+
+  /// Time since the last entry in days.
+  ///
+  /// In cs, this message translates to:
+  /// **'před {days} d'**
+  String energy_agoDays(int days);
+
+  /// The mood of the last entry out of five.
+  ///
+  /// In cs, this message translates to:
+  /// **'{mood} / 5'**
+  String energy_moodValue(int mood);
+
+  /// Caption under the mood value of the last-state card.
+  ///
+  /// In cs, this message translates to:
+  /// **'nálada'**
+  String get energy_moodLabel;
+
+  /// Chip with the focus of the last entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'soustředění {focus} %'**
+  String energy_focusChip(int focus);
+
+  /// Title of the empty last-state card.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zatím žádný záznam'**
+  String get energy_emptyCardTitle;
+
+  /// Body of the empty last-state card.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zapiš, jak se právě cítíš.'**
+  String get energy_emptyCardBody;
+
+  /// Record page row with the time of the next reminder.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další připomínka v {time}'**
+  String energy_nextReminder(String time);
+
+  /// Record page row when no reminder is scheduled.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dnes už žádná připomínka'**
+  String get energy_noNextReminder;
+
+  /// Record page row when reminders are switched off.
+  ///
+  /// In cs, this message translates to:
+  /// **'Připomínky vypnuté'**
+  String get energy_remindersOff;
+
+  /// Hint shown when notifications are not permitted.
+  ///
+  /// In cs, this message translates to:
+  /// **'Notifikace nejsou povolené v nastavení iPhonu'**
+  String get energy_notificationsDenied;
+
+  /// Reminder interval in minutes.
+  ///
+  /// In cs, this message translates to:
+  /// **'každých {minutes} min'**
+  String energy_intervalEveryMinutes(int minutes);
+
+  /// Reminder interval of one hour.
+  ///
+  /// In cs, this message translates to:
+  /// **'každou hodinu'**
+  String get energy_intervalEveryHour;
+
+  /// Reminder interval and active window on the record page.
+  ///
+  /// In cs, this message translates to:
+  /// **'{interval}, {from}–{to}'**
+  String energy_windowSummary(String interval, String from, String to);
+
+  /// Record page row with today's entry count and average energy.
+  ///
+  /// In cs, this message translates to:
+  /// **'{count, plural, one{Dnes {count} záznam} few{Dnes {count} záznamy} other{Dnes {count} záznamů}} · Ø {average} %'**
+  String energy_todayRow(int count, int average);
+
+  /// Record page row when today has no entries.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dnes zatím bez záznamu'**
+  String get energy_todayRowEmpty;
+
+  /// Sleep length in the today row.
+  ///
+  /// In cs, this message translates to:
+  /// **'spánek {length}'**
+  String energy_todaySleep(String length);
+
+  /// Primary button of the record page.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nový záznam'**
+  String get energy_newEntry;
+
+  /// Button and title of a standalone note.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka'**
+  String get energy_note;
+
+  /// Button that starts the night.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jdu spát'**
+  String get energy_goToSleep;
+
+  /// Primary button while asleep.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vstávám · ranní záznam'**
+  String get energy_wakeUp;
+
+  /// Button that removes the open sleep.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zrušit spánek'**
+  String get energy_cancelSleep;
+
+  /// Title of the night card.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dobrou noc'**
+  String get energy_nightTitle;
+
+  /// Body of the night card.
+  ///
+  /// In cs, this message translates to:
+  /// **'Připomínky jsou ztišené do rána.'**
+  String get energy_nightBody;
+
+  /// Label of the sleep start chip on the night card.
+  ///
+  /// In cs, this message translates to:
+  /// **'Spíš od'**
+  String get energy_asleepSince;
+
+  /// Title of the entry sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak se teď cítíš?'**
+  String get energy_entryTitle;
+
+  /// Title of the edit sheets.
+  ///
+  /// In cs, this message translates to:
+  /// **'Upravit záznam'**
+  String get energy_editTitle;
+
+  /// Label of the energy slider.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie'**
+  String get energy_energy;
+
+  /// Low end of the energy scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'0 · úplně bez energie'**
+  String get energy_energyMin;
+
+  /// High end of the energy scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'100 · plná energie'**
+  String get energy_energyMax;
+
+  /// Label of the mood scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nálada'**
+  String get energy_mood;
+
+  /// Low end of the mood scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'1 · mizerná'**
+  String get energy_moodMin;
+
+  /// High end of the mood scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'5 · skvělá'**
+  String get energy_moodMax;
+
+  /// Label of the focus slider.
+  ///
+  /// In cs, this message translates to:
+  /// **'Soustředění'**
+  String get energy_focus;
+
+  /// Marks an optional field.
+  ///
+  /// In cs, this message translates to:
+  /// **'nepovinné'**
+  String get energy_optional;
+
+  /// Low end of the focus scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'0 · nesoustředím se'**
+  String get energy_focusMin;
+
+  /// High end of the focus scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'100 · plně soustředěný'**
+  String get energy_focusMax;
+
+  /// Shown on an empty optional slider.
+  ///
+  /// In cs, this message translates to:
+  /// **'nevyplněno'**
+  String get energy_unset;
+
+  /// Semantic label of the button that clears an optional value.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odebrat hodnotu'**
+  String get energy_clearValue;
+
+  /// Hint above the energy slider with the previous value.
+  ///
+  /// In cs, this message translates to:
+  /// **'naposledy {value} %'**
+  String energy_lastTick(int value);
+
+  /// A percentage value.
+  ///
+  /// In cs, this message translates to:
+  /// **'{value} %'**
+  String energy_percent(int value);
+
+  /// Placeholder of the note field of the entry sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co se změnilo?'**
+  String get energy_entryNoteHint;
+
+  /// Button that saves the last values again.
+  ///
+  /// In cs, this message translates to:
+  /// **'Beze změny'**
+  String get energy_unchanged;
+
+  /// Save button of the entry sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Uložit'**
+  String get energy_save;
+
+  /// Delete button of the edit sheets.
+  ///
+  /// In cs, this message translates to:
+  /// **'Smazat'**
+  String get energy_delete;
+
+  /// Title of the morning sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dobré ráno'**
+  String get energy_morningTitle;
+
+  /// Label of the sleep quality scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kvalita spánku'**
+  String get energy_sleepQuality;
+
+  /// Both ends of the sleep quality scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'1 mizerně · 5 výborně'**
+  String get energy_sleepQualityHint;
+
+  /// Low end of the sleep quality scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'mizerně'**
+  String get energy_sleepQualityMin;
+
+  /// High end of the sleep quality scale.
+  ///
+  /// In cs, this message translates to:
+  /// **'výborně'**
+  String get energy_sleepQualityMax;
+
+  /// Label of the night wake-ups stepper.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vzbudil ses v noci'**
+  String get energy_nightWakeups;
+
+  /// Number of night wake-ups.
+  ///
+  /// In cs, this message translates to:
+  /// **'{count}×'**
+  String energy_wakeupsValue(int count);
+
+  /// Sleep start chip text when the start is unknown.
+  ///
+  /// In cs, this message translates to:
+  /// **'Doplnit'**
+  String get energy_sleepAdd;
+
+  /// Semantic label of the sleep start chip.
+  ///
+  /// In cs, this message translates to:
+  /// **'Usnutí'**
+  String get energy_sleepStartChip;
+
+  /// Semantic label of the wake time chip.
+  ///
+  /// In cs, this message translates to:
+  /// **'Probuzení'**
+  String get energy_wakeChip;
+
+  /// A duration in hours and minutes.
+  ///
+  /// In cs, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String energy_durationHoursMinutes(int hours, int minutes);
+
+  /// A duration under an hour.
+  ///
+  /// In cs, this message translates to:
+  /// **'{minutes} min'**
+  String energy_durationMinutes(int minutes);
+
+  /// Placeholder of the note field of the morning sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak se dnes cítíš?'**
+  String get energy_morningNoteHint;
+
+  /// Save button of the morning sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Uložit ráno'**
+  String get energy_saveMorning;
+
+  /// Title of the note sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka'**
+  String get energy_noteTitle;
+
+  /// Placeholder of the note sheet field.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co máš na mysli?'**
+  String get energy_noteHint;
+
+  /// Save button of the note sheet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Uložit poznámku'**
+  String get energy_saveNote;
+
+  /// Title of the sleep dialog.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jdeš spát?'**
+  String get energy_sleepDialogTitle;
+
+  /// Body of the sleep dialog.
+  ///
+  /// In cs, this message translates to:
+  /// **'Uložím čas usnutí a do rána ti nepřijde žádná připomínka.'**
+  String get energy_sleepDialogBody;
+
+  /// Confirm button of the sleep dialog.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dobrou noc'**
+  String get energy_goodNight;
+
+  /// Semantic label of a time chip.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čas {time}'**
+  String energy_timeChip(String time);
+
+  /// Error when the recorded time is later than now.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čas nemůže být v budoucnu'**
+  String get energy_errorFuture;
+
+  /// Error when the sleep start is not before the wake time.
+  ///
+  /// In cs, this message translates to:
+  /// **'Usnutí musí být před probuzením'**
+  String get energy_errorSleepOrder;
+
+  /// Error when a second morning entry is saved for one day.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ranní záznam pro tento den už existuje'**
+  String get energy_errorMorningExists;
+
+  /// Error for an invalid reminder window.
+  ///
+  /// In cs, this message translates to:
+  /// **'Konec musí být po začátku'**
+  String get energy_errorWindow;
+
+  /// Snackbar after saving an entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznam uložen'**
+  String get energy_entrySaved;
+
+  /// Snackbar after saving a note.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka uložena'**
+  String get energy_noteSaved;
+
+  /// Snackbar after deleting an entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznam smazán'**
+  String get energy_entryDeleted;
+
+  /// Undo action of the delete snackbar.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zpět'**
+  String get energy_undo;
+
+  /// Title of the delete confirmation.
+  ///
+  /// In cs, this message translates to:
+  /// **'Smazat záznam?'**
+  String get energy_deleteTitle;
+
+  /// Body of the delete confirmation.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznam se smaže i s jeho štítky.'**
+  String get energy_deleteBody;
+
+  /// Body of the delete confirmation of a morning entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Smaže se i s ním spojený spánek.'**
+  String get energy_deleteMorningBody;
+
+  /// Label of the tag row.
+  ///
+  /// In cs, this message translates to:
+  /// **'Štítky'**
+  String get energy_tagsRow;
+
+  /// Tag row text when no tag is selected.
+  ///
+  /// In cs, this message translates to:
+  /// **'Štítky · nepovinné'**
+  String get energy_tagsRowEmpty;
+
+  /// Chip with the number of tags that do not fit in the tag row.
+  ///
+  /// In cs, this message translates to:
+  /// **'+{count}'**
+  String energy_tagsMore(int count);
+
+  /// Title of the tag picker.
+  ///
+  /// In cs, this message translates to:
+  /// **'Štítky'**
+  String get energy_tagPickerTitle;
+
+  /// Button of the tag picker with the number of selected tags.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hotovo · {count}'**
+  String energy_tagPickerDone(int count);
+
+  /// Tag group caption.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jídlo a pití'**
+  String get energy_groupFood;
+
+  /// Tag group caption.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pohyb'**
+  String get energy_groupMovement;
+
+  /// Tag group caption.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tělo'**
+  String get energy_groupBody;
+
+  /// Tag group caption.
+  ///
+  /// In cs, this message translates to:
+  /// **'Práce a lidi'**
+  String get energy_groupWork;
+
+  /// Tag group caption.
+  ///
+  /// In cs, this message translates to:
+  /// **'Volno'**
+  String get energy_groupLeisure;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Káva'**
+  String get energy_tagCoffee;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čaj'**
+  String get energy_tagTea;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energetický nápoj'**
+  String get energy_tagEnergyDrink;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jídlo'**
+  String get energy_tagMeal;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Svačina'**
+  String get energy_tagSnack;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sladké'**
+  String get energy_tagSweets;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Voda'**
+  String get energy_tagWater;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Alkohol'**
+  String get energy_tagAlcohol;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Fitness'**
+  String get energy_tagFitness;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sport'**
+  String get energy_tagSport;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tanec'**
+  String get energy_tagDance;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Procházka / venku'**
+  String get energy_tagWalk;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Šlofík'**
+  String get energy_tagNap;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Bolest / nemoc'**
+  String get energy_tagPain;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odpočinek'**
+  String get energy_tagRest;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Soustředěná práce'**
+  String get energy_tagDeepWork;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Schůzka'**
+  String get energy_tagMeeting;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Setkání s přáteli'**
+  String get energy_tagFriends;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Stres'**
+  String get energy_tagStress;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'TV'**
+  String get energy_tagTv;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hry na PC'**
+  String get energy_tagPcGames;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mobil / sociální sítě'**
+  String get energy_tagPhone;
+
+  /// Day page title for today.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dnes'**
+  String get energy_dayToday;
+
+  /// Semantic label of the previous day button.
+  ///
+  /// In cs, this message translates to:
+  /// **'Předchozí den'**
+  String get energy_prevDay;
+
+  /// Semantic label of the next day button.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další den'**
+  String get energy_nextDay;
+
+  /// Add action of the day page and its empty state.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přidat záznam'**
+  String get energy_addEntry;
+
+  /// Caption under the entry count tile: the noun only (the English text starts with a space that the UI trims, so the placeholder check sees only the count).
+  ///
+  /// In cs, this message translates to:
+  /// **'{count, plural, one{záznam} few{záznamy} other{záznamů}}'**
+  String energy_summaryEntries(int count);
+
+  /// Caption of the average energy tile.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ø energie'**
+  String get energy_summaryAverage;
+
+  /// Caption of the highest and lowest energy tile.
+  ///
+  /// In cs, this message translates to:
+  /// **'max / min'**
+  String get energy_summaryMaxMin;
+
+  /// Caption of the average mood tile.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ø nálada'**
+  String get energy_summaryMood;
+
+  /// Sleep summary line of the day page.
+  ///
+  /// In cs, this message translates to:
+  /// **'{length} spánku · kvalita {quality} · {wakeups}× vzhůru'**
+  String energy_sleepLine(String length, int quality, int wakeups);
+
+  /// Sleep summary line when the start is unknown.
+  ///
+  /// In cs, this message translates to:
+  /// **'Spánek · kvalita {quality} · {wakeups}× vzhůru'**
+  String energy_sleepLineUnknown(int quality, int wakeups);
+
+  /// Chart legend.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie'**
+  String get energy_legendEnergy;
+
+  /// Chart legend.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nálada'**
+  String get energy_legendMood;
+
+  /// Chart legend.
+  ///
+  /// In cs, this message translates to:
+  /// **'Schůzka'**
+  String get energy_legendMeeting;
+
+  /// Chart legend.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka'**
+  String get energy_legendNote;
+
+  /// Hint under the chart when the day has fewer than four entries.
+  ///
+  /// In cs, this message translates to:
+  /// **'{count, plural, one{{count} záznam nemusí vystihnout celý den.} few{{count} záznamy nemusí vystihnout celý den.} other{{count} záznamů nemusí vystihnout celý den.}}'**
+  String energy_fewEntriesHint(int count);
+
+  /// Title of the empty day state.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tento den nemá záznamy'**
+  String get energy_dayEmptyTitle;
+
+  /// Body of the empty day state.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přidej záznam, ať je z čeho kreslit.'**
+  String get energy_dayEmptyBody;
+
+  /// Semantic label of a chart point.
+  ///
+  /// In cs, this message translates to:
+  /// **'{time}, energie {energy} %, nálada {mood}'**
+  String energy_chartPoint(String time, int energy, int mood);
+
+  /// Semantic label of a chart note marker.
+  ///
+  /// In cs, this message translates to:
+  /// **'{time}, poznámka'**
+  String energy_chartNoteMarker(String time);
+
+  /// Semantic label of a chart meeting band.
+  ///
+  /// In cs, this message translates to:
+  /// **'Schůzka {from}–{to}'**
+  String energy_chartMeeting(String from, String to);
+
+  /// Values line of the chart popover.
+  ///
+  /// In cs, this message translates to:
+  /// **'energie {energy} %, nálada {mood}'**
+  String energy_popoverValues(int energy, int mood);
+
+  /// Energy in an entry list row.
+  ///
+  /// In cs, this message translates to:
+  /// **'energie {energy} %'**
+  String energy_entryMeta(int energy);
+
+  /// Mood in an entry list row.
+  ///
+  /// In cs, this message translates to:
+  /// **'nálada {mood}'**
+  String energy_entryMoodMeta(int mood);
+
+  /// Focus in an entry list row.
+  ///
+  /// In cs, this message translates to:
+  /// **'soustředění {focus} %'**
+  String energy_entryFocusMeta(int focus);
+
+  /// Entry list row kind label of a note.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka'**
+  String get energy_entryKindNote;
+
+  /// Entry list row kind label of a morning entry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ráno'**
+  String get energy_entryKindMorning;
+
+  /// Semantic label of the previous month button.
+  ///
+  /// In cs, this message translates to:
+  /// **'Předchozí měsíc'**
+  String get energy_historyPrevMonth;
+
+  /// Semantic label of the next month button.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další měsíc'**
+  String get energy_historyNextMonth;
+
+  /// Row under the history grid with the selected day.
+  ///
+  /// In cs, this message translates to:
+  /// **'{date} · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø {average} % · nálada {mood}'**
+  String energy_historyDayRow(String date, int count, int average, String mood);
+
+  /// Row under the history grid for a day without entries.
+  ///
+  /// In cs, this message translates to:
+  /// **'{date} · bez záznamů'**
+  String energy_historyDayEmpty(String date);
+
+  /// Settings group title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie · připomínky'**
+  String get energy_settingsReminders;
+
+  /// Settings group title.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie · data'**
+  String get energy_settingsData;
+
+  /// Settings row: reminders switch.
+  ///
+  /// In cs, this message translates to:
+  /// **'Připomínky'**
+  String get energy_settingsRemindersRow;
+
+  /// Settings row: the reminder window.
+  ///
+  /// In cs, this message translates to:
+  /// **'Aktivní okno'**
+  String get energy_settingsWindow;
+
+  /// Title of the window start time picker.
+  ///
+  /// In cs, this message translates to:
+  /// **'Začátek okna'**
+  String get energy_settingsWindowStart;
+
+  /// Title of the window end time picker.
+  ///
+  /// In cs, this message translates to:
+  /// **'Konec okna'**
+  String get energy_settingsWindowEnd;
+
+  /// Settings row: the reminder interval.
+  ///
+  /// In cs, this message translates to:
+  /// **'Interval'**
+  String get energy_settingsInterval;
+
+  /// Reminder interval option.
+  ///
+  /// In cs, this message translates to:
+  /// **'30 min'**
+  String get energy_interval30;
+
+  /// Reminder interval option.
+  ///
+  /// In cs, this message translates to:
+  /// **'45 min'**
+  String get energy_interval45;
+
+  /// Reminder interval option.
+  ///
+  /// In cs, this message translates to:
+  /// **'1 h'**
+  String get energy_interval60;
+
+  /// Reminder interval option.
+  ///
+  /// In cs, this message translates to:
+  /// **'1,5 h'**
+  String get energy_interval90;
+
+  /// Reminder interval option.
+  ///
+  /// In cs, this message translates to:
+  /// **'2 h'**
+  String get energy_interval120;
+
+  /// Settings row: skip reminders during meetings.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nerušit při schůzkách'**
+  String get energy_settingsMeetings;
+
+  /// Subtitle of the skip meetings row.
+  ///
+  /// In cs, this message translates to:
+  /// **'události z Kalendáře s časem'**
+  String get energy_settingsMeetingsSub;
+
+  /// Settings row: the reminder sound.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zvuk připomínky'**
+  String get energy_settingsSound;
+
+  /// Name of the bundled reminder sound.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kapka'**
+  String get energy_soundName;
+
+  /// Settings row: CSV export.
+  ///
+  /// In cs, this message translates to:
+  /// **'Exportovat do CSV'**
+  String get energy_settingsExport;
+
+  /// Snackbar when there is nothing to export.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zatím nejsou žádné záznamy'**
+  String get energy_exportEmpty;
+
+  /// Snackbar when the CSV export fails.
+  ///
+  /// In cs, this message translates to:
+  /// **'Export se nepodařil'**
+  String get energy_exportFailed;
+
+  /// Title of the reminder notification.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak se teď cítíš?'**
+  String get energy_notificationTitle;
+
+  /// Body of the reminder notification.
+  ///
+  /// In cs, this message translates to:
+  /// **'Naposledy {energy} % ({time}). Co se změnilo?'**
+  String energy_notificationBody(int energy, String time);
+
+  /// Title of the morning reminder notification.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dobré ráno'**
+  String get energy_notificationMorningTitle;
+
+  /// Body of the morning reminder notification.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jak ses vyspal? Přidej ranní záznam.'**
+  String get energy_notificationMorningBody;
+
+  /// Notification action that saves the last values.
+  ///
+  /// In cs, this message translates to:
+  /// **'Beze změny'**
+  String get energy_actionUnchanged;
+
+  /// Notification action that opens the entry form.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zapsat'**
+  String get energy_actionWrite;
 }
 
 class _AppLocalizationsDelegate

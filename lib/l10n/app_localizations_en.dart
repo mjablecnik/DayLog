@@ -2360,4 +2360,625 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_titleWeight => 'Title weight';
+
+  @override
+  String get energy_moduleName => 'Energy';
+
+  @override
+  String get energy_drawerSection => 'Energy';
+
+  @override
+  String get energy_tabRecord => 'Record';
+
+  @override
+  String get energy_tabDay => 'Day';
+
+  @override
+  String get energy_tabHistory => 'History';
+
+  @override
+  String get energy_recordTitle => 'Energy';
+
+  @override
+  String energy_lastCaption(String time) {
+    return 'Last · $time';
+  }
+
+  @override
+  String get energy_agoNow => 'just now';
+
+  @override
+  String energy_agoMinutes(int minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String energy_agoHours(int hours) {
+    return '$hours h ago';
+  }
+
+  @override
+  String energy_agoDays(int days) {
+    return '$days d ago';
+  }
+
+  @override
+  String energy_moodValue(int mood) {
+    return '$mood / 5';
+  }
+
+  @override
+  String get energy_moodLabel => 'mood';
+
+  @override
+  String energy_focusChip(int focus) {
+    return 'focus $focus %';
+  }
+
+  @override
+  String get energy_emptyCardTitle => 'No entry yet';
+
+  @override
+  String get energy_emptyCardBody => 'Record how you feel right now.';
+
+  @override
+  String energy_nextReminder(String time) {
+    return 'Next reminder at $time';
+  }
+
+  @override
+  String get energy_noNextReminder => 'No more reminders planned';
+
+  @override
+  String get energy_remindersOff => 'Reminders off';
+
+  @override
+  String get energy_notificationsDenied =>
+      'Notifications are not allowed in the iPhone settings';
+
+  @override
+  String energy_intervalEveryMinutes(int minutes) {
+    return 'every $minutes min';
+  }
+
+  @override
+  String get energy_intervalEveryHour => 'every hour';
+
+  @override
+  String energy_windowSummary(String interval, String from, String to) {
+    return '$interval, $from–$to';
+  }
+
+  @override
+  String energy_todayRow(int count, int average) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Today $count entries',
+      one: 'Today $count entry',
+    );
+    return '$_temp0 · avg $average %';
+  }
+
+  @override
+  String get energy_todayRowEmpty => 'No entry today yet';
+
+  @override
+  String energy_todaySleep(String length) {
+    return 'sleep $length';
+  }
+
+  @override
+  String get energy_newEntry => 'New entry';
+
+  @override
+  String get energy_note => 'Note';
+
+  @override
+  String get energy_goToSleep => 'Going to sleep';
+
+  @override
+  String get energy_wakeUp => 'Waking up · morning entry';
+
+  @override
+  String get energy_cancelSleep => 'Cancel sleep';
+
+  @override
+  String get energy_nightTitle => 'Good night';
+
+  @override
+  String get energy_nightBody => 'Reminders are silenced until morning.';
+
+  @override
+  String get energy_asleepSince => 'Asleep since';
+
+  @override
+  String get energy_entryTitle => 'How do you feel now?';
+
+  @override
+  String get energy_editTitle => 'Edit entry';
+
+  @override
+  String get energy_energy => 'Energy';
+
+  @override
+  String get energy_energyMin => '0 · no energy at all';
+
+  @override
+  String get energy_energyMax => '100 · full of energy';
+
+  @override
+  String get energy_mood => 'Mood';
+
+  @override
+  String get energy_moodMin => '1 · terrible';
+
+  @override
+  String get energy_moodMax => '5 · great';
+
+  @override
+  String get energy_focus => 'Focus';
+
+  @override
+  String get energy_optional => 'optional';
+
+  @override
+  String get energy_focusMin => '0 · cannot focus';
+
+  @override
+  String get energy_focusMax => '100 · fully focused';
+
+  @override
+  String get energy_unset => 'not set';
+
+  @override
+  String get energy_clearValue => 'Clear value';
+
+  @override
+  String energy_lastTick(int value) {
+    return 'last $value %';
+  }
+
+  @override
+  String energy_percent(int value) {
+    return '$value %';
+  }
+
+  @override
+  String get energy_entryNoteHint => 'What changed?';
+
+  @override
+  String get energy_unchanged => 'No change';
+
+  @override
+  String get energy_save => 'Save';
+
+  @override
+  String get energy_delete => 'Delete';
+
+  @override
+  String get energy_morningTitle => 'Good morning';
+
+  @override
+  String get energy_sleepQuality => 'Sleep quality';
+
+  @override
+  String get energy_sleepQualityHint => '1 terrible · 5 excellent';
+
+  @override
+  String get energy_sleepQualityMin => 'terrible';
+
+  @override
+  String get energy_sleepQualityMax => 'excellent';
+
+  @override
+  String get energy_nightWakeups => 'Woke up in the night';
+
+  @override
+  String energy_wakeupsValue(int count) {
+    return '$count×';
+  }
+
+  @override
+  String get energy_sleepAdd => 'Add';
+
+  @override
+  String get energy_sleepStartChip => 'Fell asleep';
+
+  @override
+  String get energy_wakeChip => 'Woke up';
+
+  @override
+  String energy_durationHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String energy_durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get energy_morningNoteHint => 'How do you feel today?';
+
+  @override
+  String get energy_saveMorning => 'Save morning';
+
+  @override
+  String get energy_noteTitle => 'Note';
+
+  @override
+  String get energy_noteHint => 'What is on your mind?';
+
+  @override
+  String get energy_saveNote => 'Save note';
+
+  @override
+  String get energy_sleepDialogTitle => 'Going to sleep?';
+
+  @override
+  String get energy_sleepDialogBody =>
+      'I will save the time you fell asleep and send no reminder until morning.';
+
+  @override
+  String get energy_goodNight => 'Good night';
+
+  @override
+  String energy_timeChip(String time) {
+    return 'Time $time';
+  }
+
+  @override
+  String get energy_errorFuture => 'The time cannot be in the future';
+
+  @override
+  String get energy_errorSleepOrder =>
+      'Falling asleep must be before waking up';
+
+  @override
+  String get energy_errorMorningExists =>
+      'A morning entry for this day already exists';
+
+  @override
+  String get energy_errorWindow => 'The end must be after the start';
+
+  @override
+  String get energy_entrySaved => 'Entry saved';
+
+  @override
+  String get energy_noteSaved => 'Note saved';
+
+  @override
+  String get energy_entryDeleted => 'Entry deleted';
+
+  @override
+  String get energy_undo => 'Undo';
+
+  @override
+  String get energy_deleteTitle => 'Delete this entry?';
+
+  @override
+  String get energy_deleteBody =>
+      'The entry is deleted together with its tags.';
+
+  @override
+  String get energy_deleteMorningBody =>
+      'The sleep linked to it is deleted too.';
+
+  @override
+  String get energy_tagsRow => 'Tags';
+
+  @override
+  String get energy_tagsRowEmpty => 'Tags · optional';
+
+  @override
+  String energy_tagsMore(int count) {
+    return '+$count';
+  }
+
+  @override
+  String get energy_tagPickerTitle => 'Tags';
+
+  @override
+  String energy_tagPickerDone(int count) {
+    return 'Done · $count';
+  }
+
+  @override
+  String get energy_groupFood => 'Food and drink';
+
+  @override
+  String get energy_groupMovement => 'Movement';
+
+  @override
+  String get energy_groupBody => 'Body';
+
+  @override
+  String get energy_groupWork => 'Work and people';
+
+  @override
+  String get energy_groupLeisure => 'Leisure';
+
+  @override
+  String get energy_tagCoffee => 'Coffee';
+
+  @override
+  String get energy_tagTea => 'Tea';
+
+  @override
+  String get energy_tagEnergyDrink => 'Energy drink';
+
+  @override
+  String get energy_tagMeal => 'Meal';
+
+  @override
+  String get energy_tagSnack => 'Snack';
+
+  @override
+  String get energy_tagSweets => 'Sweets';
+
+  @override
+  String get energy_tagWater => 'Water';
+
+  @override
+  String get energy_tagAlcohol => 'Alcohol';
+
+  @override
+  String get energy_tagFitness => 'Fitness';
+
+  @override
+  String get energy_tagSport => 'Sport';
+
+  @override
+  String get energy_tagDance => 'Dance';
+
+  @override
+  String get energy_tagWalk => 'Walk / outdoors';
+
+  @override
+  String get energy_tagNap => 'Nap';
+
+  @override
+  String get energy_tagPain => 'Pain / illness';
+
+  @override
+  String get energy_tagRest => 'Rest';
+
+  @override
+  String get energy_tagDeepWork => 'Deep work';
+
+  @override
+  String get energy_tagMeeting => 'Meeting';
+
+  @override
+  String get energy_tagFriends => 'Meeting friends';
+
+  @override
+  String get energy_tagStress => 'Stress';
+
+  @override
+  String get energy_tagTv => 'TV';
+
+  @override
+  String get energy_tagPcGames => 'PC games';
+
+  @override
+  String get energy_tagPhone => 'Phone / social media';
+
+  @override
+  String get energy_dayToday => 'Today';
+
+  @override
+  String get energy_prevDay => 'Previous day';
+
+  @override
+  String get energy_nextDay => 'Next day';
+
+  @override
+  String get energy_addEntry => 'Add entry';
+
+  @override
+  String energy_summaryEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' entries',
+      one: ' entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get energy_summaryAverage => 'avg energy';
+
+  @override
+  String get energy_summaryMaxMin => 'max / min';
+
+  @override
+  String get energy_summaryMood => 'avg mood';
+
+  @override
+  String energy_sleepLine(String length, int quality, int wakeups) {
+    return '$length of sleep · quality $quality · $wakeups× awake';
+  }
+
+  @override
+  String energy_sleepLineUnknown(int quality, int wakeups) {
+    return 'Sleep · quality $quality · $wakeups× awake';
+  }
+
+  @override
+  String get energy_legendEnergy => 'Energy';
+
+  @override
+  String get energy_legendMood => 'Mood';
+
+  @override
+  String get energy_legendMeeting => 'Meeting';
+
+  @override
+  String get energy_legendNote => 'Note';
+
+  @override
+  String energy_fewEntriesHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries may not describe the whole day.',
+      one: '$count entry may not describe the whole day.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get energy_dayEmptyTitle => 'This day has no entries';
+
+  @override
+  String get energy_dayEmptyBody => 'Add an entry to see the day.';
+
+  @override
+  String energy_chartPoint(String time, int energy, int mood) {
+    return '$time, energy $energy %, mood $mood';
+  }
+
+  @override
+  String energy_chartNoteMarker(String time) {
+    return '$time, note';
+  }
+
+  @override
+  String energy_chartMeeting(String from, String to) {
+    return 'Meeting $from–$to';
+  }
+
+  @override
+  String energy_popoverValues(int energy, int mood) {
+    return 'energy $energy %, mood $mood';
+  }
+
+  @override
+  String energy_entryMeta(int energy) {
+    return 'energy $energy %';
+  }
+
+  @override
+  String energy_entryMoodMeta(int mood) {
+    return 'mood $mood';
+  }
+
+  @override
+  String energy_entryFocusMeta(int focus) {
+    return 'focus $focus %';
+  }
+
+  @override
+  String get energy_entryKindNote => 'Note';
+
+  @override
+  String get energy_entryKindMorning => 'Morning';
+
+  @override
+  String get energy_historyPrevMonth => 'Previous month';
+
+  @override
+  String get energy_historyNextMonth => 'Next month';
+
+  @override
+  String energy_historyDayRow(
+    String date,
+    int count,
+    int average,
+    String mood,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '$count entry',
+    );
+    return '$date · $_temp0 · avg $average % · mood $mood';
+  }
+
+  @override
+  String energy_historyDayEmpty(String date) {
+    return '$date · no entries';
+  }
+
+  @override
+  String get energy_settingsReminders => 'Energy · reminders';
+
+  @override
+  String get energy_settingsData => 'Energy · data';
+
+  @override
+  String get energy_settingsRemindersRow => 'Reminders';
+
+  @override
+  String get energy_settingsWindow => 'Active window';
+
+  @override
+  String get energy_settingsWindowStart => 'Window start';
+
+  @override
+  String get energy_settingsWindowEnd => 'Window end';
+
+  @override
+  String get energy_settingsInterval => 'Interval';
+
+  @override
+  String get energy_interval30 => '30 min';
+
+  @override
+  String get energy_interval45 => '45 min';
+
+  @override
+  String get energy_interval60 => '1 h';
+
+  @override
+  String get energy_interval90 => '1.5 h';
+
+  @override
+  String get energy_interval120 => '2 h';
+
+  @override
+  String get energy_settingsMeetings => 'Skip meetings';
+
+  @override
+  String get energy_settingsMeetingsSub => 'timed events from the Calendar';
+
+  @override
+  String get energy_settingsSound => 'Reminder sound';
+
+  @override
+  String get energy_soundName => 'Drop';
+
+  @override
+  String get energy_settingsExport => 'Export to CSV';
+
+  @override
+  String get energy_exportEmpty => 'There are no entries yet';
+
+  @override
+  String get energy_exportFailed => 'The export failed';
+
+  @override
+  String get energy_notificationTitle => 'How do you feel now?';
+
+  @override
+  String energy_notificationBody(int energy, String time) {
+    return 'Last $energy % ($time). What changed?';
+  }
+
+  @override
+  String get energy_notificationMorningTitle => 'Good morning';
+
+  @override
+  String get energy_notificationMorningBody =>
+      'How did you sleep? Add a morning entry.';
+
+  @override
+  String get energy_actionUnchanged => 'No change';
+
+  @override
+  String get energy_actionWrite => 'Write';
 }

@@ -7,6 +7,42 @@ every release from the commit messages.
 
 ## [Unreleased]
 
+## [1.1.0-dev.0] - 2026-12-11
+
+### Features
+
+- add the Energy module pages, forms and settings (energy)
+- schedule the reminders and route their actions (energy)
+- let a sheet header hold a chip and a note field grow to six lines (ui-kit)
+- add the strings of the Energy pages and forms (energy)
+- add the value slider, scale picker, icons and sound (energy)
+- add the energy service (energy)
+- add energy strings in Czech and English (energy)
+- add energy models and domain rules (energy)
+- add energy tables and the version 2 migration (energy)
+- merge calendar and notes into the Office module (shell)
+
+### Fixes
+
+- discard the session when the description is skipped (timer)
+- offer to edit the conflicting entry on overlap (history)
+
+### Other
+
+- docs(readme): refresh the calendar screenshot and add the Energy screens
+- refactor(ui-kit): open dialogs through showAppDialog
+- docs: describe the Energy module
+- test(energy): cover the pages, settings, scheduler and goldens
+- test(energy): drive the slider through semantics actions
+- docs: describe the Office module
+- docs(spec): resume energy reminders at the window start after the night
+- docs(spec): close gaps found in the energy spec review
+- docs(spec): add office module and energy module specs
+- docs(design): add office module preview and fit energy preview to it
+- docs(design): add energy module preview
+- docs(readme): refresh screenshots in dark theme
+
+
 ## [1.0.0] - 2026-11-26
 
 ### Features

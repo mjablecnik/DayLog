@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show BuildContext, TimeOfDay, showTimePicker;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -178,4 +179,11 @@ final energyCsvSharerProvider = Provider<CsvSharer>(
     await file.writeAsString(content, flush: true);
     await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], sharePositionOrigin: origin));
   },
+);
+
+/// Asks for a time of day. The default opens the system time picker; tests replace it.
+typedef TimePick = Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial, String help);
+
+final energyTimePickProvider = Provider<TimePick>(
+  (ref) => (context, initial, help) => showTimePicker(context: context, initialTime: initial, helpText: help),
 );

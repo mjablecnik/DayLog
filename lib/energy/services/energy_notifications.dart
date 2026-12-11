@@ -21,9 +21,10 @@ const String energyMorningCategoryId = 'energy_morning';
 const String energyActionUnchanged = 'energy_unchanged';
 const String energyActionOpen = 'energy_open';
 
-/// Energy_Reminders use the ids 9000..9012. The timer uses 1001 and the
-/// Recurring_Reminders 2000 + reminderId * 100 + slot.
-const int energyNotificationIdBase = 9000;
+/// Energy_Reminders use the ids base..base+12. The timer uses 1001 and the
+/// Recurring_Reminders 2000 + reminderId * 100 + slot, which reaches this range
+/// only with reminder number 19,999,980, so the two never collide.
+const int energyNotificationIdBase = 2000000000;
 const int energyMaxScheduled = 13;
 
 /// SharedPreferences key that carries a tap across a cold start.

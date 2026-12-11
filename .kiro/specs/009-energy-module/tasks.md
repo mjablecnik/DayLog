@@ -117,12 +117,12 @@ compared with `.design/energy-preview/renders/`. Spec `008-office-module` must b
     - _Requirements: 10.11, 11.3, 11.4, 11.5, 11.6_
 
   - [ ] 7.2 EnergyReminderScheduler
-    - Create `lib/energy/services/energy_reminder_scheduler.dart`: compute slots from settings, Open_Sleep, newest Entry, Meetings of the next 48 h; cancel ids 9000–9012 and schedule with the Energy_Sound, thread id and category; `nextReminder()`
+    - Create `lib/energy/services/energy_reminder_scheduler.dart`: compute slots from settings, Open_Sleep, newest Entry, Meetings of the next 48 h; cancel the ids base..base+12 and schedule with the Energy_Sound, thread id and category; `nextReminder()`
     - Subscribe the triggers in `design.md` (startup, resume with time-zone refresh, data and settings streams, calendar changes, import) with a 500 ms debounce
     - _Requirements: 6.6, 10.1, 10.2, 10.4, 10.7, 10.8, 10.9, 10.10, 10.11, 11.1, 11.2, 12.1, 17.5_
 
   - [ ]* 7.3 Scheduler and router tests
-    - Fake plugin: scheduled ids within 9000–9012, at most 13, sound and category per slot, cancel when disabled or asleep, reschedule on entry and calendar change; router saves Unchanged entries and sets `pendingEnergyOpenProvider` for open/tap
+    - Fake plugin: scheduled ids within the Energy range, at most 13, sound and category per slot, cancel when disabled or asleep, reschedule on entry and calendar change; router saves Unchanged entries and sets `pendingEnergyOpenProvider` for open/tap
     - _Requirements: 10.2, 10.7, 10.8, 10.11, 11.4, 11.5_
 
   - [ ] 7.4 Settings groups

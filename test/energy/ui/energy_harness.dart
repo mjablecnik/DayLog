@@ -3,6 +3,7 @@ import 'package:daylog/database/app_database.dart';
 import 'package:daylog/database/providers.dart';
 import 'package:daylog/energy/data/energy_models.dart';
 import 'package:daylog/energy/services/energy_service.dart';
+import 'package:daylog/energy/services/energy_providers.dart';
 import 'package:daylog/l10n/app_localizations.dart';
 import 'package:daylog/theme/app_theme.dart';
 import 'package:daylog/theme/tokens.dart';
@@ -13,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/fixed_clock.dart';
 import '../../helpers/test_database.dart';
+import '../helpers.dart';
 
 /// An in-memory database, a fixed clock and a themed English app around a widget.
 class EnergyHarness {
@@ -23,6 +25,7 @@ class EnergyHarness {
   final AppPalette palette;
   late final AppDatabase db = createTestDatabase();
   late final EnergyService service = EnergyService(db, clock);
+  final FakeNotificationPlugin plugin = FakeNotificationPlugin();
   List<Override> extraOverrides = const [];
 
   /// Pumps [child] on a phone-sized screen (390 x 844).
@@ -35,9 +38,12 @@ class EnergyHarness {
         overrides: [
           databaseProvider.overrideWithValue(db),
           clockProvider.overrideWithValue(clock),
+          energyNotificationPluginProvider.overrideWithValue(plugin),
+          energyL10nLoaderProvider.overrideWithValue(() async => lookupAppLocalizations(locale)),
           ...extraOverrides,
         ],
         child: MaterialApp(
+          debugShowCheckedModeBanner: false,
           theme: buildTheme(palette: palette),
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,

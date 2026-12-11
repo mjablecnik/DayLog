@@ -122,6 +122,7 @@ class _EnergyChartState extends State<EnergyChart> {
                           CustomPainterSemantics(
                             rect: Rect.fromCircle(center: hit.center, radius: _hitRadius),
                             properties: SemanticsProperties(
+                              textDirection: Directionality.of(context),
                               label: hit.entry.hasValues
                                   ? l.energy_chartPoint(timeText(context, hit.entry.recordedAt), hit.entry.energy!, hit.entry.mood!)
                                   : l.energy_chartNoteMarker(timeText(context, hit.entry.recordedAt)),

@@ -207,7 +207,7 @@ class _ChartCard extends StatelessWidget {
           children: [
             EnergyChart(day: day, entries: entries, meetings: meetings),
             Wrap(
-              spacing: Space.s16,
+              spacing: Space.s12,
               runSpacing: Space.s4,
               alignment: WrapAlignment.center,
               children: [
@@ -239,8 +239,8 @@ class _Legend extends StatelessWidget {
         height: Space.s12,
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(Radii.chipSmall)),
       ),
-      const SizedBox(width: Space.s6),
-      Text(label, style: context.bodyText.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(width: Space.s4),
+      Text(label, style: context.bodyText.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
     ],
   );
 }

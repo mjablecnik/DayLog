@@ -274,7 +274,7 @@ const String energyCategoryId = 'energy_reminder';      // actions: unchanged, o
 const String energyMorningCategoryId = 'energy_morning'; // action: open
 const String energyActionUnchanged = 'energy_unchanged';
 const String energyActionOpen = 'energy_open';
-const int energyNotificationIdBase = 9000;            // 9000..9012; Time uses 1001 and 2000+reminderId*100+slot
+const int energyNotificationIdBase = 2000000000;      // base..base+12; Time uses 1001 and 2000+reminderId*100+slot
 List<DarwinNotificationCategory> energyCategories(AppLocalizations l);
 class EnergyNotificationRouter { Future<void> handle(NotificationResponse response); }
 @pragma('vm:entry-point') void energyNotificationBackgroundHandler(NotificationResponse response);
@@ -297,7 +297,7 @@ payload prefix.
 class EnergyReminderScheduler {
   EnergyReminderScheduler(FlutterLocalNotificationsPlugin plugin, EnergyService energy,
       CalendarService calendar, Clock clock, LocalizationsLoader loadL10n);
-  Future<void> reschedule();          // compute slots, cancel ids 9000..9012, schedule new ones
+  Future<void> reschedule();          // compute slots, cancel the ids base..base+12, schedule new ones
   Future<DateTime?> nextReminder();   // first slot, for the Record_Page
 }
 ```

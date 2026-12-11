@@ -70,16 +70,17 @@ class _RemindersGroup extends ConsumerWidget {
 
   Future<void> _pickWindow(BuildContext context, WidgetRef ref, EnergySettings settings) async {
     final l = AppLocalizations.of(context);
-    final start = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: settings.windowStartMinutes ~/ 60, minute: settings.windowStartMinutes % 60),
-      helpText: l.energy_settingsWindowStart,
+    final pick = ref.read(energyTimePickProvider);
+    final start = await pick(
+      context,
+      TimeOfDay(hour: settings.windowStartMinutes ~/ 60, minute: settings.windowStartMinutes % 60),
+      l.energy_settingsWindowStart,
     );
     if (start == null || !context.mounted) return;
-    final end = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: settings.windowEndMinutes ~/ 60, minute: settings.windowEndMinutes % 60),
-      helpText: l.energy_settingsWindowEnd,
+    final end = await pick(
+      context,
+      TimeOfDay(hour: settings.windowEndMinutes ~/ 60, minute: settings.windowEndMinutes % 60),
+      l.energy_settingsWindowEnd,
     );
     if (end == null || !context.mounted) return;
     await _update(

@@ -100,11 +100,15 @@ class AppSheet extends StatefulWidget {
     this.footer,
     this.subtitle,
     this.discardCopy,
+    this.headerExtra,
   });
 
   /// Already localized title.
   final String title;
   final HeaderAction? headerAction;
+
+  /// A widget between the title and the actions, for example a time chip.
+  final Widget? headerExtra;
   final bool dismissible;
   final Widget? footer;
   final String? subtitle;
@@ -270,6 +274,7 @@ class _AppSheetState extends State<AppSheet> {
                   title: widget.title,
                   closeLabel: l10n.common_close,
                   action: widget.headerAction,
+                  extra: widget.headerExtra,
                   onCancel: widget.dismissible ? _requestClose : null,
                   subtitle: widget.subtitle,
                 ),
@@ -408,9 +413,11 @@ class _Header extends StatelessWidget {
     required this.closeLabel,
     required this.onCancel,
     this.action,
+    this.extra,
     this.subtitle,
   });
 
+  final Widget? extra;
   final String title;
   final String closeLabel;
   final VoidCallback? onCancel;
@@ -448,6 +455,10 @@ class _Header extends StatelessWidget {
             ],
           ),
         ),
+        if (extra case final widget?) ...[
+          const SizedBox(width: Space.s6),
+          widget,
+        ],
         if (action case final button?) ...[
           const SizedBox(width: Space.s6),
           button,

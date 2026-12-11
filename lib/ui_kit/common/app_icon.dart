@@ -21,6 +21,7 @@ abstract final class IconAsset {
   static const refresh = 'refresh';
   static const alert = 'alert';
   static const arrowLeft = 'arrow_left';
+  static const arrowRight = 'arrow_right';
   static const arrowUp = 'arrow_up';
   static const auto = 'auto';
   static const bolt = 'bolt';

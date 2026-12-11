@@ -33,6 +33,7 @@ class AppTextField extends StatelessWidget {
     this.suffix,
     this.invalid = false,
     this.enforceMaxLength = true,
+    this.multilineMaxLines = 5,
   });
 
   final TextEditingController controller;
@@ -70,6 +71,9 @@ class AppTextField extends StatelessWidget {
 
   /// Stops typing at [maxLength]. Off where a validator reports the overflow.
   final bool enforceMaxLength;
+
+  /// The height at which a multiline field stops growing and scrolls.
+  final int multilineMaxLines;
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +114,7 @@ class AppTextField extends StatelessWidget {
                     keyboardType ??
                     (multiline ? TextInputType.multiline : TextInputType.text),
                 minLines: multiline ? 2 : 1,
-                maxLines: multiline ? 5 : 1,
+                maxLines: multiline ? multilineMaxLines : 1,
                 cursorColor: p.brass,
                 style: style,
                 decoration: InputDecoration(

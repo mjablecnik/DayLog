@@ -11,6 +11,7 @@ const _fontWeights = <String, List<int>>{
 const _icons = <String>[
   'alert',
   'arrow_left',
+  'arrow_right',
   'bell',
   'bolt',
   'briefcase',

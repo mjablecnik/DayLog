@@ -54,7 +54,8 @@ mockup and a spec requirement differ, the requirement wins.
 - **Standalone note**: any time, text + optional tags, no numbers. Shown as a marker on the chart's time axis and
   in the day list; never counted in averages.
 - **"Jdu spát"**: a confirm dialog with the time (editable) stores the sleep start and silences reminders until the
-  next morning entry. "Zrušit spánek" undoes it.
+  next morning entry. "Zrušit spánek" undoes it. Safeguard: if the morning entry is forgotten, reminders resume at 12:00 of
+  the next day (spec 009, Requirement 6.7).
 - Every form shows the time as a chip; tapping it changes the time (and date when editing).
 - Scale labels are always visible: energy "0 · úplně bez energie" / "100 · plná energie"; mood "1 · mizerná" /
   "5 · skvělá"; focus "0 · nesoustředím se" / "100 · plně soustředěný"; sleep quality "1 · mizerně" / "5 · výborně".

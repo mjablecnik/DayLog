@@ -33,7 +33,7 @@ one user. Project location: `/workspace/DayLog`.
 - **Entry**: One stored record with a Recorded_Time; its kind is Check_Entry, Morning_Entry or Note_Entry.
 - **Recorded_Time**: The local date and time an Entry describes, with its UTC offset; prefilled with now and editable.
 - **Check_Entry**: An Entry with Energy, Mood, optional Focus, optional Note_Text and optional Tags.
-- **Morning_Entry**: The first Entry of an Energy_Day that has values; a Check_Entry plus a linked Sleep.
+- **Morning_Entry**: An Entry saved from the Morning_Sheet: a Check_Entry plus a linked Sleep, at most one per Energy_Day.
 - **Note_Entry**: An Entry with Note_Text and optional Tags and no values.
 - **Energy**: An integer 0–100 (%), 0 meaning „úplně bez energie“ and 100 „plná energie“.
 - **Mood**: An integer 1–5, 1 meaning „mizerná“ and 5 „skvělá“.
@@ -126,11 +126,12 @@ one user. Project location: `/workspace/DayLog`.
 3. THE App SHALL require a non-blank Note_Text for every Note_Entry.
 4. THE App SHALL store the Recorded_Time of an Entry as a local date and time together with its UTC offset, and its creation and last change times.
 5. WHEN a form opens for a new Entry, THE App SHALL prefill the Recorded_Time with the current time.
-6. WHEN the Time_Chip of a form is tapped, THE App SHALL let Martin change the time, and in the edit forms also the date.
+6. WHEN the Time_Chip of a form is tapped, THE App SHALL let Martin change the date and the time, so that a forgotten Entry can be added later.
 7. IF the chosen Recorded_Time is later than now, THEN THE App SHALL refuse to save and show „Čas nemůže být v budoucnu“.
 8. WHEN a form is saved, THE App SHALL create a new Entry and never overwrite an earlier Entry, except in the edit forms.
 9. WHEN an Entry is saved, THE App SHALL close the form and show a confirmation snackbar „Záznam uložen“ (or „Poznámka uložena“).
 10. THE App SHALL always show the scale labels of Energy, Mood and Focus next to their controls.
+11. WHEN an Entry is saved, edited or deleted, THE App SHALL update the Record_Page, the Day_Page and the Energy_History_Page at once, without a manual refresh.
 
 ### Requirement 4: Check entry sheet
 
@@ -148,6 +149,8 @@ one user. Project location: `/workspace/DayLog`.
 8. WHEN „Beze změny“ is tapped, THE App SHALL save a Check_Entry with the Last_Values, the shown Recorded_Time, the entered Note_Text and the selected Tags.
 9. IF there are no Last_Values, THEN THE Entry_Sheet SHALL disable „Beze změny“.
 10. WHEN „Uložit“ is tapped, THE App SHALL save a Check_Entry with the shown values.
+11. WHILE Focus has no value, THE Value_Slider for Focus SHALL show an empty track with the text „nevyplněno“, and a touch on the track SHALL set a value.
+12. WHILE Focus has a value, THE Value_Slider for Focus SHALL offer a clear action that removes the value.
 
 ### Requirement 5: Morning entry and sleep card
 
@@ -155,7 +158,7 @@ one user. Project location: `/workspace/DayLog`.
 
 #### Acceptance Criteria
 
-1. THE App SHALL treat the first Entry with values of an Energy_Day as its Morning_Entry and link it to a Sleep.
+1. THE App SHALL store an Entry saved from the Morning_Sheet as the Morning_Entry of its Energy_Day and link it to a Sleep.
 2. THE Morning_Sheet SHALL show, top to bottom: the title „Dobré ráno“ with the date and a close action, a sleep card, a Value_Slider for Energy, a Scale_Picker for Mood, a Value_Slider for Focus, a multiline Note_Text field „Jak se dnes cítíš?“ and the button „Uložit ráno“.
 3. THE sleep card SHALL show the Sleep_Start and the Wake_Time as two Time_Chips joined by an arrow, the computed sleep length, a Scale_Picker for Sleep_Quality with the labels „1 mizerně · 5 výborně“ and a stepper „Vzbudil ses v noci“ for Night_Wakeups.
 4. THE Morning_Sheet SHALL fit on one screen of a 390 × 844 logical pixel phone without scrolling while the keyboard is closed.
@@ -167,6 +170,7 @@ one user. Project location: `/workspace/DayLog`.
 10. IF the Sleep_Start is not before the Wake_Time, THEN THE Morning_Sheet SHALL refuse to save and show „Usnutí musí být před probuzením“.
 11. THE Morning_Sheet SHALL start Night_Wakeups at 0 and Sleep_Quality at 3.
 12. WHEN „Uložit ráno“ is tapped, THE App SHALL save the Morning_Entry and complete the Open_Sleep (or create a Sleep) with the shown Wake_Time, Sleep_Quality and Night_Wakeups.
+13. IF the Energy_Day of the shown Wake_Time already has a Morning_Entry, THEN THE Morning_Sheet SHALL refuse to save and show „Ranní záznam pro tento den už existuje“.
 
 ### Requirement 6: Going to sleep
 
@@ -179,7 +183,8 @@ one user. Project location: `/workspace/DayLog`.
 3. IF an Open_Sleep already exists, THEN THE App SHALL replace its Sleep_Start instead of creating a second one.
 4. WHEN „Zrušit spánek“ is tapped on the night card, THE App SHALL delete the Open_Sleep.
 5. WHEN the Sleep_Start Time_Chip of the night card is tapped, THE App SHALL let Martin change the Sleep_Start.
-6. WHILE an Open_Sleep exists, THE Reminder_Scheduler SHALL schedule no Energy_Reminder.
+6. WHILE an Open_Sleep exists, THE Reminder_Scheduler SHALL schedule no Energy_Reminder before 12:00 of the day after its Sleep_Start.
+7. IF an Open_Sleep still exists at 12:00 of the day after its Sleep_Start, THEN THE Reminder_Scheduler SHALL schedule the Energy_Reminders again, so that a forgotten morning entry does not silence the App for good.
 
 ### Requirement 7: Note entries
 
@@ -243,7 +248,7 @@ one user. Project location: `/workspace/DayLog`.
 
 #### Acceptance Criteria
 
-1. THE Energy_Reminder SHALL have the title „Jak se teď cítíš?“ and the body „Naposledy N % v HH:MM. Co se změnilo?“ with the Last_Values at scheduling time.
+1. THE Energy_Reminder SHALL have the title „Jak se teď cítíš?“ and the body „Naposledy N % (HH:MM). Co se změnilo?“ with the Last_Values at scheduling time.
 2. IF the Energy_Day of a Reminder_Slot has no Entry with values at scheduling time, THEN THE Energy_Reminder SHALL have the title „Dobré ráno“ and the body „Jak ses vyspal? Přidej ranní záznam.“ and offer only the action „Zapsat“.
 3. THE Energy_Reminder SHALL offer the actions „Beze změny“ and „Zapsat“ when the Energy_Day has an Entry with values.
 4. WHEN the Unchanged_Action of an Energy_Reminder is chosen, THE App SHALL save a Check_Entry with the Last_Values and the time of the action without opening the App.
@@ -284,6 +289,7 @@ one user. Project location: `/workspace/DayLog`.
 14. IF the shown Energy_Day has no Entry with values, THEN THE Day_Page SHALL show an empty state „Tento den nemá záznamy“ with the button „Přidat záznam“ and SHALL NOT show zero averages.
 15. WHEN „Přidat záznam“ is tapped on a past Energy_Day, THE App SHALL open the Entry_Sheet with the Recorded_Time on that day at 12:00.
 16. THE Day_Page SHALL show the Entry_List under the chart: every Entry of the Energy_Day oldest first, with its time, Energy, Mood, Focus when set, Tags, Note_Text and, for the Morning_Entry, the sleep length.
+17. THE Day_Page SHALL offer an add action in its header on every Energy_Day that opens the Entry_Sheet with the Recorded_Time on the shown day (now for today, 12:00 for a past day).
 
 ### Requirement 14: History calendar
 
@@ -309,6 +315,7 @@ one user. Project location: `/workspace/DayLog`.
 3. IF the Reminder_Window end is not later than its start, THEN THE App SHALL refuse it and show „Konec musí být po začátku“.
 4. THE App SHALL store the Energy_Settings in the database, so that they survive a restart and are part of the Backup_Export.
 5. WHEN Reminders_Enabled is turned on and notifications are not permitted, THE App SHALL ask for the notification permission.
+6. IF notifications are not permitted, THEN THE Settings_Page SHALL show under the Připomínky row the hint „Notifikace nejsou povolené v nastavení iPhonu“ and THE Record_Page SHALL show it in place of the next Energy_Reminder time.
 
 ### Requirement 16: CSV export
 

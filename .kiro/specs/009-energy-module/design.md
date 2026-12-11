@@ -71,7 +71,8 @@ Morning_Sheet or Entry_Sheet.
 `EnergyReminderScheduler.reschedule()` runs on: startup (after settings load), `AppLifecycleState.resumed`, any change
 of the `energy_entries`, `energy_sleeps` or `energy_settings` streams, any change of `CalendarService.watchRange` over
 the next 48 hours, and after a Backup_Export import (`refreshAfterImport` in `lib/startup.dart`). Calls are debounced
-by 500 ms. On resume the local time zone is re-read (`FlutterTimezone`) before computing (Requirement 10.8, 10.9).
+by 500 ms. iOS keeps scheduled local notifications across a device restart, so a restart needs no extra handling;
+the next App start reschedules anyway. On resume the local time zone is re-read (`FlutterTimezone`) before computing (Requirement 10.8, 10.9).
 
 ## Project Structure
 
@@ -216,7 +217,7 @@ SleepError? validateSleep(DateTime? sleepStart, DateTime wakeTime); // startNotB
 class ReminderSlot { final DateTime at; final bool morning; }
 typedef Interval = ({DateTime start, DateTime end});
 List<ReminderSlot> computeReminderSlots({
-  required EnergySettings settings, required DateTime now, required bool sleepOpen,
+  required EnergySettings settings, required DateTime now, required DateTime? openSleepStart,
   required DateTime? newestValueEntryAt, required Set<DateTime> energyDaysWithValues,
   required List<Interval> meetings, int limit = 13, Duration horizon = const Duration(hours: 48),
 });
@@ -234,7 +235,8 @@ String buildEnergyCsv(List<EnergyEntry> entries); // header + rows, RFC 4180, '\
 
 `computeReminderSlots` contract: candidate times are `windowStart + k·interval ≤ windowEnd` on each local date in
 `[now, now + horizon]`, built with the `DateTime(y, m, d, h, min)` constructor (wall clock, DST-safe); keep those
-`> now`; drop all if `!remindersEnabled` or `sleepOpen`; drop those within 15 minutes after `newestValueEntryAt`; when
+`> now`; drop all if `!remindersEnabled`; while `openSleepStart != null` drop those before 12:00 of the day after
+`openSleepStart` (the safeguard of Requirement 6.7); drop those within 15 minutes after `newestValueEntryAt`; when
 `respectMeetings`, drop those in any `[start, end)` meeting; mark `morning` when the slot's Energy_Day is not in
 `energyDaysWithValues`; return the earliest `limit`, sorted.
 
@@ -261,7 +263,8 @@ class EnergyService {
 ```
 
 All writes run in `db.runTransaction`. Validation throws `DomainError` subclasses: `FutureTimeError`,
-`SleepOrderError`, `MissingValueError`, `BlankNoteError`, `InvalidWindowError`.
+`SleepOrderError`, `MissingValueError`, `BlankNoteError`, `InvalidWindowError`, `MorningExistsError` (a second
+Morning_Entry for one Energy_Day).
 
 ### 6. Notifications (`lib/energy/services/energy_notifications.dart`)
 
@@ -326,9 +329,12 @@ The plugin instance and the localizations loader reach the scheduler through two
   flexible spacer, the Tag_Row (not in the Morning_Sheet), the multiline field (`AppTextField` with `minLines: 2`,
   `maxLines: 6`) and the bottom buttons. Edit mode adds the date Time_Chip and „Smazat“. Renders `04`, `05`, `07`,
   `08`, `14`.
+- **Time_Chip** (`widgets/time_chip.dart`): shows `HH:MM` (and the date when it is not today); a tap opens a date
+  and time picker (`showDatePicker` limited to the past, then `showTimePicker`).
 - **Tag_Picker** (`tag_picker_sheet.dart`): returns `Set<String>`; groups as captions with wrap of chips. Render `06`.
 - **Sleep_Dialog** (`sleep_dialog.dart`): confirm dialog with a time field. Render `09`.
-- **Day_Page** (`day_screen.dart`): header with day navigation, `DaySummaryTiles`, sleep line, `EnergyChart`, hint,
+- **Day_Page** (`day_screen.dart`): header with day navigation and a „+“ Header_Action (Entry_Sheet on the shown
+  day: now for today, 12:00 for a past day), `DaySummaryTiles`, sleep line, `EnergyChart`, hint,
   `EntryList`; empty state. Renders `11`, `12`, `13`.
 - **EnergyChart** (`widgets/energy_chart.dart`): `CustomPainter` with layout constants from the theme tokens; returns
   hit regions for points and markers; tap shows a small popover. Semantics: one label per point
@@ -337,8 +343,9 @@ The plugin instance and the localizations loader reach the scheduler through two
 - **Settings groups** (`ui/energy_settings_groups.dart`): `EnergySettingsGroups` widget passed by the Shell in
   `moduleGroups` next to `TimeSettingsGroups`. Render `16`.
 - **Value_Slider** (`lib/ui_kit/controls/value_slider.dart`):
-  `ValueSlider({required int value, required ValueChanged<int> onChanged, int? ghost, required String minLabel, required String maxLabel, String? hint, required String label, bool optional = false})`
-  — 26 px thumb, 8 px track, step 1 by drag and 5 by semantics.
+  `ValueSlider({required int? value, required ValueChanged<int?> onChanged, int? ghost, required String minLabel, required String maxLabel, String? hint, required String label, bool optional = false})`
+  — 26 px thumb, 8 px track, step 1 by drag and 5 by semantics; when `optional` and `value == null` it draws an
+  empty track with „nevyplněno“, a touch sets the value, and a small clear button sets it back to null.
 - **Scale_Picker** (`lib/ui_kit/controls/scale_picker.dart`):
   `ScalePicker({required int? value, required ValueChanged<int> onChanged, required String minLabel, required String maxLabel, ScaleTone tone = ScaleTone.accent})`
   — five 44 px buttons; `ScaleTone.mood` uses the warm mood colour.
@@ -398,10 +405,10 @@ interval grid of its local date, and at or between the Reminder_Window start and
 ### Property 2: No slot during a meeting, after an entry, while asleep or when disabled
 
 *For any* inputs, no returned slot SHALL fall in `[start, end)` of a Meeting when Respect_Meetings is on, within 15
-minutes after the newest Entry with values, and the result SHALL be empty when Reminders_Enabled is off or an
-Open_Sleep exists.
+minutes after the newest Entry with values, or before 12:00 of the day after the Sleep_Start of an Open_Sleep, and the
+result SHALL be empty when Reminders_Enabled is off.
 
-**Validates: Requirements 6.6, 10.2, 10.4, 10.6**
+**Validates: Requirements 6.6, 6.7, 10.2, 10.4, 10.6**
 
 ### Property 3: Bounded and ordered
 
@@ -444,10 +451,11 @@ Recorded_Time is at or before t, ignoring Note_Entries.
 |---|---|---|
 | `FutureTimeError` | Recorded_Time later than now | Form stays open, error text „Čas nemůže být v budoucnu“ |
 | `SleepOrderError` | Sleep_Start not before Wake_Time | Form stays open, „Usnutí musí být před probuzením“ |
+| `MorningExistsError` | Second Morning_Entry for one Energy_Day | Form stays open, „Ranní záznam pro tento den už existuje“ |
 | `BlankNoteError` | Note_Entry with blank text | Save button disabled; service also rejects |
 | `InvalidWindowError` | Window end ≤ start | Picker stays open, „Konec musí být po začátku“ |
 | `StorageError` | SQLite failure | Existing app-wide error snackbar; nothing partially saved (transaction) |
-| Permission denied | Notifications not allowed | Reminders switch stays on, a hint row „Notifikace nejsou povolené“ under it |
+| Permission denied | Notifications not allowed | Reminders switch stays on, hint „Notifikace nejsou povolené v nastavení iPhonu“ under it and on the Record_Page |
 | Background write failure | Unchanged_Action in background fails | Nothing saved, no crash; logged without personal data |
 | No Last_Values | Unchanged_Action or „Beze změny“ with no history | Button disabled; the morning category has no unchanged action |
 

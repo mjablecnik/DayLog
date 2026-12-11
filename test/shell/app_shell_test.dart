@@ -240,27 +240,29 @@ void main() {
       expect(find.byType(SettingsScreen), findsNothing);
     });
 
-    shellTest('the launcher shows three tiles and Kancelář spans the width', (
-      tester,
-    ) async {
+    shellTest('the launcher shows four tiles in two columns, Energy last', (tester) async {
       await pumpApp(tester);
       await settle(tester);
       await tester.tap(find.byKey(moduleButtonKey));
       await tester.pumpAndSettle();
-      for (final module in [Module.time, Module.quests, Module.office]) {
+      for (final module in Module.launchable) {
         expect(find.byKey(launcherTileKey(module)), findsOneWidget);
       }
       expect(find.text('Calendar · Notes'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(launcherTileKey(Module.office)),
-          matching: find.text('Office'),
-        ),
-        findsOneWidget,
-      );
+      expect(find.text('Record · Day · History'), findsOneWidget);
       final quests = tester.getSize(find.byKey(launcherTileKey(Module.quests)));
       final office = tester.getSize(find.byKey(launcherTileKey(Module.office)));
-      expect(office.width, greaterThan(quests.width * 1.9));
+      final energy = tester.getSize(find.byKey(launcherTileKey(Module.energy)));
+      expect(energy.width, office.width);
+      expect(office.width, quests.width);
+      expect(
+        tester.getTopLeft(find.byKey(launcherTileKey(Module.energy))).dx,
+        tester.getTopLeft(find.byKey(launcherTileKey(Module.quests))).dx,
+      );
+      expect(
+        tester.getTopLeft(find.byKey(launcherTileKey(Module.energy))).dy,
+        greaterThan(tester.getTopLeft(find.byKey(launcherTileKey(Module.quests))).dy),
+      );
     });
 
     shellTest('the Drawer section is named Office, never Organization', (tester) async {
@@ -269,6 +271,7 @@ void main() {
       await tester.tap(find.byType(MenuButton).hitTestable().first);
       await tester.pumpAndSettle();
       expect(find.text('OFFICE'), findsWidgets);
+      expect(find.text('ENERGY'), findsWidgets);
       expect(find.textContaining('rganiz'), findsNothing);
     });
 
@@ -389,6 +392,8 @@ void main() {
     ) async {
       await pumpApp(tester);
       await settle(tester);
+      // Tall enough that the lazy list builds every group.
+      tester.view.physicalSize = const Size(800, 3000);
       await open(tester, Destination.settings);
 
       expect(find.byType(TimeSettingsGroups), findsOneWidget);

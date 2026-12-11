@@ -85,11 +85,9 @@ void main() {
   });
 
   test('launcherRows puts a single trailing module in its own row', () {
-    expect(launcherRows(Module.launchable).map((r) => r.length), [2, 1]);
-    expect(
-      launcherRows([...Module.launchable, Module.settings]).map((r) => r.length),
-      [2, 2],
-    );
+    expect(launcherRows(Module.launchable.take(3).toList()).map((r) => r.length), [2, 1]);
+    expect(launcherRows(Module.launchable).map((r) => r.length), [2, 2]);
+    expect(launcherRows(const [Module.time]).map((r) => r.length), [1]);
     expect(launcherRows(const []), isEmpty);
   });
 }

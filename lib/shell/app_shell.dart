@@ -7,6 +7,12 @@ import '../core/ui_preferences.dart';
 import '../quests/data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../calendar/services/calendar_providers.dart';
+import '../energy/services/energy_providers.dart';
+import '../energy/ui/energy_settings_groups.dart';
+import '../energy/ui/screens/day_screen.dart';
+import '../energy/ui/screens/energy_history_screen.dart';
+import '../energy/ui/screens/record_screen.dart';
+import '../energy/ui/sheets/entry_flow.dart';
 import '../notes/services/notes_providers.dart';
 import '../quests/services/providers.dart';
 import '../quests/ui/state/board_day.dart';
@@ -79,6 +85,12 @@ class _AppShellState extends ConsumerState<AppShell>
     _location = ShellLocation.at(initial);
     WidgetsBinding.instance.addObserver(this);
     _requestReconcile();
+    // A reminder tap that launched the app is already waiting.
+    if (ref.read(pendingEnergyOpenProvider)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openPendingEnergy();
+      });
+    }
     _links = ref
         .read(deepLinksProvider)
         .listen(_openLink, onError: (Object _) {});
@@ -215,6 +227,18 @@ class _AppShellState extends ConsumerState<AppShell>
     );
   }
 
+  /// A tapped Energy_Reminder: shows the Record page and opens the morning or the entry form.
+  void _openPendingEnergy() {
+    if (!mounted) return;
+    ref.read(pendingEnergyOpenProvider.notifier).clear();
+    Navigator.of(context).popUntil((Route<dynamic> route) => route.isFirst);
+    _select(Destination.energy);
+    // The page must be on screen before a sheet opens above it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) openNewEntry(context, ref);
+    });
+  }
+
   Future<void> _openLauncher() async {
     final module = await showModuleLauncher(context, current: _location.module);
     if (mounted && module != null) _switchModule(module);
@@ -227,6 +251,10 @@ class _AppShellState extends ConsumerState<AppShell>
       (_, next) => _showPendingSnack(next),
     );
     ref.listen<DateTime>(boardDayProvider, (_, _) => _requestReconcile());
+    // An Energy_Reminder asked for the entry form.
+    ref.listen<bool>(pendingEnergyOpenProvider, (_, pending) {
+      if (pending) _openPendingEnergy();
+    });
     // An import brings new recurring rules: check them at once.
     ref.listen<int>(importCounterProvider, (_, _) => _requestReconcile());
 
@@ -278,9 +306,13 @@ class _AppShellState extends ConsumerState<AppShell>
                   Destination.missions => gated(MissionsScreen()),
                   Destination.calendar => gated(CalendarScreen()),
                   Destination.notes => gated(NotesScreen()),
+                  Destination.energy => const RecordScreen(),
+                  Destination.energyDay => const DayScreen(),
+                  Destination.energyHistory => const EnergyHistoryScreen(),
                   Destination.settings => SettingsScreen(
                     shortcutTargets: _shortcutTargets(context),
                     moduleGroups: const <Widget>[TimeSettingsGroups()],
+                    extraGroups: const <Widget>[EnergySettingsGroups()],
                   ),
                 },
             ],

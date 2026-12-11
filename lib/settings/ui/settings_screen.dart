@@ -37,6 +37,7 @@ class SettingsScreen extends ConsumerWidget {
     super.key,
     required this.shortcutTargets,
     this.moduleGroups = const <Widget>[],
+    this.extraGroups = const <Widget>[],
   });
 
   /// The pages the Home Screen shortcut guide offers.
@@ -46,6 +47,9 @@ class SettingsScreen extends ConsumerWidget {
   /// the shortcut guide and the data group. The shell supplies them, so this
   /// screen does not know the features.
   final List<Widget> moduleGroups;
+
+  /// Whole groups of other features, each with its own caption, shown after the planning group.
+  final List<Widget> extraGroups;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -102,6 +106,10 @@ class SettingsScreen extends ConsumerWidget {
                       children: [const _RulesLink(), ...moduleGroups],
                     ),
                   ),
+                  for (final group in extraGroups) ...[
+                    const SizedBox(height: Space.s24),
+                    group,
+                  ],
                   const SizedBox(height: Space.s24),
                   SettingsGroup(
                     label: l.settings_groupDeviceData,

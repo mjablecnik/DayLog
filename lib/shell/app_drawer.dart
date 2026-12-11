@@ -11,7 +11,7 @@ import 'module.dart';
 Key drawerItemKey(Destination destination) =>
     ValueKey<String>('drawer-${destination.name}');
 
-/// The drawer is one flat list of every page, grouped in three sections.
+/// The drawer is one flat list of every page, grouped in sections.
 class AppDrawer extends StatelessWidget {
   const AppDrawer({
     super.key,
@@ -99,6 +99,9 @@ class AppDrawer extends StatelessWidget {
                     ]),
                     section(strings.shell_drawerSectionOffice, const [
                       Module.office,
+                    ]),
+                    section(strings.energy_drawerSection, const [
+                      Module.energy,
                     ]),
                     const Spacer(),
                     const Divider(height: Metrics.hairline),

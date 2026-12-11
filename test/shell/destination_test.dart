@@ -24,8 +24,9 @@ void main() {
     expect(location.switchTo(Module.office), same(location));
   });
 
-  test('the launchable modules are Time, Quests and Office', () {
-    expect(Module.launchable, [Module.time, Module.quests, Module.office]);
+  test('the launchable modules are Time, Quests, Office and Energy', () {
+    expect(Module.launchable, [Module.time, Module.quests, Module.office, Module.energy]);
+    expect(Module.energy.pages, [Destination.energy, Destination.energyDay, Destination.energyHistory]);
     expect(Module.office.pages, [Destination.calendar, Destination.notes]);
     expect(Destination.calendar.module, Module.office);
     expect(Destination.notes.module, Module.office);
@@ -45,6 +46,12 @@ void main() {
     expect(switched.module, Module.office);
     expect(switched.previous, inOffice.previous);
     expect(switched.previous, Module.time);
+  });
+
+  test('daylog://energy opens the Record page and the other pages have their links', () {
+    expect(destinationFromUri(Uri.parse('daylog://energy')), Destination.energy);
+    expect(destinationFromUri(Uri.parse('daylog://energyDay')), Destination.energyDay);
+    expect(destinationFromUri(Uri.parse('daylog://energyhistory')), Destination.energyHistory);
   });
 
   test('daylog://calendar and daylog://notes open the Office pages', () {

@@ -11,6 +11,9 @@ enum Destination {
   missions,
   calendar,
   notes,
+  energy,
+  energyDay,
+  energyHistory,
   settings;
 
   /// The name in a `daylog://<name>` link.
@@ -28,6 +31,9 @@ enum Destination {
     missions => IconAsset.missions,
     calendar => IconAsset.calendar,
     notes => IconAsset.notes,
+    energy => IconAsset.bolt,
+    energyDay => IconAsset.statistics,
+    energyHistory => IconAsset.calendar,
     settings => IconAsset.gear,
   };
 
@@ -39,6 +45,9 @@ enum Destination {
     missions => l.app_tabMissions,
     calendar => l.app_tabCalendar,
     notes => l.app_tabNotes,
+    energy => l.energy_tabRecord,
+    energyDay => l.energy_tabDay,
+    energyHistory => l.energy_tabHistory,
     settings => l.app_tabSettings,
   };
 }

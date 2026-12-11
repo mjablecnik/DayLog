@@ -12,7 +12,7 @@ Destination? destinationFromUri(Uri uri) {
       ? uri.host
       : (uri.pathSegments.isEmpty ? '' : uri.pathSegments.first);
   for (final Destination destination in Destination.values) {
-    if (destination.linkName == name.toLowerCase()) return destination;
+    if (destination.linkName.toLowerCase() == name.toLowerCase()) return destination;
   }
   return null;
 }

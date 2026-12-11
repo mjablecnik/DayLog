@@ -1,24 +1,27 @@
 import 'package:flutter/foundation.dart';
 
 import '../l10n/app_localizations.dart';
+import '../ui_kit/common/app_icon.dart';
 import 'destination.dart';
 
 enum Module {
   time([Destination.timer, Destination.history, Destination.statistics]),
   quests([Destination.quests, Destination.missions]),
-  calendar([Destination.calendar]),
-  notes([Destination.notes]),
+  office([Destination.calendar, Destination.notes]),
   settings([Destination.settings]);
 
   const Module(this.pages);
 
   final List<Destination> pages;
 
-  static const launchable = [time, quests, calendar, notes];
+  static const launchable = [time, quests, office];
 
-  String get icon => pages.first.icon;
+  /// The Module icon: its own asset for the Office module, else the first page icon.
+  String get icon => this == office ? IconAsset.briefcase : pages.first.icon;
 
-  String label(AppLocalizations strings) => pages.first.label(strings);
+  /// The Module name: its own string for the Office module, else the first page label.
+  String label(AppLocalizations strings) =>
+      this == office ? strings.shell_moduleOffice : pages.first.label(strings);
 }
 
 @immutable

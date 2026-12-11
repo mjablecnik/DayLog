@@ -2364,7 +2364,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get shell_drawerSectionTasks => 'Úkoly a cíle';
 
   @override
-  String get shell_drawerSectionOrganization => 'Organizace';
+  String get shell_drawerSectionOffice => 'Kancelář';
+
+  @override
+  String get shell_moduleOffice => 'Kancelář';
 
   @override
   String shell_moduleButtonLabel(String module) {

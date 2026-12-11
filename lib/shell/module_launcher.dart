@@ -20,6 +20,12 @@ Future<Module?> showModuleLauncher(
   builder: (_) => ModuleLauncher(current: current),
 );
 
+/// Splits [modules] into rows of at most two, the last row holding one Module when the count is odd.
+List<List<Module>> launcherRows(List<Module> modules) => [
+  for (var i = 0; i < modules.length; i += 2)
+    modules.sublist(i, i + 2 > modules.length ? modules.length : i + 2),
+];
+
 class ModuleLauncher extends StatelessWidget {
   const ModuleLauncher({super.key, required this.current});
 
@@ -33,15 +39,17 @@ class ModuleLauncher extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var index = 0; index < Module.launchable.length; index += 2) ...[
+          for (final (index, row) in launcherRows(Module.launchable).indexed) ...[
             if (index > 0) const SizedBox(height: Space.s12),
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: _tile(Module.launchable[index])),
-                  const SizedBox(width: Space.s12),
-                  Expanded(child: _tile(Module.launchable[index + 1])),
+                  Expanded(child: _tile(row.first)),
+                  if (row.length > 1) ...[
+                    const SizedBox(width: Space.s12),
+                    Expanded(child: _tile(row.last)),
+                  ],
                 ],
               ),
             ),

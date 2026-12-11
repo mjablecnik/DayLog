@@ -3117,9 +3117,13 @@
   "@shell_drawerSectionTasks": {
     "description": "Heading of the drawer section with quests and missions."
   },
-  "shell_drawerSectionOrganization": "Organizace",
-  "@shell_drawerSectionOrganization": {
-    "description": "Heading of the drawer section with the calendar and notes."
+  "shell_drawerSectionOffice": "Kancelář",
+  "@shell_drawerSectionOffice": {
+    "description": "Heading of the drawer section with the calendar and notes (the Office module)."
+  },
+  "shell_moduleOffice": "Kancelář",
+  "@shell_moduleOffice": {
+    "description": "Name of the Office module (calendar and notes) in the module launcher and on the module button."
   },
   "shell_moduleButtonLabel": "{module}, přepnout modul",
   "@shell_moduleButtonLabel": {

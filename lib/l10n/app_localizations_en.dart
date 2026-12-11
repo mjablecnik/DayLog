@@ -2315,7 +2315,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shell_drawerSectionTasks => 'Tasks and goals';
 
   @override
-  String get shell_drawerSectionOrganization => 'Organization';
+  String get shell_drawerSectionOffice => 'Office';
+
+  @override
+  String get shell_moduleOffice => 'Office';
 
   @override
   String shell_moduleButtonLabel(String module) {

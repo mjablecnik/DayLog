@@ -1,4 +1,5 @@
 import 'package:daylog/core/ui_preferences.dart';
+import 'package:daylog/shell/module_launcher.dart';
 import 'package:daylog/shell/destination.dart';
 import 'package:daylog/shell/module.dart';
 import 'package:daylog/shell/module_bar.dart';
@@ -58,5 +59,37 @@ void main() {
     expect(taps, 0);
     await tester.tap(button);
     expect(taps, 1);
+  });
+
+  testWidgets('the Office module bar has two tabs and switches pages', (tester) async {
+    Destination? selected;
+    await pumpCommon(
+      tester,
+      Align(
+        alignment: Alignment.bottomCenter,
+        child: ModuleBar(
+          location: ShellLocation.at(Destination.calendar),
+          side: ModuleButtonSide.left,
+          hasPrevious: false,
+          onSelectPage: (page) => selected = page,
+          onOpenLauncher: () {},
+          onPreviousModule: () {},
+        ),
+      ),
+    );
+    expect(find.byKey(moduleBarTabKey(Destination.calendar)), findsOneWidget);
+    expect(find.byKey(moduleBarTabKey(Destination.notes)), findsOneWidget);
+    expect(find.byKey(moduleBarTabKey(Destination.timer)), findsNothing);
+    await tester.tap(find.byKey(moduleBarTabKey(Destination.notes)));
+    expect(selected, Destination.notes);
+  });
+
+  test('launcherRows puts a single trailing module in its own row', () {
+    expect(launcherRows(Module.launchable).map((r) => r.length), [2, 1]);
+    expect(
+      launcherRows([...Module.launchable, Module.settings]).map((r) => r.length),
+      [2, 2],
+    );
+    expect(launcherRows(const []), isEmpty);
   });
 }

@@ -24,6 +24,7 @@ import 'package:daylog/shell/app_drawer.dart';
 import 'package:daylog/shell/app_shell.dart';
 import 'package:daylog/shell/module.dart';
 import 'package:daylog/shell/module_bar.dart';
+import 'package:daylog/shell/module_launcher.dart';
 import 'package:daylog/shell/destination.dart';
 import 'package:daylog/shell/reconcile_banner.dart';
 import 'package:daylog/shell/splash_screen.dart';
@@ -237,6 +238,38 @@ void main() {
       await open(tester, Destination.quests);
       expect(shown(tester), Destination.quests);
       expect(find.byType(SettingsScreen), findsNothing);
+    });
+
+    shellTest('the launcher shows three tiles and Kancelář spans the width', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await settle(tester);
+      await tester.tap(find.byKey(moduleButtonKey));
+      await tester.pumpAndSettle();
+      for (final module in [Module.time, Module.quests, Module.office]) {
+        expect(find.byKey(launcherTileKey(module)), findsOneWidget);
+      }
+      expect(find.text('Calendar · Notes'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(launcherTileKey(Module.office)),
+          matching: find.text('Office'),
+        ),
+        findsOneWidget,
+      );
+      final quests = tester.getSize(find.byKey(launcherTileKey(Module.quests)));
+      final office = tester.getSize(find.byKey(launcherTileKey(Module.office)));
+      expect(office.width, greaterThan(quests.width * 1.9));
+    });
+
+    shellTest('the Drawer section is named Office, never Organization', (tester) async {
+      await pumpApp(tester);
+      await settle(tester);
+      await tester.tap(find.byType(MenuButton).hitTestable().first);
+      await tester.pumpAndSettle();
+      expect(find.text('OFFICE'), findsWidgets);
+      expect(find.textContaining('rganiz'), findsNothing);
     });
 
     shellTest('the Timer is the first page', (tester) async {

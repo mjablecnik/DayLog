@@ -3721,11 +3721,17 @@ abstract class AppLocalizations {
   /// **'Úkoly a cíle'**
   String get shell_drawerSectionTasks;
 
-  /// Heading of the drawer section with the calendar and notes.
+  /// Heading of the drawer section with the calendar and notes (the Office module).
   ///
   /// In cs, this message translates to:
-  /// **'Organizace'**
-  String get shell_drawerSectionOrganization;
+  /// **'Kancelář'**
+  String get shell_drawerSectionOffice;
+
+  /// Name of the Office module (calendar and notes) in the module launcher and on the module button.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kancelář'**
+  String get shell_moduleOffice;
 
   /// Accessible label of the module launcher button.
   ///

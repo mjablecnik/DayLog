@@ -97,9 +97,8 @@ class AppDrawer extends StatelessWidget {
                     section(strings.shell_drawerSectionTasks, const [
                       Module.quests,
                     ]),
-                    section(strings.shell_drawerSectionOrganization, const [
-                      Module.calendar,
-                      Module.notes,
+                    section(strings.shell_drawerSectionOffice, const [
+                      Module.office,
                     ]),
                     const Spacer(),
                     const Divider(height: Metrics.hairline),

@@ -7,6 +7,7 @@ import '../../../theme/app_theme.dart';
 import '../../../theme/tokens.dart';
 import '../../../ui_kit/common/app_icon.dart';
 import '../../../ui_kit/controls/app_buttons.dart';
+import '../../../ui_kit/sheet/app_dialog.dart';
 import '../widgets/energy_format.dart';
 
 /// The time of day [picked] as the latest moment at or before [now]: yesterday when it is still ahead today.
@@ -18,7 +19,7 @@ DateTime latestBefore(DateTime now, TimeOfDay picked) {
 /// "Jdeš spát?": asks for the time of falling asleep, prefilled with [initial] (now by default).
 /// Returns the chosen start, or null when cancelled.
 Future<DateTime?> showSleepDialog(BuildContext context, {DateTime? initial}) =>
-    showDialog<DateTime>(context: context, builder: (_) => SleepDialog(initial: initial));
+    showAppDialog<DateTime>(context, builder: (_) => SleepDialog(initial: initial));
 
 class SleepDialog extends ConsumerStatefulWidget {
   const SleepDialog({super.key, this.initial});

@@ -7,7 +7,7 @@ import 'package:daylog/theme/tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../energy/ui/energy_harness.dart';
+import '../energy/ui/_energy_harness.dart';
 
 /// Golden comparison of the Energy module in Czech and in both themes on a
 /// 390x844 screen, to be compared by eye with `.design/energy-preview/renders/`.

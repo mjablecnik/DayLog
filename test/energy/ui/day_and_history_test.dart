@@ -11,7 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
-import 'energy_harness.dart';
+import '_energy_harness.dart';
 
 void main() {
   final today = DateTime(2026, 12, 11);

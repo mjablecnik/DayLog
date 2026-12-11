@@ -1,11 +1,16 @@
 import 'package:daylog/energy/data/energy_models.dart';
 import 'package:daylog/energy/ui/screens/record_screen.dart';
+import 'package:daylog/energy/ui/sheets/entry_sheet.dart';
+import 'package:daylog/energy/ui/sheets/morning_sheet.dart';
+import 'package:daylog/energy/ui/sheets/note_sheet.dart';
+import 'package:daylog/energy/ui/sheets/tag_picker_sheet.dart';
+import 'package:daylog/energy/ui/sheets/sleep_dialog.dart';
 import 'package:daylog/ui_kit/controls/value_slider.dart';
 import 'package:daylog/ui_kit/sheet/app_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'energy_harness.dart';
+import '_energy_harness.dart';
 
 void main() {
   final at = DateTime(2026, 12, 11, 17, 30);
@@ -30,6 +35,7 @@ void main() {
       expect(find.text('Note'), findsOneWidget);
       expect(find.text('Going to sleep'), findsOneWidget);
       await tapText(tester, h, 'New entry');
+      expect(find.byType(MorningSheet), findsOneWidget);
       expect(find.text('Good morning'), findsOneWidget);
     });
 
@@ -45,6 +51,7 @@ void main() {
       expect(find.text('32 min ago'), findsOneWidget);
       expect(find.textContaining('Today 1 entry'), findsOneWidget);
       await tapText(tester, h, 'New entry');
+      expect(find.byType(EntrySheet), findsOneWidget);
       expect(find.text('How do you feel now?'), findsOneWidget);
     });
 
@@ -62,6 +69,7 @@ void main() {
     energyTest('Going to sleep asks, then shows the night card with its actions', (tester, h) async {
       await h.pump(tester, const RecordScreen());
       await tapText(tester, h, 'Going to sleep');
+      expect(find.byType(SleepDialog), findsOneWidget);
       expect(find.text('Going to sleep?'), findsOneWidget);
       await tapText(tester, h, 'Good night');
       expect(find.byKey(RecordScreen.nightKey), findsOneWidget);
@@ -151,6 +159,7 @@ void main() {
       await tester.enterText(find.byKey(const ValueKey<String>('energy-note-field')), 'Long meeting');
       await tester.tap(find.byKey(const ValueKey<String>('tag-row')));
       await h.settle(tester);
+      expect(find.byType(TagPickerSheet), findsOneWidget);
       expect(find.text('Done · 0'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey<String>('tag-meeting')));
       await tester.pump();
@@ -201,6 +210,7 @@ void main() {
     energyTest('the note sheet opens the keyboard, disables Save until there is text and saves a note', (tester, h) async {
       await h.pump(tester, const RecordScreen());
       await tapText(tester, h, 'Note');
+      expect(find.byType(NoteSheet), findsOneWidget);
       expect(find.text('Save note'), findsOneWidget);
       final editable = tester.widget<EditableText>(find.byType(EditableText));
       expect(editable.focusNode.hasFocus, isTrue);

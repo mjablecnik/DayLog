@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
-import 'energy_harness.dart';
+import '_energy_harness.dart';
 
 void main() {
   final shared = <(String, String)>[];

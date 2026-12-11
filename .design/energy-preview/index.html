@@ -1,0 +1,637 @@
+<title>DayLog Energie</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Review sheet of the Energy module. Mockups follow the DayLog redesign tokens (.design/redesign-preview). */
+:root {
+  --bg: #F2F5F9; --surface: #FFFFFF; --fg: #15202B; --muted: #56636F; --line: #DCE4EE;
+  --accent: #2B7287; --accent-soft: rgba(43,114,135,.12);
+  --font: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0B0F14; --surface: #141B24; --fg: #E6EAF2; --muted: #9AA6B4; --line: #253244; --accent: #78B4C4; --accent-soft: rgba(120,180,196,.16); color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0B0F14; --surface: #141B24; --fg: #E6EAF2; --muted: #9AA6B4; --line: #253244; --accent: #78B4C4; --accent-soft: rgba(120,180,196,.16); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 64px; }
+.wrap { max-width: 1340px; margin: 0 auto; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 28px; font-weight: 800; letter-spacing: -.015em; }
+h3 { font-size: 19px; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: 16.5px; color: var(--muted); max-width: 75ch; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+header.top { padding-block: 40px 24px; display: grid; gap: 14px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: 10px; }
+.bar .wrap { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { text-decoration: none; color: var(--fg); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; align-items: center; }
+.seg span { font-size: 13px; color: var(--muted); padding-inline: 8px 4px; }
+.seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section.part { padding-block: 48px 8px; border-top: 1px solid var(--line); margin-top: 40px; scroll-margin-top: 70px; display: grid; gap: 24px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+ul.l { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+ul.l li::marker { color: var(--accent); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(289px, 1fr)); gap: 36px 24px; }
+.shot { display: grid; gap: 10px; align-content: start; min-width: 0; justify-items: start; }
+.shot > b { font-size: 15.5px; }
+.shot > b small { font-weight: 600; color: var(--accent); font-size: 12.5px; letter-spacing: .04em; margin-right: 6px; }
+.shot > p { font-size: 13.5px; color: var(--muted); max-width: 289px; }
+.pf { width: 289px; height: 625px; border-radius: 30px; overflow: hidden; position: relative; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(10,20,30,.10); background: #000; flex: none; }
+.pf > .scr { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(.741); transform-origin: 0 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+code { font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* =====================  APP MOCKUPS  ===================== */
+#mocks[data-app="light"] .scr {
+  --bg:#EDF1F6; --raised:#F8FAFD; --card:#FFFFFF; --line:rgba(21,32,43,.08); --line2:rgba(21,32,43,.13);
+  --tx:#15202B; --dim:rgba(21,32,43,.68); --faint:rgba(21,32,43,.46); --ac:#2B7287; --acs:rgba(43,114,135,.13);
+  --onac:#F4FAFC; --tone:rgba(21,32,43,.05); --sh:0 1px 2px rgba(21,32,43,.05),0 6px 18px rgba(21,32,43,.06);
+  --scrim:rgba(21,32,43,.45); --sheet:#F8FAFD; --glow-btn:0 4px 16px rgba(43,114,135,.32);
+  --mood:#B0632A; --meet:#A766F1; --navi:rgba(21,32,43,.58); --kb:#D1D5DB; --key:#FFFFFF;
+  --lock1:#5B7FA0; --lock2:#2A3F57;
+}
+#mocks[data-app="dark"] .scr {
+  --bg:#0F1319; --raised:#161D27; --card:#18202B; --line:rgba(230,234,242,.08); --line2:rgba(230,234,242,.14);
+  --tx:#E6EAF2; --dim:rgba(230,234,242,.68); --faint:rgba(230,234,242,.42); --ac:#78B4C4; --acs:rgba(120,180,196,.16);
+  --onac:#08131A; --tone:rgba(230,234,242,.06); --sh:none;
+  --scrim:rgba(7,10,16,.72); --sheet:#18202B; --glow-btn:0 0 26px rgba(120,180,196,.45);
+  --mood:#E59A62; --meet:#B27CF0; --navi:rgba(230,234,242,.55); --kb:#2B2F36; --key:#4A4E55;
+  --lock1:#1D2B3B; --lock2:#090D13;
+}
+.scr { background: var(--bg); color: var(--tx); font-family: var(--font); display: flex; flex-direction: column; overflow: hidden; font-size: 16px; line-height: 1.3; position: relative; }
+.scr * { box-sizing: border-box; }
+.scr svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.scr .body { flex: 1; min-height: 0; overflow: hidden; position: relative; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+.tb { height: 64px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 20px; flex: none; }
+.ttl { font-weight: 600; letter-spacing: -.015em; font-size: 22px; }
+.ttl small { display: block; font-size: 13.5px; font-weight: 500; color: var(--dim); letter-spacing: 0; margin-top: 1px; }
+.ib { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--dim); flex: none; }
+.ib.t { background: var(--tone); }
+.cap { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+.num { font-variant-numeric: tabular-nums; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.grp { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.grp > * + * { border-top: 1px solid var(--line); }
+
+/* module bar */
+.nav { height: 84px; flex: none; display: flex; align-items: stretch; background: var(--raised); border-top: 1px solid var(--line); padding: 0 6px 18px; }
+.nav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 500; color: var(--navi); }
+.nav a.on { color: var(--ac); font-weight: 700; }
+.nav .mod { flex: none; width: 66px; display: grid; place-items: center; }
+.nav .mod > div { width: 50px; height: 50px; border-radius: 16px; background: var(--ac); color: var(--onac); display: grid; place-items: center; box-shadow: var(--glow-btn); }
+.nav .vsep { width: 1px; background: var(--line2); margin: 16px 6px; flex: none; }
+
+/* controls */
+.btn { height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16.5px; flex: 1; }
+.btn.bp { background: var(--ac); color: var(--onac); box-shadow: var(--glow-btn); }
+.btn.ton { background: var(--tone); color: var(--tx); }
+.btn.dst { background: #D96B5A; color: #2B0F0A; }
+.btns { display: flex; gap: 10px; }
+.fld { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; }
+.fld.focus { border: 2px solid var(--ac); padding: 10px 13px; }
+.fld .ph { font-size: 16px; color: var(--faint); }
+.fld .val { font-size: 16px; }
+.caret { display: inline-block; width: 2px; height: 19px; background: var(--ac); vertical-align: -3px; margin-left: 1px; }
+.chiptime { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 11px; background: var(--tone); font-size: 14.5px; font-weight: 650; color: var(--tx); }
+.chiptime svg.i { width: 16px; height: 16px; color: var(--dim); }
+.lbl { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.lbl b { font-size: 15.5px; font-weight: 650; }
+.lbl .v { font-size: 20px; font-weight: 750; color: var(--ac); font-variant-numeric: tabular-nums; }
+.lbl .v.m { color: var(--mood); }
+.lbl em { font-style: normal; font-size: 12.5px; color: var(--faint); font-weight: 600; }
+.slider { position: relative; height: 30px; }
+.slider .trk { position: absolute; left: 0; right: 0; top: 11px; height: 8px; border-radius: 4px; background: var(--tone); border: 1px solid var(--line); }
+.slider .fill { position: absolute; left: 0; top: 11px; height: 8px; border-radius: 4px; background: var(--ac); }
+.slider .th { position: absolute; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--card); border: 3px solid var(--ac); transform: translateX(-13px); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.slider .ghost { position: absolute; top: 8px; width: 2px; height: 14px; background: var(--faint); transform: translateX(-1px); border-radius: 1px; }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--faint); font-weight: 600; margin-top: 2px; }
+.scale5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.scale5 b { height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 17px; font-weight: 700; background: var(--card); border: 1px solid var(--line); color: var(--dim); font-variant-numeric: tabular-nums; }
+.scale5 b.on { background: color-mix(in srgb, var(--mood) 22%, var(--card)); border: 2px solid var(--mood); color: var(--tx); }
+.scale5.ac b.on { background: color-mix(in srgb, var(--ac) 18%, var(--card)); border-color: var(--ac); }
+.stp { display: inline-flex; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+.stp i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: var(--tx); font-style: normal; }
+.stp span { min-width: 46px; text-align: center; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row .grow { flex: 1; min-width: 0; }
+.cmp .scale5 b { height: 38px; font-size: 16px; border-radius: 11px; }
+.cmp .lbl { margin-bottom: 4px; }
+.cmp .lbl .v { font-size: 18px; }
+.cmp .ends { font-size: 11.5px; margin-top: 0; }
+.stp.sm { padding: 3px; }
+.stp.sm i { width: 34px; height: 34px; }
+.stp.sm span { min-width: 40px; font-size: 16px; }
+.hint { font-size: 12.5px; color: var(--faint); }
+
+/* tags */
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; color: var(--tx); white-space: nowrap; }
+.tag.on { background: color-mix(in srgb, var(--ac) 20%, var(--card)); border-color: color-mix(in srgb, var(--ac) 60%, transparent); }
+.tag.more { color: var(--ac); }
+.mini { font-size: 12.5px; font-weight: 650; padding: 3px 8px; border-radius: 8px; background: var(--tone); color: var(--dim); white-space: nowrap; }
+.mini.on { background: color-mix(in srgb, var(--ac) 20%, var(--card)); color: var(--tx); font-size: 14px; padding: 5px 10px; }
+.tagbtn { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--ac); flex: none; }
+.tagbtn > svg.i { width: 20px; height: 20px; }
+.tagbtn > svg.i:last-child { margin-left: auto; color: var(--faint); }
+.tagbtn .lab { font-size: 15.5px; font-weight: 650; color: var(--tx); }
+.tagbtn .lab em { font-style: normal; font-size: 13px; color: var(--faint); font-weight: 600; }
+.tagbtn .sel { display: flex; gap: 6px; min-width: 0; overflow: hidden; }
+.tsec { display: grid; gap: 7px; }
+.tsec .cap { font-size: 11.5px; }
+
+/* sheet, dialog */
+.scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 4; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 28px 28px 0 0; z-index: 5; padding: 10px 20px 30px; display: flex; flex-direction: column; gap: 16px; }
+.handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line2); margin: 0 auto -4px; }
+.sheet-h { display: flex; align-items: center; gap: 10px; }
+.sheet-h .st { flex: 1; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.sheet-h .st small { display: block; font-size: 13.5px; color: var(--dim); font-weight: 500; letter-spacing: 0; }
+.dlg { position: absolute; left: 26px; right: 26px; top: 50%; transform: translateY(-50%); background: var(--sheet); border-radius: 26px; padding: 24px 22px 20px; z-index: 5; display: grid; gap: 12px; }
+.dlg h4 { margin: 0; font-size: 21px; font-weight: 650; }
+.dlg p { font-size: 15px; color: var(--dim); line-height: 1.45; }
+.fadebot { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, var(--sheet) 70%); z-index: 6; padding: 40px 20px 30px; display: flex; gap: 10px; }
+
+/* home */
+.hero { padding: 18px; display: grid; gap: 14px; }
+.hero .big { font-size: 56px; font-weight: 650; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero .big small { font-size: 24px; color: var(--dim); font-weight: 600; }
+.meter { height: 10px; border-radius: 5px; background: var(--tone); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ac); border-radius: 5px; }
+.pri-act { height: 64px; border-radius: 20px; background: var(--ac); color: var(--onac); box-shadow: var(--glow-btn); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 750; }
+.acts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.act { height: 54px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 650; font-size: 15.5px; color: var(--tx); }
+.act svg.i { width: 20px; height: 20px; color: var(--ac); }
+.info { display: flex; align-items: center; gap: 12px; padding: 13px 16px; font-size: 14.5px; }
+.info .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acs); color: var(--ac); flex: none; }
+.info .ic svg.i { width: 18px; height: 18px; }
+.info .grow { flex: 1; min-width: 0; }
+.info .s { font-size: 13px; color: var(--dim); }
+
+/* day overview */
+.dnav { display: flex; align-items: center; gap: 4px; }
+.stats4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stats4 > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px; display: grid; gap: 2px; }
+.stats4 b { font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stats4 span { font-size: 11.5px; color: var(--dim); font-weight: 600; line-height: 1.2; }
+.chart { padding: 12px 12px 8px; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart .ax { font: 600 10.5px var(--font); fill: var(--faint); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--dim); font-weight: 600; padding: 2px 4px 0; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.erow { display: flex; gap: 12px; padding: 11px 14px; align-items: flex-start; }
+.erow .t { width: 42px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 1px; flex: none; }
+.erow .grow { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.erow .vals { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.erow .vals .e { font-weight: 750; color: var(--ac); font-size: 15px; }
+.erow .vals .m { font-weight: 700; color: var(--mood); font-size: 14px; }
+.erow .vals .f { font-size: 13px; color: var(--dim); font-weight: 600; }
+.erow .nt { font-size: 14px; color: var(--dim); line-height: 1.35; }
+.erow .badge { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ac); }
+.empty { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 34px 20px; }
+.empty .ei { width: 64px; height: 64px; border-radius: 20px; background: var(--acs); color: var(--ac); display: grid; place-items: center; }
+.empty .ei svg.i { width: 30px; height: 30px; }
+.empty b { font-size: 18px; }
+.empty p { font-size: 14.5px; color: var(--dim); max-width: 28ch; line-height: 1.4; }
+
+/* calendar */
+.cg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cg .wd { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--faint); text-align: center; padding: 4px 0; }
+.cg .d { height: 50px; border-radius: 12px; display: grid; justify-items: center; align-content: center; gap: 4px; font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cg .d.out { color: var(--faint); opacity: .5; }
+.cg .d.has { background: var(--card); border: 1px solid var(--line); }
+.cg .d i { display: block; width: 22px; height: 4px; border-radius: 2px; background: var(--ac); }
+.cg .d.today { border: 2px solid var(--ac); }
+.cg .d.pick { background: var(--ac); color: var(--onac); }
+.cg .d.pick i { background: var(--onac) !important; }
+
+/* settings */
+.row-s { display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 56px; }
+.row-s .tt { font-size: 16px; font-weight: 600; }
+.row-s .tt small { display: block; font-size: 12.5px; color: var(--dim); font-weight: 500; margin-top: 2px; }
+.row-s .vv { margin-left: auto; color: var(--dim); font-size: 14.5px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.row-s .vv svg.i { width: 20px; height: 20px; color: var(--faint); }
+.row-s .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--acs); color: var(--ac); flex: none; }
+.row-s .ic svg.i { width: 19px; height: 19px; }
+.sw { width: 50px; height: 30px; border-radius: 15px; background: var(--ac); position: relative; flex: none; margin-left: auto; }
+.sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.sw.off { background: var(--line2); }
+.sw.off::after { right: auto; left: 3px; }
+.sg { display: flex; background: var(--tone); border-radius: 12px; padding: 3px; }
+.sg b { flex: 1; text-align: center; font-size: 14px; font-weight: 600; padding: 7px 2px; border-radius: 9px; color: var(--dim); }
+.sg b.on { background: var(--card); color: var(--ac); box-shadow: var(--sh); }
+
+/* launcher */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; display: grid; gap: 10px; min-height: 108px; align-content: start; }
+.tile.on { border: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 8%, var(--card)); padding: 13px; }
+.tile .mi { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--acs); color: var(--ac); }
+.tile.on .mi { background: var(--ac); color: var(--onac); }
+.tile .mn { font-size: 17px; font-weight: 700; }
+.tile .ms { font-size: 12.5px; color: var(--dim); margin-top: -6px; }
+
+/* lock screen */
+.lock { background: linear-gradient(170deg, var(--lock1), var(--lock2)); color: #fff; align-items: center; }
+.lock .clk { margin-top: 70px; font-size: 84px; font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lock .dt { font-size: 18px; font-weight: 600; opacity: .85; margin-top: 6px; }
+.ntf { margin: 0 10px; width: calc(100% - 20px); background: rgba(245,245,247,.82); color: #111; border-radius: 22px; padding: 12px 14px; display: grid; gap: 4px; backdrop-filter: blur(20px); }
+#mocks[data-app="dark"] .ntf { background: rgba(40,44,52,.86); color: #f2f2f2; }
+.ntf .h { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .75; font-weight: 600; }
+.ntf .h .ai { width: 22px; height: 22px; border-radius: 6px; background: #2B7287; display: grid; place-items: center; color: #fff; }
+.ntf .h .ai svg.i { width: 14px; height: 14px; }
+.ntf .h .w { margin-left: auto; font-weight: 500; }
+.ntf b { font-size: 15.5px; }
+.ntf p { font-size: 15px; line-height: 1.3; }
+.nacts { margin: 8px 10px 0; width: calc(100% - 20px); border-radius: 16px; overflow: hidden; background: rgba(245,245,247,.82); color: #111; backdrop-filter: blur(20px); }
+#mocks[data-app="dark"] .nacts { background: rgba(40,44,52,.86); color: #f2f2f2; }
+.nacts div { padding: 14px 16px; font-size: 16.5px; display: flex; justify-content: space-between; align-items: center; }
+.nacts div + div { border-top: 1px solid rgba(127,127,127,.25); }
+.nacts svg.i { width: 20px; height: 20px; }
+.kbd { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; background: var(--kb); z-index: 7; padding: 8px 4px; display: grid; gap: 9px; align-content: start; }
+.kbd div { display: flex; gap: 5px; justify-content: center; }
+.kbd span { height: 42px; flex: 0 0 33px; border-radius: 6px; background: var(--key); display: grid; place-items: center; font-size: 19px; color: var(--tx); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.kbd span.w { flex: 0 0 190px; font-size: 14px; }
+.kbd span.s { flex: 0 0 48px; font-size: 13px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-belloff" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7M10.3 21a1.94 1.94 0 0 0 3.4 0M2 2l20 20"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-6"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-cl" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-cr" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-quests" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+</svg>
+
+<div class="bar"><div class="wrap">
+  <nav class="jump" aria-label="Sekce">
+    <a href="#tok">Jak to funguje</a><a href="#obrazovky">Obrazovky</a><a href="#rozhodnuti">Rozhodnutí</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Téma náhledů"><span>Náhled</span>
+    <button type="button" data-t="dark" aria-pressed="true">Tmavé</button>
+    <button type="button" data-t="light" aria-pressed="false">Světlé</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">DayLog 1.1.0 · nový modul</div>
+  <h1>Energie</h1>
+  <p class="lead">Sedm až deset krátkých záznamů denně: jak se cítíš, kolik máš energie a co se změnilo. Ráno se k tomu přidá spánek. Náhled vychází ze zadání ENERGY MAP a z toho, na čem jsme se dohodli 11. 12. 2026. Mockupy používají stejné barvy, písmo a lištu modulů jako redesign DayLogu.</p>
+</header>
+
+<section class="part" id="tok" style="border-top:0;margin-top:0;padding-top:0">
+  <div class="grid2">
+    <div class="panel"><h3>Den s Energií</h3><ul class="l">
+      <li><b>Večer</b> klepneš na „Jdu spát“. Uloží se čas usnutí a připomínky se do rána ztiší.</li>
+      <li><b>Ráno</b> otevřeš aplikaci a první záznam dne je ranní: spánek (časy, kvalita, probuzení v noci), energie, nálada.</li>
+      <li><b>Přes den</b> chodí připomínky s vlastním zvukem. Posuvníky začínají na posledních hodnotách, takže stačí posunout, co se změnilo, nebo klepnout „Beze změny“.</li>
+      <li><b>Kdykoli</b> můžeš napsat samostatnou poznámku, třeba „bolí mě hlava“.</li>
+      <li><b>Přehled</b> dne ukáže graf energie a nálady, schůzky z Kalendáře, souhrn a všechny záznamy.</li>
+    </ul></div>
+    <div class="panel"><h3>Co platí pro všechny obrazovky</h3><ul class="l">
+      <li>Energie a soustředění jsou 0–100 % s popsanými konci. Nálada a kvalita spánku jsou 1–5.</li>
+      <li>Čas záznamu je vždy předvyplněný a vždy jde změnit klepnutím na čip s časem.</li>
+      <li>Každé uložení vytvoří nový záznam. „Beze změny“ je také záznam, se stejnými hodnotami a vlastním časem.</li>
+      <li>Graf nekreslí hodnoty mezi měřeními, body jsou jen tam, kde je záznam.</li>
+      <li>Modul má v liště tři stránky: <b>Záznam</b>, <b>Den</b>, <b>Historie</b>. Nastavení je v Nastavení aplikace.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="part" id="obrazovky">
+  <div><div class="eyebrow">Náhled</div><h2>Obrazovky</h2></div>
+  <div id="mocks" data-app="dark" class="shots"></div>
+</section>
+
+<section class="part" id="rozhodnuti">
+  <div><div class="eyebrow">Shrnutí</div><h2>Rozhodnutí</h2></div>
+  <div class="panel"><div class="tbl"><table>
+    <tr><th>Téma</th><th>Rozhodnutí</th></tr>
+    <tr><td>Kde modul je</td><td>Nový modul DayLogu „Energie“ (dlaždice v nabídce modulů), stránky Záznam, Den, Historie. Odkaz <code>daylog://energy</code>. Verze <code>1.1.0-dev.0</code>.</td></tr>
+    <tr><td>Ranní záznam</td><td>První záznam dne, den začíná ve 4:00 jako jinde v DayLogu. Čas probuzení je předvyplněn na „teď“ a jde změnit. Čas usnutí je z „Jdu spát“; když chybí, formulář se na něj zeptá. Délka spánku se počítá. Kvalita spánku 1–5, probuzení v noci (krokovač, výchozí 0), energie, nálada, soustředění, poznámka. Štítky ne.</td></tr>
+    <tr><td>Denní záznam</td><td>Pole „Co se změnilo?“, energie, nálada, soustředění na posledních hodnotách, štítky. „Beze změny“ uloží kopii posledních hodnot s aktuálním časem.</td></tr>
+    <tr><td>Samostatná poznámka</td><td>Text a štítky, bez čísel. V grafu jako značka na časové ose, do průměrů se nepočítá.</td></tr>
+    <tr><td>Jdu spát</td><td>Uloží čas usnutí a pozastaví připomínky do prvního záznamu dalšího dne.</td></tr>
+    <tr><td>Připomínky</td><td>Interval (výchozí 60 min) v aktivním okně (výchozí 8:00–21:00), jdou vypnout. Vlastní zvuk. Připomínka, která by padla do časované události Kalendáře DayLogu, se vynechá. Celodenní události se neberou v potaz. Notifikace má tlačítka „Beze změny“ a „Zapsat“. Nevyřízená notifikace se nahradí novou.</td></tr>
+    <tr><td>Štítky (22)</td><td>Jídlo a pití: Káva, Čaj, Energetický nápoj, Jídlo, Svačina, Sladké, Voda, Alkohol · Pohyb: Fitness, Sport, Tanec, Procházka / venku · Tělo: Šlofík, Bolest / nemoc, Odpočinek · Práce a lidi: Soustředěná práce, Schůzka, Setkání s přáteli, Stres · Volno: TV, Hry na PC, Mobil / sociální sítě. Ve formuláři jen jeden řádek „Štítky“ s vybranými čipy; klepnutí otevře výběr se všemi skupinami na jedné obrazovce.</td></tr>
+    <tr><td>Data</td><td>Lokální SQLite (Drift) jako zbytek DayLogu, součást zálohy. Export do CSV.</td></tr>
+    <tr><td>Mimo rozsah</td><td>Týdenní a měsíční grafy, AI, Apple Health, kalendář iPhonu, úprava seznamu štítků v aplikaci.</td></tr>
+  </table></div></div>
+</section>
+</div>
+
+<script>
+const I = (id, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const nav = (on) => `<div class="nav"><div class="mod"><div>${I('bolt')}</div></div><div class="vsep"></div>
+  ${[['Záznam', 'today'], ['Den', 'chart'], ['Historie', 'cal']].map(([l, ic]) => `<a class="${l === on ? 'on' : ''}">${I(ic)}${l}</a>`).join('')}</div>`;
+const slider = (v, ghost) => `<div class="slider"><div class="trk"></div><div class="fill" style="width:${v}%"></div>${ghost != null ? `<div class="ghost" style="left:${ghost}%"></div>` : ''}<div class="th" style="left:${v}%"></div></div>`;
+const scale5 = (on, cls = '') => `<div class="scale5 ${cls}">${[1, 2, 3, 4, 5].map((n) => `<b class="${n === on ? 'on' : ''}">${n}</b>`).join('')}</div>`;
+const energy = (v, ghost, hint) => `<div><div class="lbl"><b>Energie</b>${hint ? `<em>${hint}</em>` : ''}<span class="v">${v} %</span></div>${slider(v, ghost)}<div class="ends"><span>0 · úplně bez energie</span><span>100 · plná energie</span></div></div>`;
+const mood = (v) => `<div><div class="lbl"><b>Nálada</b><span class="v m">${v} / 5</span></div>${scale5(v)}<div class="ends"><span>1 · mizerná</span><span>5 · skvělá</span></div></div>`;
+const focus = (v) => `<div><div class="lbl"><b>Soustředění <em>· nepovinné</em></b><span class="v">${v} %</span></div>${slider(v)}<div class="ends"><span>0 · nesoustředím se</span><span>100 · plně soustředěný</span></div></div>`;
+const tag = (t, on) => `<span class="tag ${on ? 'on' : ''}">${t}</span>`;
+const GROUPS = [
+  ['🍽', 'Jídlo a pití', ['☕ Káva', '🍵 Čaj', '🥤 Energetický nápoj', '🍽 Jídlo', '🥪 Svačina', '🍰 Sladké', '💧 Voda', '🍺 Alkohol']],
+  ['🏃', 'Pohyb', ['🏋️ Fitness', '🏃 Sport', '💃 Tanec', '🚶 Procházka / venku']],
+  ['🧍', 'Tělo', ['😴 Šlofík', '🤕 Bolest / nemoc', '🧘 Odpočinek']],
+  ['💼', 'Práce a lidi', ['💻 Soustředěná práce', '👥 Schůzka', '🫂 Setkání s přáteli', '😤 Stres']],
+  ['🎮', 'Volno', ['📺 TV', '🎮 Hry na PC', '📱 Mobil / sociální sítě']],
+];
+/* Compact tag button: one row in every form; the picker opens over it. */
+const tagBtn = (sel = []) => `<div class="tagbtn">${I('tag')}${sel.length
+  ? `<span class="sel">${sel.slice(0, 2).map((t) => `<span class="mini on">${t}</span>`).join('')}${sel.length > 2 ? `<span class="mini">+${sel.length - 2}</span>` : ''}</span>`
+  : '<span class="lab">Štítky <em>· nepovinné</em></span>'}${I('cr')}</div>`;
+
+/* Today's data (Thursday 11 December 2026). */
+const DAY = [
+  { t: '7:05', h: 7.08, e: 70, m: 4, f: null, morning: true, note: 'Spal jsem docela dobře, jednou jsem se vzbudil.' },
+  { t: '9:10', h: 9.17, e: 78, m: 4, f: 70, tags: ['☕ Káva'] },
+  { t: '10:40', h: 10.67, e: 82, m: 5, f: 85, tags: ['💻 Soustředěná práce'] },
+  { t: '12:15', h: 12.25, e: 60, m: 3, f: 55, tags: ['🍽 Jídlo'], note: 'Po obědě těžký.' },
+  { t: '14:45', h: 14.75, e: 45, m: 3, f: 40, tags: ['👥 Schůzka'], note: 'Dlouhá schůzka, vyždímaný.' },
+  { t: '15:50', h: 15.83, e: 52, m: 3, f: 50, tags: ['☕ Káva', '🥪 Svačina'] },
+  { t: '17:30', h: 17.5, e: 66, m: 4, f: 60, tags: ['🏋️ Fitness'] },
+];
+const NOTES = [{ t: '16:20', h: 16.33, note: 'Trochu mě bolí hlava.', tags: ['🤕 Bolest / nemoc'] }];
+const MEET = [[13, 14.5, 'Plánování sprintu']];
+
+function chart({ empty = false } = {}) {
+  const W = 330, H = 150, x0 = 26, x1 = W - 6, h0 = 6, h1 = 22;
+  const X = (h) => x0 + (h - h0) / (h1 - h0) * (x1 - x0);
+  const Y = (v) => 8 + (1 - v / 100) * (H - 16);
+  let s = `<svg viewBox="0 0 ${W} ${H + 74}" role="img" aria-label="Graf energie a nálady">`;
+  MEET.forEach(([a, b]) => { s += `<rect x="${X(a)}" y="4" width="${X(b) - X(a)}" height="${H + 48}" rx="5" fill="var(--meet)" opacity=".14"/>`; });
+  [0, 50, 100].forEach((v) => { s += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line2)" stroke-dasharray="${v === 0 ? '' : '3 4'}"/><text class="ax" x="${x0 - 6}" y="${Y(v) + 3.5}" text-anchor="end">${v}</text>`; });
+  if (!empty) {
+    const pts = DAY.map((d) => [X(d.h), Y(d.e)]);
+    s += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/>`;
+    pts.forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="${DAY[i].morning ? 6 : 5}" fill="${DAY[i].morning ? 'var(--card)' : 'var(--ac)'}" stroke="var(--ac)" stroke-width="2.5"/>`; });
+  }
+  /* mood strip */
+  const my = H + 16;
+  s += `<text class="ax" x="${x0 - 6}" y="${my + 14}" text-anchor="end">☺</text><rect x="${x0}" y="${my}" width="${x1 - x0}" height="24" rx="6" fill="var(--tone)"/>`;
+  if (!empty) DAY.forEach((d) => { s += `<rect x="${X(d.h) - 4}" y="${my + 24 - d.m * 4.4}" width="8" height="${d.m * 4.4}" rx="2" fill="var(--mood)"/>`; });
+  /* note markers */
+  if (!empty) [...DAY.filter((d) => d.note), ...NOTES].forEach((n) => { s += `<g transform="translate(${X(n.h) - 6},${my + 30})"><rect width="12" height="12" rx="3" fill="${n.e == null ? 'var(--ac)' : 'var(--line2)'}"/></g>`; });
+  [6, 9, 12, 15, 18, 21].forEach((h) => { s += `<text class="ax" x="${X(h)}" y="${H + 70}" text-anchor="middle">${h}</text>`; });
+  return s + '</svg>';
+}
+const legend = `<div class="legend"><span><i style="background:var(--ac)"></i>Energie</span><span><i style="background:var(--mood)"></i>Nálada</span><span><i style="background:var(--meet);opacity:.5"></i>Schůzka</span><span><i style="background:var(--line2)"></i>Poznámka</span></div>`;
+const dayHead = (title, sub) => `<div class="tb"><div class="ttl" style="flex:1">${title}<small>${sub}</small></div><div class="ib t">${I('cl')}</div><div class="ib t" style="opacity:.4">${I('cr')}</div></div>`;
+const stats4 = `<div class="stats4"><div><b>7</b><span>záznamů</span></div><div><b>65 %</b><span>Ø energie</span></div><div><b>82<small style="font-size:13px;color:var(--dim)">/45</small></b><span>max / min</span></div><div><b>3,7</b><span>Ø nálada</span></div></div>`;
+const erow = (d) => `<div class="erow"><div class="t">${d.t}</div><div class="grow">
+  ${d.morning ? '<div class="badge">Ráno · spánek 7 h 25 min</div>' : ''}
+  ${d.e != null ? `<div class="vals"><span class="e">${d.e} %</span><span class="m">nálada ${d.m}</span>${d.f != null ? `<span class="f">soustř. ${d.f} %</span>` : ''}${(d.tags || []).map((t) => `<span class="mini">${t}</span>`).join('')}</div>` : `<div class="vals"><span class="badge" style="text-transform:none;letter-spacing:0;font-size:13px">${I('pen').replace('class="i ', 'class="i " style="width:15px;height:15px;vertical-align:-2px"')} Poznámka</span>${(d.tags || []).map((t) => `<span class="mini">${t}</span>`).join('')}</div>`}
+  ${d.note ? `<div class="nt">${d.note}</div>` : ''}</div></div>`;
+
+const M = {};
+M.launcher = ['Nabídka modulů', 'Energie je pátá dlaždice. Podtitulek vyjmenuje její tři stránky.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Časovač</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div class="handle"></div><div class="sheet-h"><div class="st">Moduly</div><div class="ib t">${I('x')}</div></div>
+    <div class="tiles">
+      <div class="tile"><div class="mi">${I('clock')}</div><div class="mn">Časovač</div><div class="ms">Časovač · Historie · Statistiky</div></div>
+      <div class="tile"><div class="mi">${I('quests')}</div><div class="mn">Questy</div><div class="ms">Questy · Mise</div></div>
+      <div class="tile"><div class="mi">${I('cal')}</div><div class="mn">Kalendář</div><div class="ms">Kalendář</div></div>
+      <div class="tile"><div class="mi">${I('pen')}</div><div class="mn">Poznámky</div><div class="ms">Poznámky</div></div>
+      <div class="tile on"><div class="mi">${I('bolt')}</div><div class="mn">Energie</div><div class="ms">Záznam · Den · Historie</div></div>
+      <div class="tile" style="min-height:0;align-content:center;grid-template-columns:auto 1fr;align-items:center"><div class="mi">${I('gear')}</div><div class="mn">Nastavení</div></div>
+    </div></div>`];
+
+M.home = ['Záznam (hlavní stránka)', 'Nahoře poslední stav a další připomínka. Akce jsou dole na dosah palce: nad lištou velké „Nový záznam“, hned nad ním Poznámka a „Jdu spát“.', `
+  <div class="tb"><div class="ttl" style="flex:1">Energie<small>čtvrtek 11. prosince</small></div></div>
+  <div class="body">
+    <div class="card hero"><div class="row"><div class="cap grow">Naposledy · 17:30</div><span class="mini">před 25 min</span></div>
+      <div class="row" style="align-items:flex-end"><div class="big grow">66<small> %</small></div><div style="text-align:right"><div style="font-size:22px;font-weight:750;color:var(--mood)">4 / 5</div><div class="hint">nálada</div></div></div>
+      <div class="meter"><i style="width:66%"></i></div>
+      <div class="row" style="gap:6px"><span class="mini">🏋️ Fitness</span><span class="mini">soustředění 60 %</span></div></div>
+    <div class="grp">
+      <div class="info"><div class="ic">${I('bell')}</div><div class="grow">Další připomínka v 18:00<div class="s">každou hodinu, 8:00–21:00</div></div></div>
+      <div class="info"><div class="ic">${I('cal')}</div><div class="grow">Dnes 7 záznamů · Ø 65 %<div class="s">spánek 7 h 25 min</div></div>${I('cr')}</div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="acts2"><div class="act">${I('pen')} Poznámka</div><div class="act">${I('moon')} Jdu spát</div></div>
+    <div class="pri-act" style="margin-bottom:18px">${I('plus')} Nový záznam</div>
+  </div>${nav('Záznam')}`];
+
+M.night = ['Po „Jdu spát“', 'Připomínky jsou ztlumené. Ráno první klepnutí otevře ranní záznam.', `
+  <div class="tb"><div class="ttl" style="flex:1">Energie<small>čtvrtek 11. prosince</small></div></div>
+  <div class="body">
+    <div class="card hero" style="justify-items:center;text-align:center;padding:30px 18px">
+      <div class="empty" style="padding:0"><div class="ei">${I('moon')}</div></div>
+      <div style="font-size:24px;font-weight:650">Dobrou noc</div>
+      <div style="color:var(--dim);font-size:15px">Usínáš ve <b style="color:var(--tx)">23:40</b>. Připomínky jsou do rána ztlumené.</div>
+      <div class="chiptime">${I('clock')} 23:40 · změnit</div>
+    </div>
+    <div class="grp"><div class="info"><div class="ic">${I('belloff')}</div><div class="grow">Připomínky ztlumené<div class="s">znovu po ranním záznamu</div></div></div></div>
+    <div style="flex:1"></div>
+    <div class="acts2"><div class="act">${I('pen')} Poznámka</div><div class="act">${I('x')} Zrušit spánek</div></div>
+    <div class="pri-act" style="margin-bottom:18px">${I('sun')} Vstávám · ranní záznam</div>
+  </div>${nav('Záznam')}`];
+
+M.sleepdlg = ['Jdu spát · potvrzení', 'Jedno klepnutí navíc, aby se spánek nespustil omylem. Čas jde upravit.', `
+  <div class="tb"><div class="ttl">Energie</div></div><div class="body"><div class="pri-act">${I('plus')} Nový záznam</div></div>${nav('Záznam')}
+  <div class="scrim"></div>
+  <div class="dlg"><h4>Jdeš spát?</h4><p>Uložím čas usnutí a do rána ti nepošlu žádnou připomínku.</p>
+    <div class="fld" style="display:flex;align-items:center;gap:10px"><span class="hint" style="font-size:14px;font-weight:600">Usínám v</span><b style="margin-left:auto;font-size:18px" class="num">23:40</b>${I('clock')}</div>
+    <div class="btns" style="margin-top:6px"><div class="btn ton">Zrušit</div><div class="btn bp">${I('moon')} Dobrou noc</div></div></div>`];
+
+M.morning = ['Ranní záznam', 'První záznam dne, celý na jedné obrazovce. Nahoře karta spánku (časy jdou změnit klepnutím, délka se spočítá), pod ní stejné hodnoty jako přes den, poznámka dole u tlačítka.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Energie</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet cmp" style="top:28px;gap:12px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Dobré ráno<small>pátek 12. prosince</small></div><div class="ib t">${I('x')}</div></div>
+    <div class="card" style="padding:12px 14px;display:grid;gap:10px">
+      <div class="row" style="gap:8px">
+        <span class="chiptime">${I('moon')} 23:40</span><span style="color:var(--faint)">→</span><span class="chiptime">${I('sun')} 7:05</span>
+        <b style="margin-left:auto;color:var(--ac);font-size:16px" class="num">7 h 25 min</b></div>
+      <div><div class="lbl" style="margin-bottom:6px"><b>Kvalita spánku</b><em>1 mizerně · 5 výborně</em></div>${scale5(4, 'ac')}</div>
+      <div class="row"><b class="grow" style="font-size:15px;font-weight:650">Vzbudil ses v noci</b><div class="stp sm"><i>${I('minus')}</i><span>1×</span><i>${I('plus')}</i></div></div>
+    </div>
+    ${energy(70)}
+    ${mood(4)}
+    ${focus(65)}
+    <div style="flex:1"></div>
+    <div class="fld" style="margin-bottom:92px;min-height:64px"><span class="ph">${I('pen').replace('class="i ', 'class="i " style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Jak se dnes cítíš?</span></div>
+    <div class="fadebot"><div class="btn bp">${I('check')} Uložit ráno</div></div>
+  </div>`];
+
+M.entry = ['Nový záznam přes den', 'Posuvníky začínají na posledních hodnotách (čárka ukazuje poslední stav). Štítky jsou jeden řádek. Pole „Co se změnilo?“ je dole hned nad tlačítky, na dosah palce. „Beze změny“ uloží záznam jedním klepnutím.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Energie</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="top:40px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Jak se teď cítíš?</div><span class="chiptime">${I('clock')} 18:02</span><div class="ib t">${I('x')}</div></div>
+    ${energy(58, 66, 'naposledy 66 %')}
+    ${mood(4)}
+    ${focus(60)}
+    <div style="flex:1"></div>
+    ${tagBtn([])}
+    <div class="fld" style="margin-bottom:96px;min-height:72px"><span class="ph">${I('pen').replace('class="i ', 'class="i " style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"')}Co se změnilo?</span></div>
+    <div class="fadebot"><div class="btn ton">Beze změny</div><div class="btn bp">${I('check')} Uložit</div></div>
+  </div>`];
+
+M.entryfilled = ['Nový záznam · vyplněný', 'Vybrané štítky se ukážou přímo v řádku (dva a „+1“). Klepnutí na řádek otevře výběr. Formulář se vejde na obrazovku bez posouvání.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Energie</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="top:40px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Jak se teď cítíš?</div><span class="chiptime">${I('clock')} 18:02</span><div class="ib t">${I('x')}</div></div>
+    ${energy(58, 66, 'naposledy 66 %')}
+    ${mood(4)}
+    ${focus(60)}
+    <div style="flex:1"></div>
+    ${tagBtn(['🥪 Svačina', '💧 Voda', '🫂 Setkání s přáteli'])}
+    <div class="fld" style="margin-bottom:96px;min-height:72px;line-height:1.4"><span class="val">Po tréninku hlad, dal jsem si svačinu. Hlava je čistší než po obědě, ale nohy jsou těžké a trochu mě pálí oči od monitoru.</span></div>
+    <div class="fadebot"><div class="btn ton">Beze změny</div><div class="btn bp">${I('check')} Uložit</div></div>
+  </div>`];
+
+const SEL = ['🥪 Svačina', '💧 Voda', '🫂 Setkání s přáteli'];
+M.tagpick = ['Výběr štítků', 'Otevře se přes formulář. Všech 22 štítků ve skupinách na jedné obrazovce, nic se nerozbaluje ani neposouvá. „Hotovo“ se vrátí do formuláře.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Energie</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="top:60px;gap:14px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Štítky</div><div class="ib t">${I('x')}</div></div>
+    ${GROUPS.map(([e, n, ts]) => `<div class="tsec"><div class="cap">${n}</div><div class="tags">${ts.map((t) => tag(t, SEL.includes(t))).join('')}</div></div>`).join('')}
+    <div class="fadebot"><div class="btn bp">${I('check')} Hotovo · 3</div></div>
+  </div>`];
+
+M.note = ['Samostatná poznámka', 'Kdykoli, bez čísel. Víceřádkový text a stejný řádek se štítky jako v záznamu.', `
+  <div class="tb"><div class="ttl" style="opacity:.25">Energie</div></div><div style="flex:1"></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="top:120px;padding-bottom:270px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Poznámka</div><span class="chiptime">${I('clock')} 16:20</span><div class="ib t">${I('x')}</div></div>
+    <div class="fld focus" style="min-height:96px"><span class="val">Trochu mě bolí hlava<span class="caret"></span></span></div>
+    ${tagBtn(['🤕 Bolest / nemoc'])}
+    <div class="btn bp" style="flex:none">${I('check')} Uložit poznámku</div>
+  </div>
+  <div class="kbd"><div>${'qwertzuiop'.split('').map((c) => `<span>${c}</span>`).join('')}</div><div>${'asdfghjkl'.split('').map((c) => `<span>${c}</span>`).join('')}</div><div><span class="s">⇧</span>${'yxcvbnm'.split('').map((c) => `<span>${c}</span>`).join('')}<span class="s">⌫</span></div><div><span class="s">123</span><span class="w">mezera</span><span class="s">↵</span></div></div>`];
+
+M.notif = ['Připomínka', 'Vlastní zvuk. Po podržení nabídne „Beze změny“ (uloží bez otevření aplikace) a „Zapsat“ (otevře formulář). Během schůzky se nepošle.', `
+  <div class="scr-lock" style="display:contents"></div>
+  <div style="display:grid;justify-items:center;width:100%"><div class="clk">15:00</div><div class="dt">čtvrtek 11. prosince</div></div>
+  <div style="flex:1"></div>
+  <div class="ntf"><div class="h"><span class="ai">${I('bolt')}</span>DAYLOG · ENERGIE<span class="w">teď</span></div>
+    <b>Jak se teď cítíš?</b><p>Naposledy 45 % ve 14:45. Co se změnilo?</p></div>
+  <div class="nacts"><div>Beze změny ${I('check')}</div><div>Zapsat ${I('pen')}</div></div>
+  <div style="height:150px"></div>`, 'lock'];
+
+M.day = ['Den · grafy a souhrn', 'Body jen tam, kde je záznam, tečkovaná čára jen spojuje pořadí. Pruh dole je nálada, fialové pole schůzka z Kalendáře, čtverečky poznámky.', `
+  ${dayHead('Dnes', 'čtvrtek 11. prosince 2026')}
+  <div class="body">
+    ${stats4}
+    <div class="card" style="padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px">${I('moon')}<span><b>7 h 25 min</b> spánku · kvalita 4 · 1× vzhůru</span></div>
+    <div class="card chart">${chart()}${legend}</div>
+    <div class="hint" style="text-align:center">7 záznamů nemusí vystihnout celý den.</div>
+  </div>${nav('Den')}`];
+
+M.daylist = ['Den · seznam záznamů', 'Pod grafy jsou všechny záznamy a poznámky podle času. Klepnutí otevře úpravu, tažení doleva nabídne smazání.', `
+  ${dayHead('Dnes', 'čtvrtek 11. prosince 2026')}
+  <div class="body">
+    <div class="cap">Záznamy · 7 + 1 poznámka</div>
+    <div class="grp">${[DAY[0], DAY[1], DAY[2], DAY[3], DAY[4], DAY[5], NOTES[0], DAY[6]].map(erow).join('')}</div>
+  </div>${nav('Den')}`];
+
+M.empty = ['Den bez záznamů', 'Žádné nulové průměry, jen výzva k prvnímu záznamu. Graf ukáže aspoň schůzky.', `
+  ${dayHead('Pondělí', '8. prosince 2026')}
+  <div class="body">
+    <div class="card empty"><div class="ei">${I('bolt')}</div><b>Tento den nemá záznamy</b><p>Přidej záznam zpětně, čas jde nastavit ručně.</p><div class="btn bp" style="flex:none;width:100%">${I('plus')} Přidat záznam</div></div>
+    <div class="card chart" style="opacity:.6">${chart({ empty: true })}</div>
+  </div>${nav('Den')}`];
+
+M.edit = ['Úprava záznamu', 'Stejný formulář jako nový záznam, s časem a datem k úpravě a tlačítkem Smazat (s potvrzením).', `
+  ${dayHead('Dnes', 'čtvrtek 11. prosince 2026')}<div style="flex:1"></div>${nav('Den')}
+  <div class="scrim"></div>
+  <div class="sheet" style="top:70px"><div class="handle"></div>
+    <div class="sheet-h"><div class="st">Upravit záznam</div><div class="ib t">${I('x')}</div></div>
+    <div class="row" style="gap:8px"><span class="chiptime">${I('cal')} čt 11. 12.</span><span class="chiptime">${I('clock')} 14:45</span></div>
+    ${energy(45)}
+    ${mood(3)}
+    <div style="flex:1"></div>
+    ${tagBtn(['👥 Schůzka'])}
+    <div class="fld" style="margin-bottom:96px;min-height:72px"><span class="val">Dlouhá schůzka, vyždímaný.</span></div>
+    <div class="fadebot"><div class="btn ton" style="flex:0 0 120px;color:#D96B5A">${I('trash')} Smazat</div><div class="btn bp">${I('check')} Uložit</div></div>
+  </div>`];
+
+function month() {
+  const avg = { 1: 58, 2: 64, 3: 71, 4: 49, 5: 62, 6: 75, 7: 68, 9: 55, 10: 60, 11: 65 };
+  let s = '<div class="cg">' + ['PO', 'ÚT', 'ST', 'ČT', 'PÁ', 'SO', 'NE'].map((d) => `<div class="wd">${d}</div>`).join('');
+  s += '<div class="d out">30</div>';
+  for (let d = 1; d <= 31; d++) {
+    const a = avg[d];
+    s += `<div class="d ${a ? 'has' : ''} ${d === 11 ? 'today' : ''} ${d === 10 ? 'pick' : ''}" ${d > 11 ? 'style="opacity:.45"' : ''}>${d}${a ? `<i style="opacity:${(0.25 + a / 100 * 0.75).toFixed(2)};width:${Math.round(a / 100 * 30)}px"></i>` : '<i style="opacity:0"></i>'}</div>`;
+  }
+  s += ['1', '2', '3'].map((d) => `<div class="d out">${d}</div>`).join('');
+  return s + '</div>';
+}
+M.history = ['Historie', 'Dny se záznamy jsou zvýrazněné a proužek ukazuje průměrnou energii. Klepnutí na den otevře jeho přehled. Šipky přepínají měsíce i roky.', `
+  <div class="tb"><div class="ttl" style="flex:1">Prosinec <span style="color:var(--dim);font-weight:500">2026</span></div><div class="ib t">${I('cl')}</div><div class="ib t" style="opacity:.4">${I('cr')}</div></div>
+  <div class="body">
+    <div class="card" style="padding:10px">${month()}</div>
+    <div class="grp"><div class="info"><div class="ic">${I('bolt')}</div><div class="grow">Středa 10. prosince<div class="s">8 záznamů · Ø energie 60 % · Ø nálada 3,5</div></div>${I('cr')}</div></div>
+    <div class="legend"><span><i style="background:var(--ac)"></i>delší a sytější proužek = vyšší průměrná energie</span></div>
+  </div>${nav('Historie')}`];
+
+M.settings = ['Nastavení · Energie', 'Nová skupina v Nastavení aplikace: připomínky, schůzky, zvuk a export do CSV.', `
+  <div class="tb"><div class="ttl" style="flex:1">Nastavení</div></div>
+  <div class="body" style="gap:10px">
+    <div class="cap">Energie · připomínky</div>
+    <div class="grp">
+      <div class="row-s"><div class="ic">${I('bell')}</div><div class="tt">Připomínky</div><div class="sw"></div></div>
+      <div class="row-s"><div class="ic">${I('clock')}</div><div class="tt">Aktivní okno</div><div class="vv num">8:00 – 21:00 ${I('cr')}</div></div>
+      <div class="row-s" style="display:grid;gap:10px"><div class="tt">Interval</div><div class="sg"><b>30 min</b><b>45 min</b><b class="on">1 h</b><b>1,5 h</b><b>2 h</b></div></div>
+      <div class="row-s"><div class="ic">${I('cal')}</div><div class="tt">Nerušit při schůzkách<small>události z Kalendáře s časem</small></div><div class="sw"></div></div>
+      <div class="row-s"><div class="ic">${I('music')}</div><div class="tt">Zvuk připomínky</div><div class="vv">Kapka ${I('cr')}</div></div>
+    </div>
+    <div class="cap" style="margin-top:6px">Energie · data</div>
+    <div class="grp">
+      <div class="row-s"><div class="ic">${I('down')}</div><div class="tt">Exportovat do CSV<small>všechny záznamy a poznámky</small></div><div class="vv">${I('cr')}</div></div>
+    </div>
+    <div class="hint">Zálohu Energie obsahuje i běžný export DayLogu.</div>
+  </div>`];
+
+const ORDER = ['launcher', 'home', 'notif', 'entry', 'entryfilled', 'tagpick', 'note', 'morning', 'sleepdlg', 'night', 'day', 'daylist', 'empty', 'edit', 'history', 'settings'];
+const host = document.getElementById('mocks');
+ORDER.forEach((k, i) => {
+  const [title, desc, html, extra] = M[k];
+  const n = String(i + 1).padStart(2, '0');
+  host.insertAdjacentHTML('beforeend', `<div class="shot"><b><small>${n}</small>${title}</b><div class="pf" data-render="${n}-${k}"><div class="scr ${extra || ''}">${html}</div></div><p>${desc}</p></div>`);
+});
+
+const btns = document.querySelectorAll('.seg button');
+function setTheme(t) {
+  host.dataset.app = t;
+  document.documentElement.dataset.theme = t;
+  btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+}
+btns.forEach((b) => b.addEventListener('click', () => setTheme(b.dataset.t)));
+try { const m = matchMedia('(prefers-color-scheme: light)'); if (m.matches && !document.documentElement.dataset.theme) setTheme('light'); } catch (e) { /* default dark */ }
+</script>

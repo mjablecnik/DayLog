@@ -4006,8 +4006,8 @@ abstract class AppLocalizations {
   /// Body of the night card.
   ///
   /// In cs, this message translates to:
-  /// **'Připomínky jsou ztišené do rána.'**
-  String get energy_nightBody;
+  /// **'Usínáš ve {time}. Připomínky jsou do rána ztlumené.'**
+  String energy_nightBody(String time);
 
   /// Label of the sleep start chip on the night card.
   ///
@@ -4618,7 +4618,7 @@ abstract class AppLocalizations {
   /// Body of the empty day state.
   ///
   /// In cs, this message translates to:
-  /// **'Přidej záznam, ať je z čeho kreslit.'**
+  /// **'Přidej záznam zpětně, čas jde nastavit ručně.'**
   String get energy_dayEmptyBody;
 
   /// Semantic label of a chart point.
@@ -4645,36 +4645,6 @@ abstract class AppLocalizations {
   /// **'energie {energy} %, nálada {mood}'**
   String energy_popoverValues(int energy, int mood);
 
-  /// Energy in an entry list row.
-  ///
-  /// In cs, this message translates to:
-  /// **'energie {energy} %'**
-  String energy_entryMeta(int energy);
-
-  /// Mood in an entry list row.
-  ///
-  /// In cs, this message translates to:
-  /// **'nálada {mood}'**
-  String energy_entryMoodMeta(int mood);
-
-  /// Focus in an entry list row.
-  ///
-  /// In cs, this message translates to:
-  /// **'soustředění {focus} %'**
-  String energy_entryFocusMeta(int focus);
-
-  /// Entry list row kind label of a note.
-  ///
-  /// In cs, this message translates to:
-  /// **'Poznámka'**
-  String get energy_entryKindNote;
-
-  /// Entry list row kind label of a morning entry.
-  ///
-  /// In cs, this message translates to:
-  /// **'Ráno'**
-  String get energy_entryKindMorning;
-
   /// Semantic label of the previous month button.
   ///
   /// In cs, this message translates to:
@@ -4686,18 +4656,6 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Další měsíc'**
   String get energy_historyNextMonth;
-
-  /// Row under the history grid with the selected day.
-  ///
-  /// In cs, this message translates to:
-  /// **'{date} · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø {average} % · nálada {mood}'**
-  String energy_historyDayRow(String date, int count, int average, String mood);
-
-  /// Row under the history grid for a day without entries.
-  ///
-  /// In cs, this message translates to:
-  /// **'{date} · bez záznamů'**
-  String energy_historyDayEmpty(String date);
 
   /// Settings group title.
   ///
@@ -4848,6 +4806,120 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Zapsat'**
   String get energy_actionWrite;
+
+  /// Chip of the night card that changes the sleep start.
+  ///
+  /// In cs, this message translates to:
+  /// **'{time} · změnit'**
+  String energy_nightChange(String time);
+
+  /// Row of the night record page.
+  ///
+  /// In cs, this message translates to:
+  /// **'Připomínky ztlumené'**
+  String get energy_remindersMuted;
+
+  /// Subtitle of the silenced reminders row.
+  ///
+  /// In cs, this message translates to:
+  /// **'znovu po ranním záznamu'**
+  String get energy_remindersMutedSub;
+
+  /// Caption of the entry list of the day page.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznamy · {count}'**
+  String energy_listCaption(int count);
+
+  /// Caption of the entry list when the day has notes too.
+  ///
+  /// In cs, this message translates to:
+  /// **'Záznamy · {count} + {notes, plural, one{{notes} poznámka} few{{notes} poznámky} other{{notes} poznámek}}'**
+  String energy_listCaptionNotes(int count, int notes);
+
+  /// Legend under the history grid.
+  ///
+  /// In cs, this message translates to:
+  /// **'delší a sytější proužek = vyšší průměrná energie'**
+  String get energy_historyLegend;
+
+  /// Summary line of the selected day under the history grid.
+  ///
+  /// In cs, this message translates to:
+  /// **'{count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø energie {average} % · Ø nálada {mood}'**
+  String energy_historySummary(int count, int average, String mood);
+
+  /// Summary line of a day without entries under the history grid.
+  ///
+  /// In cs, this message translates to:
+  /// **'bez záznamů'**
+  String get energy_historyNoEntries;
+
+  /// Label of the time field of the sleep dialog.
+  ///
+  /// In cs, this message translates to:
+  /// **'Usínám v'**
+  String get energy_sleepDialogTime;
+
+  /// Subtitle of the CSV export row.
+  ///
+  /// In cs, this message translates to:
+  /// **'všechny záznamy a poznámky'**
+  String get energy_settingsExportSub;
+
+  /// Hint under the Energy data group.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zálohu Energie obsahuje i běžný export DayLogu.'**
+  String get energy_settingsDataHint;
+
+  /// Kind label of a morning entry in the entry list.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ráno · spánek {length}'**
+  String energy_entryMorningLabel(String length);
+
+  /// Kind label of a morning entry without a known sleep length.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ráno'**
+  String get energy_entryMorningLabelShort;
+
+  /// Focus in an entry list row.
+  ///
+  /// In cs, this message translates to:
+  /// **'soustř. {focus} %'**
+  String energy_focusShort(int focus);
+
+  /// Kind label of a note in the entry list.
+  ///
+  /// In cs, this message translates to:
+  /// **'Poznámka'**
+  String get energy_noteLabel;
+
+  /// Mood in an entry list row.
+  ///
+  /// In cs, this message translates to:
+  /// **'nálada {mood}'**
+  String energy_moodShort(int mood);
+
+  /// Semantic label of the sleep line of the day page.
+  ///
+  /// In cs, this message translates to:
+  /// **'Spánek'**
+  String get energy_sleepSemantic;
+
+  /// Help text of the time picker.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čas'**
+  String get energy_timePickerHelp;
+
+  /// Shown where an entry has no value.
+  ///
+  /// In cs, this message translates to:
+  /// **'—'**
+  String get energy_noValues;
 }
 
 class _AppLocalizationsDelegate

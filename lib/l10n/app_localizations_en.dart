@@ -2487,7 +2487,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get energy_nightTitle => 'Good night';
 
   @override
-  String get energy_nightBody => 'Reminders are silenced until morning.';
+  String energy_nightBody(String time) {
+    return 'You fall asleep at $time. Reminders are silenced until morning.';
+  }
 
   @override
   String get energy_asleepSince => 'Asleep since';
@@ -2834,7 +2836,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get energy_dayEmptyTitle => 'This day has no entries';
 
   @override
-  String get energy_dayEmptyBody => 'Add an entry to see the day.';
+  String get energy_dayEmptyBody =>
+      'Add an entry afterwards; the time can be set by hand.';
 
   @override
   String energy_chartPoint(String time, int energy, int mood) {
@@ -2857,52 +2860,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String energy_entryMeta(int energy) {
-    return 'energy $energy %';
-  }
-
-  @override
-  String energy_entryMoodMeta(int mood) {
-    return 'mood $mood';
-  }
-
-  @override
-  String energy_entryFocusMeta(int focus) {
-    return 'focus $focus %';
-  }
-
-  @override
-  String get energy_entryKindNote => 'Note';
-
-  @override
-  String get energy_entryKindMorning => 'Morning';
-
-  @override
   String get energy_historyPrevMonth => 'Previous month';
 
   @override
   String get energy_historyNextMonth => 'Next month';
-
-  @override
-  String energy_historyDayRow(
-    String date,
-    int count,
-    int average,
-    String mood,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count entries',
-      one: '$count entry',
-    );
-    return '$date · $_temp0 · avg $average % · mood $mood';
-  }
-
-  @override
-  String energy_historyDayEmpty(String date) {
-    return '$date · no entries';
-  }
 
   @override
   String get energy_settingsReminders => 'Energy · reminders';
@@ -2981,4 +2942,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get energy_actionWrite => 'Write';
+
+  @override
+  String energy_nightChange(String time) {
+    return '$time · change';
+  }
+
+  @override
+  String get energy_remindersMuted => 'Reminders silenced';
+
+  @override
+  String get energy_remindersMutedSub => 'back after the morning entry';
+
+  @override
+  String energy_listCaption(int count) {
+    return 'Entries · $count';
+  }
+
+  @override
+  String energy_listCaptionNotes(int count, int notes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      notes,
+      locale: localeName,
+      other: '$notes notes',
+      one: '$notes note',
+    );
+    return 'Entries · $count + $_temp0';
+  }
+
+  @override
+  String get energy_historyLegend =>
+      'a longer, stronger bar = higher average energy';
+
+  @override
+  String energy_historySummary(int count, int average, String mood) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '$count entry',
+    );
+    return '$_temp0 · avg energy $average % · avg mood $mood';
+  }
+
+  @override
+  String get energy_historyNoEntries => 'no entries';
+
+  @override
+  String get energy_sleepDialogTime => 'Falling asleep at';
+
+  @override
+  String get energy_settingsExportSub => 'all entries and notes';
+
+  @override
+  String get energy_settingsDataHint =>
+      'The regular DayLog export contains the Energy backup too.';
+
+  @override
+  String energy_entryMorningLabel(String length) {
+    return 'Morning · sleep $length';
+  }
+
+  @override
+  String get energy_entryMorningLabelShort => 'Morning';
+
+  @override
+  String energy_focusShort(int focus) {
+    return 'focus $focus %';
+  }
+
+  @override
+  String get energy_noteLabel => 'Note';
+
+  @override
+  String energy_moodShort(int mood) {
+    return 'mood $mood';
+  }
+
+  @override
+  String get energy_sleepSemantic => 'Sleep';
+
+  @override
+  String get energy_timePickerHelp => 'Time';
+
+  @override
+  String get energy_noValues => '—';
 }

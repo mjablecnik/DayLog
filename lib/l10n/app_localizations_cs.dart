@@ -2537,7 +2537,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get energy_nightTitle => 'Dobrou noc';
 
   @override
-  String get energy_nightBody => 'Připomínky jsou ztišené do rána.';
+  String energy_nightBody(String time) {
+    return 'Usínáš ve $time. Připomínky jsou do rána ztlumené.';
+  }
 
   @override
   String get energy_asleepSince => 'Spíš od';
@@ -2883,7 +2885,8 @@ class AppLocalizationsCs extends AppLocalizations {
   String get energy_dayEmptyTitle => 'Tento den nemá záznamy';
 
   @override
-  String get energy_dayEmptyBody => 'Přidej záznam, ať je z čeho kreslit.';
+  String get energy_dayEmptyBody =>
+      'Přidej záznam zpětně, čas jde nastavit ručně.';
 
   @override
   String energy_chartPoint(String time, int energy, int mood) {
@@ -2906,53 +2909,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String energy_entryMeta(int energy) {
-    return 'energie $energy %';
-  }
-
-  @override
-  String energy_entryMoodMeta(int mood) {
-    return 'nálada $mood';
-  }
-
-  @override
-  String energy_entryFocusMeta(int focus) {
-    return 'soustředění $focus %';
-  }
-
-  @override
-  String get energy_entryKindNote => 'Poznámka';
-
-  @override
-  String get energy_entryKindMorning => 'Ráno';
-
-  @override
   String get energy_historyPrevMonth => 'Předchozí měsíc';
 
   @override
   String get energy_historyNextMonth => 'Další měsíc';
-
-  @override
-  String energy_historyDayRow(
-    String date,
-    int count,
-    int average,
-    String mood,
-  ) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count záznamů',
-      few: '$count záznamy',
-      one: '$count záznam',
-    );
-    return '$date · $_temp0 · Ø $average % · nálada $mood';
-  }
-
-  @override
-  String energy_historyDayEmpty(String date) {
-    return '$date · bez záznamů';
-  }
 
   @override
   String get energy_settingsReminders => 'Energie · připomínky';
@@ -3031,4 +2991,91 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get energy_actionWrite => 'Zapsat';
+
+  @override
+  String energy_nightChange(String time) {
+    return '$time · změnit';
+  }
+
+  @override
+  String get energy_remindersMuted => 'Připomínky ztlumené';
+
+  @override
+  String get energy_remindersMutedSub => 'znovu po ranním záznamu';
+
+  @override
+  String energy_listCaption(int count) {
+    return 'Záznamy · $count';
+  }
+
+  @override
+  String energy_listCaptionNotes(int count, int notes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      notes,
+      locale: localeName,
+      other: '$notes poznámek',
+      few: '$notes poznámky',
+      one: '$notes poznámka',
+    );
+    return 'Záznamy · $count + $_temp0';
+  }
+
+  @override
+  String get energy_historyLegend =>
+      'delší a sytější proužek = vyšší průměrná energie';
+
+  @override
+  String energy_historySummary(int count, int average, String mood) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count záznamů',
+      few: '$count záznamy',
+      one: '$count záznam',
+    );
+    return '$_temp0 · Ø energie $average % · Ø nálada $mood';
+  }
+
+  @override
+  String get energy_historyNoEntries => 'bez záznamů';
+
+  @override
+  String get energy_sleepDialogTime => 'Usínám v';
+
+  @override
+  String get energy_settingsExportSub => 'všechny záznamy a poznámky';
+
+  @override
+  String get energy_settingsDataHint =>
+      'Zálohu Energie obsahuje i běžný export DayLogu.';
+
+  @override
+  String energy_entryMorningLabel(String length) {
+    return 'Ráno · spánek $length';
+  }
+
+  @override
+  String get energy_entryMorningLabelShort => 'Ráno';
+
+  @override
+  String energy_focusShort(int focus) {
+    return 'soustř. $focus %';
+  }
+
+  @override
+  String get energy_noteLabel => 'Poznámka';
+
+  @override
+  String energy_moodShort(int mood) {
+    return 'nálada $mood';
+  }
+
+  @override
+  String get energy_sleepSemantic => 'Spánek';
+
+  @override
+  String get energy_timePickerHelp => 'Čas';
+
+  @override
+  String get energy_noValues => '—';
 }

@@ -3408,9 +3408,14 @@
   "@energy_nightTitle": {
     "description": "Title of the night card."
   },
-  "energy_nightBody": "Připomínky jsou ztišené do rána.",
+  "energy_nightBody": "Usínáš ve {time}. Připomínky jsou do rána ztlumené.",
   "@energy_nightBody": {
-    "description": "Body of the night card."
+    "description": "Body of the night card.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   },
   "energy_asleepSince": "Spíš od",
   "@energy_asleepSince": {
@@ -3888,7 +3893,7 @@
   "@energy_dayEmptyTitle": {
     "description": "Title of the empty day state."
   },
-  "energy_dayEmptyBody": "Přidej záznam, ať je z čeho kreslit.",
+  "energy_dayEmptyBody": "Přidej záznam zpětně, čas jde nastavit ručně.",
   "@energy_dayEmptyBody": {
     "description": "Body of the empty day state."
   },
@@ -3940,41 +3945,6 @@
       }
     }
   },
-  "energy_entryMeta": "energie {energy} %",
-  "@energy_entryMeta": {
-    "description": "Energy in an entry list row.",
-    "placeholders": {
-      "energy": {
-        "type": "int"
-      }
-    }
-  },
-  "energy_entryMoodMeta": "nálada {mood}",
-  "@energy_entryMoodMeta": {
-    "description": "Mood in an entry list row.",
-    "placeholders": {
-      "mood": {
-        "type": "int"
-      }
-    }
-  },
-  "energy_entryFocusMeta": "soustředění {focus} %",
-  "@energy_entryFocusMeta": {
-    "description": "Focus in an entry list row.",
-    "placeholders": {
-      "focus": {
-        "type": "int"
-      }
-    }
-  },
-  "energy_entryKindNote": "Poznámka",
-  "@energy_entryKindNote": {
-    "description": "Entry list row kind label of a note."
-  },
-  "energy_entryKindMorning": "Ráno",
-  "@energy_entryKindMorning": {
-    "description": "Entry list row kind label of a morning entry."
-  },
   "energy_historyPrevMonth": "Předchozí měsíc",
   "@energy_historyPrevMonth": {
     "description": "Semantic label of the previous month button."
@@ -3982,33 +3952,6 @@
   "energy_historyNextMonth": "Další měsíc",
   "@energy_historyNextMonth": {
     "description": "Semantic label of the next month button."
-  },
-  "energy_historyDayRow": "{date} · {count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø {average} % · nálada {mood}",
-  "@energy_historyDayRow": {
-    "description": "Row under the history grid with the selected day.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      },
-      "average": {
-        "type": "int"
-      },
-      "mood": {
-        "type": "String"
-      }
-    }
-  },
-  "energy_historyDayEmpty": "{date} · bez záznamů",
-  "@energy_historyDayEmpty": {
-    "description": "Row under the history grid for a day without entries.",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
   },
   "energy_settingsReminders": "Energie · připomínky",
   "@energy_settingsReminders": {
@@ -4117,5 +4060,125 @@
   "energy_actionWrite": "Zapsat",
   "@energy_actionWrite": {
     "description": "Notification action that opens the entry form."
+  },
+  "energy_nightChange": "{time} · změnit",
+  "@energy_nightChange": {
+    "description": "Chip of the night card that changes the sleep start.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_remindersMuted": "Připomínky ztlumené",
+  "@energy_remindersMuted": {
+    "description": "Row of the night record page."
+  },
+  "energy_remindersMutedSub": "znovu po ranním záznamu",
+  "@energy_remindersMutedSub": {
+    "description": "Subtitle of the silenced reminders row."
+  },
+  "energy_listCaption": "Záznamy · {count}",
+  "@energy_listCaption": {
+    "description": "Caption of the entry list of the day page.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_listCaptionNotes": "Záznamy · {count} + {notes, plural, one{{notes} poznámka} few{{notes} poznámky} other{{notes} poznámek}}",
+  "@energy_listCaptionNotes": {
+    "description": "Caption of the entry list when the day has notes too.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "notes": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_historyLegend": "delší a sytější proužek = vyšší průměrná energie",
+  "@energy_historyLegend": {
+    "description": "Legend under the history grid."
+  },
+  "energy_historySummary": "{count, plural, one{{count} záznam} few{{count} záznamy} other{{count} záznamů}} · Ø energie {average} % · Ø nálada {mood}",
+  "@energy_historySummary": {
+    "description": "Summary line of the selected day under the history grid.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "average": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_historyNoEntries": "bez záznamů",
+  "@energy_historyNoEntries": {
+    "description": "Summary line of a day without entries under the history grid."
+  },
+  "energy_sleepDialogTime": "Usínám v",
+  "@energy_sleepDialogTime": {
+    "description": "Label of the time field of the sleep dialog."
+  },
+  "energy_settingsExportSub": "všechny záznamy a poznámky",
+  "@energy_settingsExportSub": {
+    "description": "Subtitle of the CSV export row."
+  },
+  "energy_settingsDataHint": "Zálohu Energie obsahuje i běžný export DayLogu.",
+  "@energy_settingsDataHint": {
+    "description": "Hint under the Energy data group."
+  },
+  "energy_entryMorningLabel": "Ráno · spánek {length}",
+  "@energy_entryMorningLabel": {
+    "description": "Kind label of a morning entry in the entry list.",
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "energy_entryMorningLabelShort": "Ráno",
+  "@energy_entryMorningLabelShort": {
+    "description": "Kind label of a morning entry without a known sleep length."
+  },
+  "energy_focusShort": "soustř. {focus} %",
+  "@energy_focusShort": {
+    "description": "Focus in an entry list row.",
+    "placeholders": {
+      "focus": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_noteLabel": "Poznámka",
+  "@energy_noteLabel": {
+    "description": "Kind label of a note in the entry list."
+  },
+  "energy_moodShort": "nálada {mood}",
+  "@energy_moodShort": {
+    "description": "Mood in an entry list row.",
+    "placeholders": {
+      "mood": {
+        "type": "int"
+      }
+    }
+  },
+  "energy_sleepSemantic": "Spánek",
+  "@energy_sleepSemantic": {
+    "description": "Semantic label of the sleep line of the day page."
+  },
+  "energy_timePickerHelp": "Čas",
+  "@energy_timePickerHelp": {
+    "description": "Help text of the time picker."
+  },
+  "energy_noValues": "—",
+  "@energy_noValues": {
+    "description": "Shown where an entry has no value."
   }
 }

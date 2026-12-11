@@ -11,8 +11,10 @@ Riverpod 3 — no server, no account, no network at runtime. Code and docs are E
 Specs `001-app-foundation`, `002-time-tracking-port` and `003-legacy-import` in `.kiro/specs/` are implemented;
 `scripts/check.sh` is green. The first release is `1.0.0-dev.0`. Specs `004-design-system`, `005-module-navigation` and `006-screen-redesign` (the redesign agreed on
 2026-11-21) are the basis of the design-system, module-navigation and screen changes. Their visual reference is
-`.design/redesign-preview/` (start with its `README.md`). The next feature, the Energy module (version
-`1.1.0-dev.0`, the first one beyond the pure move), is agreed in `.design/energy-preview/README.md`; no spec yet. Not checked here (Martin does it on the iPhone):
+`.design/redesign-preview/` (start with its `README.md`). Next, in this order: spec `008-office-module`
+(Calendar + Notes merged into the module „Kancelář“, reference `.design/office-preview/`) and spec `009-energy-module`
+(version `1.1.0-dev.0`, the first feature beyond the pure move, agreed in `.design/energy-preview/README.md`); both
+written 2026-12-11, not implemented yet. Not checked here (Martin does it on the iPhone):
 the iOS build, the Live Activity, the alarm sound, notifications and taps on them, the share sheet and file picker.
 The old apps stay installed beside it until the import is compared (QuestLog tag `v1.5.0`, TimeLog tag `v1.2.0`, in
 `/workspace/QuestLog` and `/workspace/TimeLog`; they are read-only archives).

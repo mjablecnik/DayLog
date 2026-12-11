@@ -23,7 +23,10 @@ abstract final class IconAsset {
   static const arrowLeft = 'arrow_left';
   static const arrowUp = 'arrow_up';
   static const auto = 'auto';
+  static const bolt = 'bolt';
   static const briefcase = 'briefcase';
+  static const clock = 'clock';
+  static const tag = 'tag';
   static const calendar = 'calendar';
   static const check = 'check';
   static const chevronLeft = 'chevron_left';

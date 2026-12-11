@@ -24,6 +24,7 @@
 		AAAA000100000000AAAA0022 /* DayLogIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAA000100000000AAAA0023 /* DayLogIntents.swift */; };
 		AAAA000100000000AAAA0025 /* alarm.caf in Resources */ = {isa = PBXBuildFile; fileRef = AAAA000100000000AAAA0024 /* alarm.caf */; };
 		AAAA000100000000AAAA0027 /* reminder_sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = AAAA000100000000AAAA0026 /* reminder_sound.wav */; };
+		AAAA000100000000AAAA0047 /* energy_reminder.wav in Resources */ = {isa = PBXBuildFile; fileRef = AAAA000100000000AAAA0046 /* energy_reminder.wav */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -94,6 +95,7 @@
 		AAAA000100000000AAAA0023 /* DayLogIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayLogIntents.swift; sourceTree = "<group>"; };
 		AAAA000100000000AAAA0024 /* alarm.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = alarm.caf; sourceTree = "<group>"; };
 		AAAA000100000000AAAA0026 /* reminder_sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = reminder_sound.wav; sourceTree = "<group>"; };
+		AAAA000100000000AAAA0046 /* energy_reminder.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = energy_reminder.wav; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -170,6 +172,7 @@
 				AAAA000100000000AAAA0021 /* alarm.mp3 */,
 				AAAA000100000000AAAA0024 /* alarm.caf */,
 				AAAA000100000000AAAA0026 /* reminder_sound.wav */,
+				AAAA000100000000AAAA0046 /* energy_reminder.wav */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
@@ -314,6 +317,7 @@
 				AAAA000100000000AAAA0020 /* alarm.mp3 in Resources */,
 				AAAA000100000000AAAA0025 /* alarm.caf in Resources */,
 				AAAA000100000000AAAA0027 /* reminder_sound.wav in Resources */,
+				AAAA000100000000AAAA0047 /* energy_reminder.wav in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

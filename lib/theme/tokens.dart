@@ -46,6 +46,7 @@ class AppPalette {
     required this.glowButton,
     required this.glowButtonBlur,
     required this.glowButtonOffsetY,
+    required this.mood,
   }) : card = card ?? (brightness == Brightness.dark ? boardRaised : parchment),
        brassText = brassText ?? brass,
        destructiveText = destructiveText ?? destructive,
@@ -73,6 +74,9 @@ class AppPalette {
   final Color scrim, sheet, field, fieldActive;
   final Color tone, lineStrong, card, glowRing, glowButton;
   final double glowRingBlur, glowButtonBlur, glowButtonOffsetY;
+
+  /// The warm colour of the mood scale and the mood bars of the Energy module.
+  final Color mood;
 
   /// The destructive colour as text on a Quest card (the overdue Deadline); darker
   /// than the fill in the light theme so that it reaches 4.5:1 on parchment.
@@ -131,6 +135,7 @@ class AppPalette {
     glowButton: Color(0x7378B4C4),
     glowButtonBlur: 26,
     glowButtonOffsetY: 0,
+    mood: Color(0xFFE59A62),
   );
 
   /// Light theme: cool off-white ground, darkened teal accent.
@@ -166,6 +171,7 @@ class AppPalette {
     glowButton: Color(0x522B7287),
     glowButtonBlur: 16,
     glowButtonOffsetY: 4,
+    mood: Color(0xFFB0632A),
   );
 }
 
@@ -312,6 +318,15 @@ abstract final class Metrics {
   static const double ruleIcon = 40;
   static const double postPill = 30;
   static const double addPlus = 26;
+
+  /// Energy module: the Value_Slider thumb and track, the tag row, a time chip.
+  static const double sliderThumb = 26;
+  static const double sliderTrack = 8;
+  static const double sliderGhostTick = 14;
+  static const double tagRow = 52;
+  static const double chipHeight = 36;
+  static const double thumbBorder = 3;
+  static const double energyFigure = 56;
 }
 
 /// Transition durations and the shared curve.

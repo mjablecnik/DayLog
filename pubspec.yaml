@@ -80,6 +80,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/audio/alarm.mp3
+    - assets/sounds/energy_reminder.wav
     - assets/fonts/licenses/
     # The version shown in Settings is read from here, so it has one source.
     - pubspec.yaml

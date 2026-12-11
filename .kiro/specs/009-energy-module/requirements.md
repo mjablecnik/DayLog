@@ -183,8 +183,8 @@ one user. Project location: `/workspace/DayLog`.
 3. IF an Open_Sleep already exists, THEN THE App SHALL replace its Sleep_Start instead of creating a second one.
 4. WHEN „Zrušit spánek“ is tapped on the night card, THE App SHALL delete the Open_Sleep.
 5. WHEN the Sleep_Start Time_Chip of the night card is tapped, THE App SHALL let Martin change the Sleep_Start.
-6. WHILE an Open_Sleep exists, THE Reminder_Scheduler SHALL schedule no Energy_Reminder before 12:00 of the day after its Sleep_Start.
-7. IF an Open_Sleep still exists at 12:00 of the day after its Sleep_Start, THEN THE Reminder_Scheduler SHALL schedule the Energy_Reminders again, so that a forgotten morning entry does not silence the App for good.
+6. WHILE an Open_Sleep exists, THE Reminder_Scheduler SHALL schedule no Energy_Reminder before the first start of the Reminder_Window after its Sleep_Start (08:00 by default).
+7. IF an Open_Sleep still exists at that start of the Reminder_Window, THEN THE Reminder_Scheduler SHALL schedule the Energy_Reminders from it in the morning variant, so that the first reminder of the day comes at the window start and a forgotten morning entry does not silence the App for good.
 
 ### Requirement 7: Note entries
 

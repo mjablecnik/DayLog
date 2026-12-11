@@ -235,8 +235,8 @@ String buildEnergyCsv(List<EnergyEntry> entries); // header + rows, RFC 4180, '\
 
 `computeReminderSlots` contract: candidate times are `windowStart + k·interval ≤ windowEnd` on each local date in
 `[now, now + horizon]`, built with the `DateTime(y, m, d, h, min)` constructor (wall clock, DST-safe); keep those
-`> now`; drop all if `!remindersEnabled`; while `openSleepStart != null` drop those before 12:00 of the day after
-`openSleepStart` (the safeguard of Requirement 6.7); drop those within 15 minutes after `newestValueEntryAt`; when
+`> now`; drop all if `!remindersEnabled`; while `openSleepStart != null` drop those before the first Reminder_Window
+start after `openSleepStart` (Requirements 6.6, 6.7); drop those within 15 minutes after `newestValueEntryAt`; when
 `respectMeetings`, drop those in any `[start, end)` meeting; mark `morning` when the slot's Energy_Day is not in
 `energyDaysWithValues`; return the earliest `limit`, sorted.
 
@@ -405,7 +405,7 @@ interval grid of its local date, and at or between the Reminder_Window start and
 ### Property 2: No slot during a meeting, after an entry, while asleep or when disabled
 
 *For any* inputs, no returned slot SHALL fall in `[start, end)` of a Meeting when Respect_Meetings is on, within 15
-minutes after the newest Entry with values, or before 12:00 of the day after the Sleep_Start of an Open_Sleep, and the
+minutes after the newest Entry with values, or before the first Reminder_Window start after the Sleep_Start of an Open_Sleep, and the
 result SHALL be empty when Reminders_Enabled is off.
 
 **Validates: Requirements 6.6, 6.7, 10.2, 10.4, 10.6**

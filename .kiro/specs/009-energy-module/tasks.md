@@ -153,7 +153,7 @@ compared with `.design/energy-preview/renders/`. Spec `008-office-module` must b
 - [ ] 10. Docs and release
   - [ ] 10.1 Documentation
     - Update `README.md` and `FEATURES.md` (how to use the module, how to set up reminders, how to export CSV, how to back up and restore through the DayLog export)
-    - Update `DOCS.md`: tables, notification ids and categories, the background action, how the Energy_Sound is bundled, and the known limits (at most 13 pending reminders, reminders stop if the App is not opened for longer than they cover, the 12:00 safeguard after a forgotten morning, permission denied, iPhone-only checks)
+    - Update `DOCS.md`: tables, notification ids and categories, the background action, how the Energy_Sound is bundled, and the known limits (at most 13 pending reminders, reminders stop if the App is not opened for longer than they cover, reminders resume at the window start after a forgotten morning, permission denied, iPhone-only checks)
     - Update `CLAUDE.md` (energy folder, the exception to the pure-move rule)
     - _Requirements: 6.7, 10.7, 11.4, 15.6, 16.1, 17.1, 17.3_
 

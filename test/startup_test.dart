@@ -15,6 +15,7 @@ void main() {
     final db = createTestDatabase();
     final dir = Directory.systemTemp.createTempSync('daylog_startup');
     var settingsWereReady = false;
+    var energyStarted = false;
 
     final app = await buildApp(
       database: db,
@@ -24,9 +25,11 @@ void main() {
         await settingsReady();
         settingsWereReady = true;
       },
+      startEnergy: (container) async => energyStarted = true,
     ).timeout(const Duration(seconds: 10));
 
     expect(settingsWereReady, isTrue);
+    expect(energyStarted, isTrue);
     expect(app, isA<UncontrolledProviderScope>());
     (app as UncontrolledProviderScope).container.dispose();
     await db.close();

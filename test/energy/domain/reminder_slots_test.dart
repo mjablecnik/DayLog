@@ -52,7 +52,7 @@ void main() {
     respectMeetings: c.respectMeetings,
   );
 
-  List<Interval> meetingsOf(_Case c) => [
+  List<MeetingSpan> meetingsOf(_Case c) => [
     for (final m in c.meetingStarts)
       (
         start: DateTime(c.now.year, c.now.month, c.now.day, 0, m),
@@ -133,7 +133,7 @@ void main() {
     List<ReminderSlot> slots({
       EnergySettings settings = EnergySettings.defaults,
       DateTime? sleep,
-      List<Interval> meetings = const [],
+      List<MeetingSpan> meetings = const [],
       DateTime? newest,
     }) => computeReminderSlots(
       settings: settings,

@@ -9,6 +9,8 @@ import 'providers/history_provider.dart';
 import 'providers/statistics_provider.dart';
 
 export 'bootstrap.dart' show TimeTrackingBootstrap;
+export 'providers/reminder_provider.dart' show reminderServiceProvider;
+export 'services/reminder_service.dart' show NotificationHooks, ReminderService;
 export 'providers/app_settings_bridge.dart' show timeLocaleProvider;
 export 'ui/screens/history_screen.dart' show HistoryScreen;
 export 'ui/screens/reminder_action_host.dart' show ReminderActionHost;

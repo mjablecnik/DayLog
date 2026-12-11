@@ -3,7 +3,25 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'recurring_reminder_service.dart' show recurringReminderBackgroundHandler;
+import 'recurring_reminder_service.dart'
+    show recurringReminderBackgroundHandler, recurringReminderPayloadPrefix;
+
+/// What another feature adds to the shared notification plugin: iOS action
+/// categories, a handler for the responses that are not Recurring_Reminders and
+/// the background entry point. They are injected by the app startup, so this
+/// feature imports no other feature.
+class NotificationHooks {
+  const NotificationHooks({
+    required this.extraCategories,
+    required this.onOtherResponse,
+    required this.backgroundHandler,
+  });
+
+  /// Built after the app settings are loaded, so the action titles follow the app language.
+  final Future<List<DarwinNotificationCategory>> Function() extraCategories;
+  final void Function(NotificationResponse response) onOtherResponse;
+  final DidReceiveBackgroundNotificationResponseCallback backgroundHandler;
+}
 
 /// Owns the `flutter_local_notifications` plugin: initialization, the
 /// notification permission and the launch payload. Separate from
@@ -24,6 +42,7 @@ class ReminderService {
   /// the user taps a notification while the app is running.
   Future<void> initialize({
     required void Function(String? payload) onNotificationTap,
+    NotificationHooks? hooks,
   }) async {
     tz_data.initializeTimeZones();
     final localTimezone = await FlutterTimezone.getLocalTimezone();
@@ -31,10 +50,11 @@ class ReminderService {
 
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosSettings = DarwinInitializationSettings(
+    final iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
+      notificationCategories: await hooks?.extraCategories() ?? const [],
     );
     const macosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
@@ -49,7 +69,7 @@ class ReminderService {
       appUserModelId: 'com.jablecnik.daylog',
       guid: '74e61031-08fe-4096-b98c-24679542e64a',
     );
-    const settings = InitializationSettings(
+    final settings = InitializationSettings(
       android: androidSettings,
       iOS: iosSettings,
       macOS: macosSettings,
@@ -59,10 +79,18 @@ class ReminderService {
 
     await _plugin.initialize(
       settings: settings,
-      onDidReceiveNotificationResponse: (response) =>
-          onNotificationTap(response.payload),
+      onDidReceiveNotificationResponse: (response) {
+        final payload = response.payload;
+        if (hooks != null &&
+            payload != null &&
+            !payload.startsWith(recurringReminderPayloadPrefix)) {
+          hooks.onOtherResponse(response);
+          return;
+        }
+        onNotificationTap(payload);
+      },
       onDidReceiveBackgroundNotificationResponse:
-          recurringReminderBackgroundHandler,
+          hooks?.backgroundHandler ?? recurringReminderBackgroundHandler,
     );
   }
 

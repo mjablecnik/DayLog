@@ -6,6 +6,7 @@ import 'providers/reminder_action_provider.dart';
 import 'providers/reminder_provider.dart';
 import 'providers/timer_provider.dart';
 import 'services/recurring_reminder_service.dart';
+import 'services/reminder_service.dart' show NotificationHooks;
 
 /// SharedPreferences key that carries the id of a tapped reminder across a
 /// suspension: the Dart callback may fire while the widget tree is suspended on
@@ -20,9 +21,12 @@ const String _kHandledLaunchReminderIdKey = 'handled_launch_reminder_id';
 /// the notification permission, the reminder plugin, a reminder tap that
 /// launched the app, and the reminder schedules.
 class TimeTrackingBootstrap {
-  TimeTrackingBootstrap(this._container);
+  TimeTrackingBootstrap(this._container, {this.hooks});
 
   final ProviderContainer _container;
+
+  /// What another feature adds to the notification plugin (see [NotificationHooks]).
+  final NotificationHooks? hooks;
 
   /// Brings the feature in line with preferences an import has just written:
   /// the daily reminder an old export may bring back is removed and the
@@ -39,7 +43,10 @@ class TimeTrackingBootstrap {
 
     final reminderService = _container.read(reminderServiceProvider);
 
+    // The action categories of other features are named in the app language.
+    if (hooks != null) await settingsReady();
     await reminderService.initialize(
+      hooks: hooks,
       onNotificationTap: (payload) {
         final reminderId = parseReminderIdFromPayload(payload);
         if (reminderId != null) {

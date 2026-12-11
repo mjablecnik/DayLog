@@ -19,7 +19,7 @@ class ReminderSlot {
   int get hashCode => Object.hash(at, morning);
 }
 
-typedef Interval = ({DateTime start, DateTime end});
+typedef MeetingSpan = ({DateTime start, DateTime end});
 
 /// How soon after an Entry with values the next reminder may come.
 const Duration reminderQuietAfterEntry = Duration(minutes: 15);
@@ -35,7 +35,7 @@ List<ReminderSlot> computeReminderSlots({
   required DateTime? openSleepStart,
   required DateTime? newestValueEntryAt,
   required Set<DateTime> energyDaysWithValues,
-  required List<Interval> meetings,
+  required List<MeetingSpan> meetings,
   int limit = 13,
   Duration horizon = const Duration(hours: 48),
 }) {

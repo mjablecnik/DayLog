@@ -4,19 +4,19 @@ The full list of what the app does. For a short overview see [README.md](./READM
 internals see [DOCS.md](./DOCS.md).
 
 DayLog is one personal app for one user, built with Flutter for iOS first (the Linux desktop build is used
-for development and tests). It is the merger of TimeLog and QuestLog and adds no feature of its own except
-loading the data of the two old apps.
+for development and tests). It is the merger of TimeLog and QuestLog, loads the data of the two old apps and,
+since 1.1.0, adds the Energy module, the one feature neither app had.
 
 ## Navigation
 
 - The module bar shows Timer, History and Statistics in **Time**, Quests and Missions in **Quests**, Calendar
-  and Notes in **Office** (Kancelář), and one tab in **Settings**. The drawer groups the same pages in sections.
+  and Notes in **Office** (Kancelář), Record, Day and History in **Energy**, and one tab in **Settings**. The drawer groups the same pages in sections.
 - Tap the module button to pick a module, or swipe across it to return to the previous module. The app
   remembers each module's last page during a session and restores the most recently shown page after restart.
 - Settings → Experiments controls which side holds the module button, whether the side drawer is available,
   and the font weight of page and sheet titles.
 - A link such as `daylog://timer` opens a page: `timer`, `history`, `statistics`, `quests`, `missions`,
-  `calendar`, `notes` or `settings`. A Home Screen icon from the Shortcuts app can open any of them.
+  `calendar`, `notes`, `energy`, `energyDay`, `energyHistory` or `settings`. A Home Screen icon from the Shortcuts app can open any of them.
 
 ## Timer, History and Statistics
 
@@ -70,6 +70,30 @@ loading the data of the two old apps.
   the name follows the first line.
 - Rename, move and delete; deleting moves a node to the Trash for 30 days, where it can be read, restored or
   deleted for good.
+
+## Energy
+
+A personal experiment, not a health measurement: the values are your own rating.
+
+- **Record** page: the last state (energy as a large figure with a meter, mood out of 5, focus, tags), the time of the
+  next reminder, today's count and average, and the actions at the bottom: *New entry*, *Note* and *Going to sleep*.
+- **Entries**: energy 0-100 and mood 1-5 are required, focus 0-100 is optional, then tags (22 fixed ones in five groups,
+  chosen in one picker) and a note. The form starts at your last values, so *No change* saves an entry in one tap. The time
+  chip changes the date and the time, so a forgotten entry can be added later; a time in the future is refused.
+- **Morning**: the first entry of a day (the day starts at 04:00) also records the night: when you fell asleep (from
+  *Going to sleep*), when you woke up, the computed length, a quality of 1-5 and the night wake-ups.
+- **Going to sleep** saves the start of the night and silences reminders until the next morning entry; if you forget the
+  morning entry the first reminder still comes at the start of the window.
+- **Note**: a thought with optional tags and no ratings; it is shown on the chart and in the list, never in the averages.
+- **Day** page: entries, average, highest and lowest energy and average mood, the sleep line, a chart with a point for each
+  entry at its real time (no values between them), a mood strip, Calendar meetings as bands and notes as markers, and the
+  list of the day. Tap a row to edit it, swipe it to the left to delete it (with undo).
+- **History** page: a month calendar; a day with entries is a raised cell with a bar that grows with its average energy.
+- **Reminders**: every 30, 45, 60, 90 or 120 minutes inside a window (08:00-21:00, one hour by default), not during timed
+  Calendar events, not at night and not within 15 minutes after an entry. The notification offers *Beze změny* (saves an
+  entry with your last values without opening the app) and *Zapsat*. It has its own sound, "Kapka".
+- **Export**: Settings → Energy · data → Export to CSV shares one file of all entries; the regular DayLog export contains
+  the Energy data too.
 
 ## Settings and data
 

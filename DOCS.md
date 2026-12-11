@@ -29,13 +29,15 @@ daylog/
 │   ├── quests/              Quests, Missions, XP, recurring rules (data/, domain/, services/, ui/)
 │   ├── calendar/            the Calendar (data/, domain/, services/, ui/)
 │   ├── notes/               Notes and the Trash (data/, domain/, services/, ui/)
+│   ├── energy/              the Energy module (data/, domain/, services/, ui/); imports only the shared folders, database/ and calendar data and services
 │   └── time_tracking/       Timer, History, Statistics, reminders (data/, domain/, services/, providers/, theme/, ui/)
 ├── assets/
 │   ├── fonts/               static TTFs of Figtree, the one typeface of the app
 │   │   └── licenses/        one SIL OFL text per family, `<Family>-OFL.txt`
 │   ├── icons/               24px SVG icons drawn with currentColor strokes
-│   └── audio/               the alarm sound
-├── drift_schemas/           drift_schema_v1.json, the schema dump
+│   ├── audio/               the alarm sound
+│   └── sounds/              the Energy reminder sound for the preview in Settings
+├── drift_schemas/           drift_schema_v1.json and v2.json, the schema dumps
 ├── test/                    mirrors lib/; goldens/, helpers/, architecture/, scripts/, fixtures of the import
 ├── scripts/                 check.sh, check-structure.sh, release.sh
 ├── screenshots/             the README screenshots (English, dark theme, 390x844)
@@ -74,10 +76,10 @@ preferences so an imported backup preserves the receiving device's interface cho
 ### Data
 
 One SQLite file, `daylog.sqlite`, in the platform's application documents directory
-(`getApplicationDocumentsDirectory()`), opened lazily in a background isolate. The schema is at version 1, created
-by `onCreate` (which also inserts the singleton `app_state` row and the 35 built-in calendar events); a change to
+(`getApplicationDocumentsDirectory()`), opened lazily in a background isolate. The schema is at version 2 (version 2 adds the Energy tables and their settings row without touching other data), created
+by `onCreate` (which also inserts the singleton `app_state` row, the 35 built-in calendar events and the Energy settings row); a change to
 the schema needs a migration step in `lib/database/app_database.dart` and a new dump in `drift_schemas/`
-(`dart run drift_dev schema dump lib/database/app_database.dart drift_schemas/`). Thirteen tables:
+(`dart run drift_dev schema dump lib/database/app_database.dart drift_schemas/`). Seventeen tables:
 
 | Table | Holds |
 |---|---|
@@ -94,6 +96,10 @@ the schema needs a migration step in `lib/database/app_database.dart` and a new 
 | `time_entries` | a logged time span: start and end (ISO 8601 text), description, activity type, subtype, project, custom name |
 | `recurring_reminders` | a recurring reminder: name, description, time window (minutes from midnight), repeat interval, active days (7-bit mask), active flag |
 | `completion_records` | the days on which a recurring reminder was marked done |
+| `energy_entries` | one Energy entry of the kind `check`, `morning` or `note`: recorded time with its UTC offset, energy 0-100, mood 1-5, focus, note, the linked sleep, created and changed times (CHECK constraints keep the ranges; a note has text and no values) |
+| `energy_entry_tags` | the tags of an entry by stable key (`coffee`, `meeting`, ...), removed with the entry |
+| `energy_sleeps` | one night: start, wake time, quality 1-5, night wake-ups; open while it has a start and no wake time |
+| `energy_settings` | the single row of the reminder settings: switch, window, interval, skip meetings |
 
 Besides the database the time tracking feature keeps small state in SharedPreferences: the running timer
 (`timer_*` keys), the last choices in the entry sheets and the name
@@ -220,11 +226,36 @@ Shared headers, lists, controls, fields and sheets live in `lib/ui_kit/`. They u
 ### Deep links
 
 The URL scheme `daylog` (registered in `ios/Runner/Info.plist`) opens a page: `daylog://timer`, `history`,
-`statistics`, `quests`, `missions`, `calendar`, `notes` or `settings`; anything else is ignored. To get a Home
+`statistics`, `quests`, `missions`, `calendar`, `notes`, `energy`, `energyDay`, `energyHistory` or `settings`; anything else is ignored (names are matched in any letter case). To get a Home
 Screen icon that opens the Calendar: in the iOS Shortcuts app make a shortcut with the action "Open URLs" and the
 URL `daylog://calendar`, then Share → Add to Home Screen and pick a name and an icon. The same steps are in the
 app under Settings → Home Screen shortcut (`lib/settings/ui/shortcut_guide.dart`). The old schemes `questlog` and
 `timelogapp` are not registered, so the old apps keep working beside this one. See `lib/shell/deep_link.dart`.
+
+### Energy module
+
+`lib/energy/` is built like the Calendar: `data/` (tables, models, mappers), `domain/` (pure rules: the energy day, the day
+summary, sleep length, the tag catalog, the CSV, the reminder slots), `services/` (the service, the scheduler, the
+notification plumbing, the providers) and `ui/` (three pages, five sheets, the chart). The shell registers the module and
+injects its settings groups; nothing else imports it except `lib/startup.dart` and the database (tables).
+
+- **Reminders.** iOS cannot run code when a notification fires, so `EnergyReminderScheduler` computes the slots ahead
+  (`computeReminderSlots`, a pure function) and schedules the earliest 13: every interval from the start of the window to
+  its end on each local date, built from wall-clock times so a daylight-saving change keeps them (a time the spring
+  change skips is dropped), minus slots inside timed Calendar events, within 15 minutes after the newest entry and before the
+  first window start after an open sleep. It recomputes on start, on return to the foreground (after re-reading the time
+  zone), on any change of an Energy table or of a Calendar event (debounced by 500 ms) and after an import. Limits: at most 13
+  reminders are pending, so they stop if the App is not opened for longer than they cover; notification ids are
+  `2000000000`..`2000000012`, out of reach of the timer (1001) and the Recurring_Reminders (2000 + id * 100 + slot).
+- **Actions.** The categories `energy_reminder` (*Beze změny*, *Zapsat*) and `energy_morning` (*Zapsat*) are registered
+  through hooks that `lib/startup.dart` passes to the time tracking bootstrap, which owns the one notification plugin.
+  *Beze změny* runs in the background isolate: `EnergyBackgroundWriter` opens its own `AppDatabase`, saves an entry with the
+  last values and closes it; the running App notices on resume. A tap or *Zapsat* is stored in SharedPreferences
+  (`energy_pending_open`) and opens the entry or morning form.
+- **Sound.** `ios/Runner/energy_reminder.wav` (an Xcode resource, under 2 seconds) plays with the notification;
+  `assets/sounds/energy_reminder.wav` is the same file for the preview row in Settings.
+- **Not checkable without an iPhone:** the sound, the actions with the App killed, the morning variant of the
+  notification, the time-zone change and the share sheet of the CSV.
 
 ### Data export
 

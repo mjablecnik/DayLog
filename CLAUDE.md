@@ -3,7 +3,7 @@
 Personal app for one user (Martin), the merger of two earlier Flutter apps: **TimeLog** (a countdown timer that
 logs time, with History, Statistics and reminders) and **QuestLog** (Quests and Missions with XP, a Calendar,
 Notes). It is a pure move of their features plus an importer for their data; do not add features that neither app
-had. Flutter, iOS primary (Linux desktop is used for development and tests), one local SQLite database via Drift +
+had, with one exception agreed on 2026-12-11: the Energy module (`lib/energy/`). Flutter, iOS primary (Linux desktop is used for development and tests), one local SQLite database via Drift +
 Riverpod 3 — no server, no account, no network at runtime. Code and docs are English; the UI is Czech and English.
 
 ## Status
@@ -11,8 +11,9 @@ Riverpod 3 — no server, no account, no network at runtime. Code and docs are E
 Specs `001-app-foundation`, `002-time-tracking-port` and `003-legacy-import` in `.kiro/specs/` are implemented;
 `scripts/check.sh` is green. The first release is `1.0.0-dev.0`. Specs `004-design-system`, `005-module-navigation` and `006-screen-redesign` (the redesign agreed on
 2026-11-21) are the basis of the design-system, module-navigation and screen changes. Their visual reference is
-`.design/redesign-preview/` (start with its `README.md`). Spec `008-office-module` is implemented (Calendar + Notes merged into the module „Kancelář“, reference `.design/office-preview/`). Next: spec `009-energy-module`
-(version `1.1.0-dev.0`, the first feature beyond the pure move, agreed in `.design/energy-preview/README.md`); written 2026-12-11. Not checked here (Martin does it on the iPhone):
+`.design/redesign-preview/` (start with its `README.md`). Specs `008-office-module` (Calendar + Notes merged into the module „Kancelář“, reference `.design/office-preview/`) and
+`009-energy-module` (the Energy module, agreed in `.design/energy-preview/README.md`) are implemented as of 2026-12-11; the
+Energy module is the one exception to the pure-move rule above. Not checked here (Martin does it on the iPhone):
 the iOS build, the Live Activity, the alarm sound, notifications and taps on them, the share sheet and file picker.
 The old apps stay installed beside it until the import is compared (QuestLog tag `v1.5.0`, TimeLog tag `v1.2.0`, in
 `/workspace/QuestLog` and `/workspace/TimeLog`; they are read-only archives).
@@ -51,6 +52,7 @@ lib/
   shell/                module bar, launcher, drawer, deep links, reconciliation
   settings/             settings screen, shortcut guide, export and import rows; takes module groups from the shell
   quests/ calendar/ notes/   the QuestLog modules (data/, domain/, services/, ui/)
+  energy/               the Energy module, the first feature beyond the pure move (data/, domain/, services/, ui/)
   time_tracking/        the TimeLog feature; public surface is time_tracking.dart
 test/                   mirrors lib/ + goldens/, helpers/, architecture/, scripts/
 .kiro/specs/            001 foundation, 002 time tracking port, 003 legacy import, 004-006 redesign
@@ -66,6 +68,8 @@ Humans read `README.md`, `FEATURES.md`, `DOCS.md` and `CHANGELOG.md`; do not dup
 - The folder boundaries are tested (`test/architecture/feature_imports_test.dart`): `time_tracking/` imports only
   itself, `core/`, `theme/`, `ui_kit/`, `l10n/` and `database/`; the QuestLog modules never import `time_tracking/`
   or `shell/`. Put a shared piece in `core/`, `database/`, `theme/` or `ui_kit/`.
+- `energy/` imports only the shared folders, `database/` and `calendar/data` + `calendar/services`; only `shell/`, `database/` and
+  `startup.dart` import it. Its notification plugin and language loader are injected by `startup.dart` (provider overrides).
 - Screens read colours from `context.palette`; a new theme is a `ThemeDefinition` in `lib/theme/theme_registry.dart`.
 - In `lib/` outside `time_tracking/`: no `DateTime.now` outside `lib/core/clock.dart`, no literal colours, durations
   or spacing in UI code, no icon-font icons; guard tests under `test/` fail on them. `time_tracking/` is exempt until

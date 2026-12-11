@@ -13,12 +13,14 @@
 ## 📋 Description
 
 DayLog is the merger of two earlier apps, TimeLog (time tracking) and QuestLog (quests, missions,
-calendar, notes), in one Flutter app for iOS. It adds nothing new to either: every page works as it did,
-and the data of both apps can be loaded into it.
+calendar, notes), in one Flutter app for iOS. Their pages work as they did, the data of both apps can be
+loaded into it, and the **Energy** module is the one feature that neither app had.
 
 - **Timer** (the first screen): a countdown that logs what you did, with History and Statistics.
 - **Quests and Missions**: one-off tasks and long-term goals that earn XP and levels.
-- **Calendar** and **Notes** next to them.
+- **Calendar** and **Notes** together in the **Office** module (Kancelář).
+- **Energy**: several times a day you rate your energy, mood and focus (and in the morning your sleep), get a reminder
+  at a regular interval that skips meetings and the night, and see the day as a chart.
 - Dark and light theme, Czech and English. Everything stays on your phone: no server, no account, no network.
 
 Every feature in detail: [FEATURES.md](./FEATURES.md).
@@ -63,13 +65,20 @@ scripts/release.sh 1.0.0            # bump the version, update CHANGELOG.md, com
 ```
 
 The bottom bar shows the pages of the active module. Tap its module button to switch between Time, Quests,
-Calendar, Notes and Settings. Swipe across the same button to return to the previous module. The optional
+Office (Calendar, Notes), Energy and Settings. Swipe across the same button to return to the previous module. The optional
 side drawer offers shortcuts to each module and its pages.
 
 **Moving from TimeLog and QuestLog.** In each old app (QuestLog 1.5.0, TimeLog 1.2.0), open Settings → Data →
 Export data and save the file. Then in DayLog open Settings → Device and data → Import data, pick the file, and confirm
 what it replaces. Compare the counts with the old app before you stop using it. The steps are in
 [DOCS.md](./DOCS.md#moving-from-timelog-and-questlog).
+
+**Energy.** Open the Energy module and tap *New entry*: the first entry of the day is the morning one (it also
+records how you slept; tap *Going to sleep* in the evening to save the time you fell asleep and silence the reminders
+until morning), later ones start at your last values, so *No change* is one tap. A reminder comes every hour between
+08:00 and 21:00 by default, not during timed Calendar events; Settings → Energy sets the window, the interval and
+the sound, and exports every entry to CSV. The reminders and their actions on the lock screen are checked on the
+iPhone, not in the sandbox.
 
 **Home Screen shortcuts.** A link such as `daylog://timer` or `daylog://calendar` opens a page; Settings →
 Home Screen shortcut explains how to put it on the Home Screen with the Shortcuts app.

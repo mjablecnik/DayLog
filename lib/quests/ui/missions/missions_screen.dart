@@ -7,7 +7,10 @@ import 'package:intl/intl.dart';
 
 import '../../data/models.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../settings/ui/rules_screen.dart';
+import '../../../ui_kit/common/app_icon.dart';
 import '../../../ui_kit/layout/app_header.dart';
+import '../../../ui_kit/layout/header_action.dart';
 import '../../../ui_kit/layout/grouped_list.dart';
 import '../../../ui_kit/layout/section_headers.dart';
 import '../hero/level_card.dart';
@@ -184,6 +187,15 @@ class _TitleRow extends StatelessWidget {
     return AppHeader(
       title: l.missions_title,
       subtitle: parts.isEmpty ? null : parts.join(' · '),
+      trailing: <Widget>[
+        HeaderAction(
+          icon: IconAsset.repeat,
+          semanticLabel: l.settings_groupRules,
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const RulesScreen()),
+          ),
+        ),
+      ],
     );
   }
 }

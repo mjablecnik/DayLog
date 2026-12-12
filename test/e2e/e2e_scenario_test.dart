@@ -248,13 +248,9 @@ void main() {
 
 
       // ---- 6. Post a rule by hand (12.3) ------------------------------------
-      // The rules have a page of their own, opened from Settings.
-      await tester.dragUntilVisible(
-        find.text(cs.settings_rulesActive(0)),
-        find.byType(Scrollable).first,
-        const Offset(0, -200),
-      );
-      await _tap(tester, find.text(cs.settings_rulesActive(0)));
+      // The rules have a page of their own, opened from the Missions header.
+      await _show(tester, Destination.missions);
+      await _tap(tester, find.byTooltip(cs.settings_groupRules));
       expect(find.byType(RulesScreen), findsOneWidget);
       await _tap(tester, find.text(cs.rule_addRow));
       expect(find.text(cs.rule_sheetTitle), findsOneWidget);
@@ -285,12 +281,11 @@ void main() {
       expect(find.text(cs.rule_posted), findsOneWidget);
       expect(find.text(cs.rule_postNow), findsNothing);
 
-      // Back to Settings, then leaving the Settings tab takes its message with it, then Missions.
+      // Back to Missions.
       Navigator.of(tester.element(find.byType(RulesScreen))).pop();
       await tester.pumpAndSettle();
       await _show(tester, Destination.missions);
       expect(find.byType(SettingsScreen), findsNothing);
-      expect(find.byType(SnackBar), findsNothing);
       expect(find.text(cs.missions_title), findsWidgets);
       expect(find.text(cs.missions_sectionOpen), findsOneWidget);
       expect(find.text('Water plants'), findsOneWidget);

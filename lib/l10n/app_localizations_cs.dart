@@ -795,18 +795,6 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String settings_rulesActive(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count aktivních',
-      few: '$count aktivní',
-      one: '$count aktivní',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get rule_addRow => 'Přidat pravidelnou misi';
 
   @override
@@ -2898,6 +2886,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get energy_historyNextMonth => 'Další měsíc';
+
+  @override
+  String get energy_notificationsTitle => 'Notifikace';
 
   @override
   String get energy_settingsReminders => 'Energie · připomínky';

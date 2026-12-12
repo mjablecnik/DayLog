@@ -1,7 +1,7 @@
 import 'package:daylog/energy/data/energy_models.dart';
 import 'package:daylog/energy/services/energy_providers.dart';
 import 'package:daylog/energy/ui/energy_export_option.dart';
-import 'package:daylog/energy/ui/energy_settings_groups.dart';
+import 'package:daylog/energy/ui/energy_notifications.dart';
 import 'package:daylog/settings/ui/export_row.dart';
 import 'package:daylog/ui_kit/layout/grouped_list.dart';
 import 'package:flutter/material.dart';
@@ -22,14 +22,13 @@ void main() {
       energyCsvSharerProvider.overrideWithValue((name, content, origin) async => shared.add((name, content))),
       ...more,
     ];
-    await h.pump(tester, SingleChildScrollView(child: Padding(padding: const EdgeInsets.all(20), child: Column(children: [const EnergySettingsGroups(), GroupedList(children: [ExportRow(extraOptions: [energyExportOption])])]))), locale: locale);
+    await h.pump(tester, Column(children: [const Expanded(child: EnergyNotificationsScreen()), GroupedList(children: [ExportRow(extraOptions: [energyExportOption])])]), locale: locale);
   }
 
   energyTest('shows the reminders group with every row', (tester, h) async {
     await pumpSettings(tester, h);
     expect(find.text('ENERGY · REMINDERS'), findsOneWidget);
-    expect(find.text('ENERGY · DATA'), findsNothing);
-    for (final text in ['Reminders', 'Active window', 'Interval', 'Skip meetings', 'timed events from the Calendar', 'Reminder sound', 'Drop', 'Export data']) {
+        for (final text in ['Reminders', 'Active window', 'Interval', 'Skip meetings', 'timed events from the Calendar', 'Reminder sound', 'Drop', 'Export data']) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
     expect(find.text('8:00 – 21:00'), findsOneWidget);

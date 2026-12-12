@@ -1029,15 +1029,6 @@
       }
     }
   },
-  "settings_rulesActive": "{count, plural, one{{count} aktivní} few{{count} aktivní} other{{count} aktivních}}",
-  "@settings_rulesActive": {
-    "description": "Number of recurring rules next to the group label.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "rule_addRow": "Přidat pravidelnou misi",
   "@rule_addRow": {
     "description": "Dashed add row in the rules list."
@@ -3932,6 +3923,10 @@
   "energy_historyNextMonth": "Další měsíc",
   "@energy_historyNextMonth": {
     "description": "Semantic label of the next month button."
+  },
+  "energy_notificationsTitle": "Notifikace",
+  "@energy_notificationsTitle": {
+    "description": "Settings row and page title for the Energy reminders."
   },
   "energy_settingsReminders": "Energie · připomínky",
   "@energy_settingsReminders": {

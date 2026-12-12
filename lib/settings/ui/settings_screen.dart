@@ -23,7 +23,6 @@ import 'experiments_group.dart';
 import 'export_row.dart';
 import 'import_row.dart';
 import 'hero_name_sheet.dart';
-import 'rules_screen.dart';
 import 'shortcut_guide.dart';
 import 'shortcut_screen.dart';
 
@@ -108,7 +107,7 @@ class SettingsScreen extends ConsumerWidget {
                   SettingsGroup(
                     label: l.settings_groupPlanning,
                     child: GroupedList(
-                      children: [const _RulesLink(), ...moduleGroups],
+                      children: moduleGroups,
                     ),
                   ),
                   for (final group in extraGroups) ...[
@@ -264,24 +263,6 @@ class _AboutRow extends ConsumerWidget {
 }
 
 /// The row that opens the recurring Missions page, with the active count.
-class _RulesLink extends ConsumerWidget {
-  const _RulesLink();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final int count = ref.watch(rulesProvider).value?.length ?? 0;
-    return ListRow(
-      title: l.settings_groupRules,
-      leading: const IconTile(IconAsset.repeat),
-      value: l.settings_rulesActive(count),
-      showChevron: true,
-      onTap: () => Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => const RulesScreen())),
-    );
-  }
-}
-
 class _HeroProfile extends ConsumerWidget {
   const _HeroProfile();
 

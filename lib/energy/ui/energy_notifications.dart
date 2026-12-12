@@ -9,22 +9,56 @@ import '../../ui_kit/common/app_icon.dart';
 import '../../ui_kit/common/app_segmented.dart';
 import '../../ui_kit/common/settings_group.dart';
 import '../../ui_kit/common/snackbar_host.dart';
+import '../../ui_kit/layout/app_header.dart';
 import '../../ui_kit/layout/grouped_list.dart';
 import '../data/energy_models.dart';
 import '../services/energy_providers.dart';
 
-/// The Energy group of the Settings page: the reminders.
-class EnergySettingsGroups extends ConsumerWidget {
-  const EnergySettingsGroups({super.key});
+/// Row of the Settings page that opens the Energy notifications page.
+class EnergyNotificationsRow extends StatelessWidget {
+  const EnergyNotificationsRow({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SettingsGroup(label: l.energy_settingsReminders, child: const _RemindersGroup()),
-      ],
+    return ListRow(
+      key: const ValueKey<String>('energy-notifications-row'),
+      leading: const IconTile(IconAsset.bell),
+      title: l.energy_notificationsTitle,
+      showChevron: true,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const EnergyNotificationsScreen()),
+      ),
+    );
+  }
+}
+
+/// The page where the Energy reminders are edited: the switch, the active
+/// window, the interval, meetings and the sound.
+class EnergyNotificationsScreen extends StatelessWidget {
+  const EnergyNotificationsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Scaffold(
+      backgroundColor: context.palette.board,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppHeader(leading: HeaderLeading.back, title: l.energy_notificationsTitle),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(Space.s20, Space.s24, Space.s20, Space.s24),
+                children: [
+                  SettingsGroup(label: l.energy_settingsReminders, child: const _RemindersGroup()),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

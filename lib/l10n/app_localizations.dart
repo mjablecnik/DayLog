@@ -1142,12 +1142,6 @@ abstract class AppLocalizations {
   /// **'verze {version}'**
   String settings_version(String version);
 
-  /// Number of recurring rules next to the group label.
-  ///
-  /// In cs, this message translates to:
-  /// **'{count, plural, one{{count} aktivní} few{{count} aktivní} other{{count} aktivních}}'**
-  String settings_rulesActive(int count);
-
   /// Dashed add row in the rules list.
   ///
   /// In cs, this message translates to:
@@ -4626,6 +4620,12 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Další měsíc'**
   String get energy_historyNextMonth;
+
+  /// Settings row and page title for the Energy reminders.
+  ///
+  /// In cs, this message translates to:
+  /// **'Notifikace'**
+  String get energy_notificationsTitle;
 
   /// Settings group title.
   ///

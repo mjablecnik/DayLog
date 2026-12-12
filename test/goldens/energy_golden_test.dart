@@ -1,5 +1,5 @@
 import 'package:daylog/energy/data/energy_models.dart';
-import 'package:daylog/energy/ui/energy_settings_groups.dart';
+import 'package:daylog/energy/ui/energy_notifications.dart';
 import 'package:daylog/energy/ui/screens/day_screen.dart';
 import 'package:daylog/energy/ui/screens/energy_history_screen.dart';
 import 'package:daylog/energy/ui/screens/record_screen.dart';
@@ -119,7 +119,7 @@ void main() {
     energyTest('Settings groups ${theme.key}', (tester, h) async {
       await h.pump(
         tester,
-        const Scaffold(body: SingleChildScrollView(child: Padding(padding: EdgeInsets.all(20), child: EnergySettingsGroups()))),
+        const EnergyNotificationsScreen(),
         locale: cs,
       );
       await shot(tester, 'settings_$suffix');

@@ -9,7 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../calendar/services/calendar_providers.dart';
 import '../energy/services/energy_providers.dart';
 import '../energy/ui/energy_export_option.dart';
-import '../energy/ui/energy_settings_groups.dart';
+import '../energy/ui/energy_notifications.dart';
 import '../energy/ui/screens/day_screen.dart';
 import '../energy/ui/screens/energy_history_screen.dart';
 import '../energy/ui/screens/record_screen.dart';
@@ -313,8 +313,10 @@ class _AppShellState extends ConsumerState<AppShell>
                   Destination.energyHistory => const EnergyHistoryScreen(),
                   Destination.settings => SettingsScreen(
                     shortcutTargets: _shortcutTargets(context),
-                    moduleGroups: const <Widget>[TimeSettingsGroups()],
-                    extraGroups: const <Widget>[EnergySettingsGroups()],
+                    moduleGroups: const <Widget>[
+                      TimeSettingsGroups(),
+                      EnergyNotificationsRow(),
+                    ],
                     exportOptions: <ExportOption>[energyExportOption],
                   ),
                 },

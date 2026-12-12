@@ -768,11 +768,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String settings_rulesActive(int count) {
-    return '$count active';
-  }
-
-  @override
   String get rule_addRow => 'Add a recurring mission';
 
   @override
@@ -2849,6 +2844,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get energy_historyNextMonth => 'Next month';
+
+  @override
+  String get energy_notificationsTitle => 'Notifications';
 
   @override
   String get energy_settingsReminders => 'Energy · reminders';

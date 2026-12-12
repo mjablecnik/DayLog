@@ -238,7 +238,6 @@ abstract final class Metrics {
   static const double launcherIcon = 40;
   static const double tileMin = 112;
   static const double settingsControlWidth = 144;
-  static const double weightControlWidth = 192;
   static const double iconTile = 34;
   static const double listRowMin = 56;
   static const double buttonHeight = 54;

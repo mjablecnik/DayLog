@@ -11,13 +11,6 @@ import '../../ui_kit/layout/grouped_list.dart';
 class ExperimentsGroup extends ConsumerWidget {
   const ExperimentsGroup({super.key});
 
-  static const _weights = [
-    FontWeight.w500,
-    FontWeight.w600,
-    FontWeight.w700,
-    FontWeight.w800,
-  ];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
@@ -53,48 +46,6 @@ class ExperimentsGroup extends ConsumerWidget {
             trailing: Switch(
               value: prefs.drawerEnabled,
               onChanged: notifier.setDrawerEnabled,
-            ),
-          ),
-          ListRow(
-            title: strings.settings_titleWeight,
-            trailing: SizedBox(
-              width: Metrics.weightControlWidth,
-              child: AppSegmented<FontWeight>(
-                options: [
-                  for (final weight in _weights)
-                    SegmentedOption(value: weight, label: '${weight.value}'),
-                ],
-                selected: prefs.titleWeight,
-                onChanged: notifier.setTitleWeight,
-              ),
-            ),
-          ),
-          ListRow(
-            title: strings.settings_historyTagStyle,
-            trailing: SizedBox(
-              width: Metrics.weightControlWidth,
-              child: AppSegmented<HistoryTagStyle>(
-                options: [
-                  SegmentedOption(
-                    value: HistoryTagStyle.pill,
-                    label: strings.settings_historyTagPill,
-                  ),
-                  SegmentedOption(
-                    value: HistoryTagStyle.smallPill,
-                    label: strings.settings_historyTagSmall,
-                  ),
-                  SegmentedOption(
-                    value: HistoryTagStyle.dotText,
-                    label: strings.settings_historyTagDot,
-                  ),
-                  SegmentedOption(
-                    value: HistoryTagStyle.colorText,
-                    label: strings.settings_historyTagText,
-                  ),
-                ],
-                selected: prefs.historyTagStyle,
-                onChanged: notifier.setHistoryTagStyle,
-              ),
             ),
           ),
         ],

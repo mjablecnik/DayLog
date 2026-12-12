@@ -207,6 +207,7 @@ class _MorningSheetState extends ConsumerState<MorningSheet> {
                   maxLabel: l.energy_sleepQualityMax,
                   showLabels: false,
                 ),
+                const SizedBox(height: Space.s12),
                 Row(
                   children: [
                     Expanded(child: Text(l.energy_nightWakeups, style: context.bodyText.titleLarge)),

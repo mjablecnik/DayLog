@@ -8,6 +8,7 @@ import '../quests/data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../calendar/services/calendar_providers.dart';
 import '../energy/services/energy_providers.dart';
+import '../energy/ui/energy_export_option.dart';
 import '../energy/ui/energy_settings_groups.dart';
 import '../energy/ui/screens/day_screen.dart';
 import '../energy/ui/screens/energy_history_screen.dart';
@@ -19,6 +20,7 @@ import '../quests/ui/state/board_day.dart';
 import '../settings/ui_providers.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
+import '../ui_kit/common/export_option.dart';
 import '../ui_kit/common/menu_button.dart';
 import '../ui_kit/common/snackbar_host.dart';
 import '../quests/ui/board/board_screen.dart';
@@ -313,6 +315,7 @@ class _AppShellState extends ConsumerState<AppShell>
                     shortcutTargets: _shortcutTargets(context),
                     moduleGroups: const <Widget>[TimeSettingsGroups()],
                     extraGroups: const <Widget>[EnergySettingsGroups()],
+                    exportOptions: <ExportOption>[energyExportOption],
                   ),
                 },
             ],

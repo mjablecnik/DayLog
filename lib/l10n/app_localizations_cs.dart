@@ -1692,6 +1692,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settings_exportTitle => 'Exportovat data';
 
   @override
+  String get settings_exportBackup => 'Kompletní záloha (JSON)';
+
+  @override
   String get settings_exportSubtitle =>
       'Uloží všechna data do jednoho souboru, který přeneseš jinam.';
 
@@ -2918,9 +2921,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get energy_settingsReminders => 'Energie · připomínky';
 
   @override
-  String get energy_settingsData => 'Energie · data';
-
-  @override
   String get energy_settingsRemindersRow => 'Připomínky';
 
   @override
@@ -2963,7 +2963,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get energy_soundName => 'Kapka';
 
   @override
-  String get energy_settingsExport => 'Exportovat do CSV';
+  String get energy_settingsExport => 'Energie jako tabulka (CSV)';
 
   @override
   String get energy_exportEmpty => 'Zatím nejsou žádné záznamy';
@@ -3041,13 +3041,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get energy_sleepDialogTime => 'Usínám v';
-
-  @override
-  String get energy_settingsExportSub => 'všechny záznamy a poznámky';
-
-  @override
-  String get energy_settingsDataHint =>
-      'Zálohu Energie obsahuje i běžný export DayLogu.';
 
   @override
   String energy_entryMorningLabel(String length) {

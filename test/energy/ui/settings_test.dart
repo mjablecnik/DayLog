@@ -1,6 +1,9 @@
 import 'package:daylog/energy/data/energy_models.dart';
 import 'package:daylog/energy/services/energy_providers.dart';
+import 'package:daylog/energy/ui/energy_export_option.dart';
 import 'package:daylog/energy/ui/energy_settings_groups.dart';
+import 'package:daylog/settings/ui/export_row.dart';
+import 'package:daylog/ui_kit/layout/grouped_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -19,14 +22,14 @@ void main() {
       energyCsvSharerProvider.overrideWithValue((name, content, origin) async => shared.add((name, content))),
       ...more,
     ];
-    await h.pump(tester, const SingleChildScrollView(child: Padding(padding: EdgeInsets.all(20), child: EnergySettingsGroups())), locale: locale);
+    await h.pump(tester, SingleChildScrollView(child: Padding(padding: const EdgeInsets.all(20), child: Column(children: [const EnergySettingsGroups(), GroupedList(children: [ExportRow(extraOptions: [energyExportOption])])]))), locale: locale);
   }
 
-  energyTest('shows both groups with every row', (tester, h) async {
+  energyTest('shows the reminders group with every row', (tester, h) async {
     await pumpSettings(tester, h);
     expect(find.text('ENERGY · REMINDERS'), findsOneWidget);
-    expect(find.text('ENERGY · DATA'), findsOneWidget);
-    for (final text in ['Reminders', 'Active window', 'Interval', 'Skip meetings', 'timed events from the Calendar', 'Reminder sound', 'Drop', 'Export to CSV']) {
+    expect(find.text('ENERGY · DATA'), findsNothing);
+    for (final text in ['Reminders', 'Active window', 'Interval', 'Skip meetings', 'timed events from the Calendar', 'Reminder sound', 'Drop', 'Export data']) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
     expect(find.text('8:00 – 21:00'), findsOneWidget);
@@ -89,7 +92,10 @@ void main() {
 
   energyTest('exporting without entries shows the message and creates no file', (tester, h) async {
     await pumpSettings(tester, h);
-    await tester.tap(find.byKey(const ValueKey<String>('energy-export-row')));
+    await tester.tap(find.text('Export data'));
+    await h.settle(tester);
+    expect(find.text('Complete backup (JSON)'), findsOneWidget);
+    await tester.tap(find.text('Energy as a table (CSV)'));
     await h.settle(tester);
     expect(find.text('There are no entries yet'), findsOneWidget);
     expect(shared, isEmpty);
@@ -98,7 +104,10 @@ void main() {
   energyTest('exporting hands the CSV with the dated file name to the share sheet', (tester, h) async {
     await h.run(tester, () => h.service.create(EntryDraft(kind: EntryKind.check, recordedAt: DateTime(2026, 12, 11, 10), energy: 70, mood: 4, note: 'a, "b"', tagKeys: const {'coffee'})));
     await pumpSettings(tester, h);
-    await tester.tap(find.byKey(const ValueKey<String>('energy-export-row')));
+    await tester.tap(find.text('Export data'));
+    await h.settle(tester);
+    expect(find.text('Complete backup (JSON)'), findsOneWidget);
+    await tester.tap(find.text('Energy as a table (CSV)'));
     await h.settle(tester);
     expect(shared, hasLength(1));
     expect(shared.single.$1, 'daylog-energie-2026-12-11.csv');

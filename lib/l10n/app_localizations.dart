@@ -2528,6 +2528,12 @@ abstract class AppLocalizations {
   /// **'Exportovat data'**
   String get settings_exportTitle;
 
+  /// Export menu item: the complete backup file.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kompletní záloha (JSON)'**
+  String get settings_exportBackup;
+
   /// Explains the export row.
   ///
   /// In cs, this message translates to:
@@ -4663,12 +4669,6 @@ abstract class AppLocalizations {
   /// **'Energie · připomínky'**
   String get energy_settingsReminders;
 
-  /// Settings group title.
-  ///
-  /// In cs, this message translates to:
-  /// **'Energie · data'**
-  String get energy_settingsData;
-
   /// Settings row: reminders switch.
   ///
   /// In cs, this message translates to:
@@ -4756,7 +4756,7 @@ abstract class AppLocalizations {
   /// Settings row: CSV export.
   ///
   /// In cs, this message translates to:
-  /// **'Exportovat do CSV'**
+  /// **'Energie jako tabulka (CSV)'**
   String get energy_settingsExport;
 
   /// Snackbar when there is nothing to export.
@@ -4860,18 +4860,6 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Usínám v'**
   String get energy_sleepDialogTime;
-
-  /// Subtitle of the CSV export row.
-  ///
-  /// In cs, this message translates to:
-  /// **'všechny záznamy a poznámky'**
-  String get energy_settingsExportSub;
-
-  /// Hint under the Energy data group.
-  ///
-  /// In cs, this message translates to:
-  /// **'Zálohu Energie obsahuje i běžný export DayLogu.'**
-  String get energy_settingsDataHint;
 
   /// Kind label of a morning entry in the entry list.
   ///

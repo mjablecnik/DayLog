@@ -12,6 +12,7 @@ import '../ui_providers.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/tokens.dart';
 import '../../ui_kit/common/app_icon.dart';
+import '../../ui_kit/common/export_option.dart';
 import '../../ui_kit/layout/app_header.dart';
 import '../../ui_kit/layout/header_action.dart';
 import '../../ui_kit/layout/grouped_list.dart';
@@ -38,6 +39,7 @@ class SettingsScreen extends ConsumerWidget {
     required this.shortcutTargets,
     this.moduleGroups = const <Widget>[],
     this.extraGroups = const <Widget>[],
+    this.exportOptions = const <ExportOption>[],
   });
 
   /// The pages the Home Screen shortcut guide offers.
@@ -50,6 +52,9 @@ class SettingsScreen extends ConsumerWidget {
 
   /// Whole groups of other features, each with its own caption, shown after the planning group.
   final List<Widget> extraGroups;
+
+  /// Extra exports of the Modules, offered in the export menu.
+  final List<ExportOption> exportOptions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -126,7 +131,7 @@ class SettingsScreen extends ConsumerWidget {
                             ),
                           ),
                         ),
-                        const ExportRow(),
+                        ExportRow(extraOptions: exportOptions),
                         const ImportRow(),
                       ],
                     ),

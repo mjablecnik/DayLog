@@ -1651,6 +1651,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_exportTitle => 'Export data';
 
   @override
+  String get settings_exportBackup => 'Complete backup (JSON)';
+
+  @override
   String get settings_exportSubtitle =>
       'Saves all data into one file you can move elsewhere.';
 
@@ -2869,9 +2872,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get energy_settingsReminders => 'Energy · reminders';
 
   @override
-  String get energy_settingsData => 'Energy · data';
-
-  @override
   String get energy_settingsRemindersRow => 'Reminders';
 
   @override
@@ -2914,7 +2914,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get energy_soundName => 'Drop';
 
   @override
-  String get energy_settingsExport => 'Export to CSV';
+  String get energy_settingsExport => 'Energy as a table (CSV)';
 
   @override
   String get energy_exportEmpty => 'There are no entries yet';
@@ -2990,13 +2990,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get energy_sleepDialogTime => 'Falling asleep at';
-
-  @override
-  String get energy_settingsExportSub => 'all entries and notes';
-
-  @override
-  String get energy_settingsDataHint =>
-      'The regular DayLog export contains the Energy backup too.';
 
   @override
   String energy_entryMorningLabel(String length) {

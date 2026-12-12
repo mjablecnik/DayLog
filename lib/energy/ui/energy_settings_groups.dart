@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/clock_provider.dart';
 import '../../core/errors.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -12,10 +11,9 @@ import '../../ui_kit/common/settings_group.dart';
 import '../../ui_kit/common/snackbar_host.dart';
 import '../../ui_kit/layout/grouped_list.dart';
 import '../data/energy_models.dart';
-import '../domain/energy_csv.dart';
 import '../services/energy_providers.dart';
 
-/// The two Energy groups of the Settings page: the reminders and the data.
+/// The Energy group of the Settings page: the reminders.
 class EnergySettingsGroups extends ConsumerWidget {
   const EnergySettingsGroups({super.key});
 
@@ -26,15 +24,6 @@ class EnergySettingsGroups extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsGroup(label: l.energy_settingsReminders, child: const _RemindersGroup()),
-        const SizedBox(height: Space.s24),
-        SettingsGroup(label: l.energy_settingsData, child: const _DataGroup()),
-        Padding(
-          padding: const EdgeInsets.only(top: Space.s8),
-          child: Text(
-            l.energy_settingsDataHint,
-            style: context.bodyText.bodyMedium?.copyWith(color: context.palette.textFaint),
-          ),
-        ),
       ],
     );
   }
@@ -160,57 +149,6 @@ class _RemindersGroup extends ConsumerWidget {
           value: l.energy_soundName,
           showChevron: true,
           onTap: () => ref.read(energySoundPreviewProvider)(),
-        ),
-      ],
-    );
-  }
-}
-
-class _DataGroup extends ConsumerStatefulWidget {
-  const _DataGroup();
-
-  @override
-  ConsumerState<_DataGroup> createState() => _DataGroupState();
-}
-
-class _DataGroupState extends ConsumerState<_DataGroup> {
-  bool _busy = false;
-
-  Future<void> _export() async {
-    if (_busy) return;
-    final l = AppLocalizations.of(context);
-    final box = context.findRenderObject() as RenderBox?;
-    final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
-    setState(() => _busy = true);
-    try {
-      final entries = await ref.read(energyServiceProvider).allEntries();
-      if (entries.isEmpty) {
-        if (mounted) showAppSnack(context, l.energy_exportEmpty);
-        return;
-      }
-      final now = ref.read(clockProvider).now();
-      final date =
-          '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-      await ref.read(energyCsvSharerProvider)('daylog-energie-$date.csv', buildEnergyCsv(entries), origin);
-    } catch (_) {
-      if (mounted) showAppSnack(context, l.energy_exportFailed);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return GroupedList(
-      children: [
-        ListRow(
-          key: const ValueKey<String>('energy-export-row'),
-          leading: const IconTile(IconAsset.download),
-          title: l.energy_settingsExport,
-          subtitle: l.energy_settingsExportSub,
-          showChevron: true,
-          onTap: _busy ? null : _export,
         ),
       ],
     );

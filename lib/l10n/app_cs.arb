@@ -2221,6 +2221,10 @@
   "@settings_exportTitle": {
     "description": "Row that saves all app data into one file and opens the share sheet."
   },
+  "settings_exportBackup": "Kompletní záloha (JSON)",
+  "@settings_exportBackup": {
+    "description": "Export menu item: the complete backup file."
+  },
   "settings_exportSubtitle": "Uloží všechna data do jednoho souboru, který přeneseš jinam.",
   "@settings_exportSubtitle": {
     "description": "Explains the export row."
@@ -3957,10 +3961,6 @@
   "@energy_settingsReminders": {
     "description": "Settings group title."
   },
-  "energy_settingsData": "Energie · data",
-  "@energy_settingsData": {
-    "description": "Settings group title."
-  },
   "energy_settingsRemindersRow": "Připomínky",
   "@energy_settingsRemindersRow": {
     "description": "Settings row: reminders switch."
@@ -4017,7 +4017,7 @@
   "@energy_soundName": {
     "description": "Name of the bundled reminder sound."
   },
-  "energy_settingsExport": "Exportovat do CSV",
+  "energy_settingsExport": "Energie jako tabulka (CSV)",
   "@energy_settingsExport": {
     "description": "Settings row: CSV export."
   },
@@ -4125,14 +4125,6 @@
   "energy_sleepDialogTime": "Usínám v",
   "@energy_sleepDialogTime": {
     "description": "Label of the time field of the sleep dialog."
-  },
-  "energy_settingsExportSub": "všechny záznamy a poznámky",
-  "@energy_settingsExportSub": {
-    "description": "Subtitle of the CSV export row."
-  },
-  "energy_settingsDataHint": "Zálohu Energie obsahuje i běžný export DayLogu.",
-  "@energy_settingsDataHint": {
-    "description": "Hint under the Energy data group."
   },
   "energy_entryMorningLabel": "Ráno · spánek {length}",
   "@energy_entryMorningLabel": {

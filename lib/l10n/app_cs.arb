@@ -3747,6 +3747,10 @@
   "@energy_tagDeepWork": {
     "description": "Tag label."
   },
+  "energy_tagThinking": "Přemýšlení",
+  "@energy_tagThinking": {
+    "description": "Tag label."
+  },
   "energy_tagMeeting": "Schůzka",
   "@energy_tagMeeting": {
     "description": "Tag label."

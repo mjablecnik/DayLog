@@ -225,8 +225,8 @@ List<ReminderSlot> computeReminderSlots({
 // tag_catalog.dart
 class EnergyTag { final String key; final String emoji; final String Function(AppLocalizations) label; }
 class TagGroup { final String key; final String Function(AppLocalizations) label; final List<EnergyTag> tags; }
-const List<TagGroup> tagCatalog; // 5 groups, 22 tags, keys e.g. 'coffee','tea','energy_drink','meal','snack',
-// 'sweets','water','alcohol','fitness','sport','dance','walk','nap','pain','rest','deep_work','meeting',
+const List<TagGroup> tagCatalog; // 5 groups, 23 tags, keys e.g. 'coffee','tea','energy_drink','meal','snack',
+// 'sweets','water','alcohol','fitness','sport','dance','walk','nap','pain','rest','deep_work','thinking','meeting',
 // 'friends','stress','tv','pc_games','phone'
 
 // energy_csv.dart

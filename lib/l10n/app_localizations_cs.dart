@@ -2770,6 +2770,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get energy_tagDeepWork => 'Soustředěná práce';
 
   @override
+  String get energy_tagThinking => 'Přemýšlení';
+
+  @override
   String get energy_tagMeeting => 'Schůzka';
 
   @override

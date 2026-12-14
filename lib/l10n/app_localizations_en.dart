@@ -2730,6 +2730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get energy_tagDeepWork => 'Deep work';
 
   @override
+  String get energy_tagThinking => 'Thinking';
+
+  @override
   String get energy_tagMeeting => 'Meeting';
 
   @override

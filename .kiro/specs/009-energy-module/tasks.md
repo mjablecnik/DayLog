@@ -27,7 +27,7 @@ compared with `.design/energy-preview/renders/`. Spec `008-office-module` must b
     - _Requirements: 3.1, 3.4, 5.3, 15.4_
 
   - [x] 1.4 Domain rules
-    - Create `lib/energy/domain/energy_day.dart` (`energyDayOf`, `isMorningDue`, `lastValues`), `day_summary.dart`, `sleep_math.dart`, `tag_catalog.dart` (22 Tags, keys from `design.md`, labels from ARB), `energy_csv.dart`
+    - Create `lib/energy/domain/energy_day.dart` (`energyDayOf`, `isMorningDue`, `lastValues`), `day_summary.dart`, `sleep_math.dart`, `tag_catalog.dart` (23 Tags, keys from `design.md`, labels from ARB), `energy_csv.dart`
     - _Requirements: 4.3, 5.1, 5.8, 5.9, 5.10, 7.4, 9.1, 9.2, 13.4, 13.5, 16.2, 16.3, 16.4_
 
   - [x]* 1.5 Domain property tests

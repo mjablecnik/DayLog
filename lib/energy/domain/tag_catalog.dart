@@ -18,7 +18,7 @@ class TagGroup {
   final List<EnergyTag> tags;
 }
 
-/// The 22 Tags in five groups, in display order.
+/// The 23 Tags in five groups, in display order.
 final List<TagGroup> tagCatalog = [
   TagGroup('food', '🍽', (l) => l.energy_groupFood, [
     EnergyTag('coffee', '☕', (l) => l.energy_tagCoffee),
@@ -43,6 +43,7 @@ final List<TagGroup> tagCatalog = [
   ]),
   TagGroup('work', '💼', (l) => l.energy_groupWork, [
     EnergyTag('deep_work', '💻', (l) => l.energy_tagDeepWork),
+    EnergyTag('thinking', '🤔', (l) => l.energy_tagThinking),
     EnergyTag('meeting', '👥', (l) => l.energy_tagMeeting),
     EnergyTag('friends', '🫂', (l) => l.energy_tagFriends),
     EnergyTag('stress', '😤', (l) => l.energy_tagStress),

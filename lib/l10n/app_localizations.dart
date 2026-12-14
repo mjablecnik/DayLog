@@ -4450,6 +4450,12 @@ abstract class AppLocalizations {
   /// Tag label.
   ///
   /// In cs, this message translates to:
+  /// **'Přemýšlení'**
+  String get energy_tagThinking;
+
+  /// Tag label.
+  ///
+  /// In cs, this message translates to:
   /// **'Schůzka'**
   String get energy_tagMeeting;
 

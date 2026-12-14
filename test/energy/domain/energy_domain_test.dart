@@ -54,11 +54,11 @@ void main() {
   });
 
   group('tagCatalog', () {
-    test('has 22 unique keys in five groups', () {
+    test('has 23 unique keys in five groups', () {
       expect(tagCatalog, hasLength(5));
       final keys = tagCatalog.expand((g) => g.tags).map((t) => t.key).toList();
-      expect(keys, hasLength(22));
-      expect(keys.toSet(), hasLength(22));
+      expect(keys, hasLength(23));
+      expect(keys.toSet(), hasLength(23));
       expect(tagsByKey.keys.toSet(), keys.toSet());
     });
   });

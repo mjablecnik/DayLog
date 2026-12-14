@@ -47,7 +47,7 @@ one user. Project location: `/workspace/DayLog`.
 - **Night_Wakeups**: A count 0 or more of times Martin woke up in the night; 0 by default.
 - **Open_Sleep**: A Sleep with a Sleep_Start and no Wake_Time yet; it exists between „Jdu spát“ and the next Morning_Entry.
 - **Tag**: One item of the fixed Tag_Catalog, stored by a stable key.
-- **Tag_Catalog**: The 22 Tags in five groups listed in Requirement 9.
+- **Tag_Catalog**: The 23 Tags in five groups listed in Requirement 9.
 - **Tag_Row**: The single „Štítky“ row of a form that shows the selected Tags and opens the Tag_Picker.
 - **Tag_Picker**: The sheet that shows the whole Tag_Catalog for selection.
 - **Entry_Sheet**: The App_Sheet for a new or edited Check_Entry.
@@ -215,7 +215,7 @@ one user. Project location: `/workspace/DayLog`.
 
 #### Acceptance Criteria
 
-1. THE Tag_Catalog SHALL contain, in this order: Jídlo a pití — ☕ Káva, 🍵 Čaj, 🥤 Energetický nápoj, 🍽 Jídlo, 🥪 Svačina, 🍰 Sladké, 💧 Voda, 🍺 Alkohol; Pohyb — 🏋️ Fitness, 🏃 Sport, 💃 Tanec, 🚶 Procházka / venku; Tělo — 😴 Šlofík, 🤕 Bolest / nemoc, 🧘 Odpočinek; Práce a lidi — 💻 Soustředěná práce, 👥 Schůzka, 🫂 Setkání s přáteli, 😤 Stres; Volno — 📺 TV, 🎮 Hry na PC, 📱 Mobil / sociální sítě.
+1. THE Tag_Catalog SHALL contain, in this order: Jídlo a pití — ☕ Káva, 🍵 Čaj, 🥤 Energetický nápoj, 🍽 Jídlo, 🥪 Svačina, 🍰 Sladké, 💧 Voda, 🍺 Alkohol; Pohyb — 🏋️ Fitness, 🏃 Sport, 💃 Tanec, 🚶 Procházka / venku; Tělo — 😴 Šlofík, 🤕 Bolest / nemoc, 🧘 Odpočinek; Práce a lidi — 💻 Soustředěná práce, 🤔 Přemýšlení, 👥 Schůzka, 🫂 Setkání s přáteli, 😤 Stres; Volno — 📺 TV, 🎮 Hry na PC, 📱 Mobil / sociální sítě.
 2. THE App SHALL give every Tag an English label as well and store Tags by a stable key, never by label.
 3. THE Tag_Row SHALL be one 52 logical pixel row with a tag icon, the text „Štítky · nepovinné“ when nothing is selected, and a chevron.
 4. WHILE Tags are selected, THE Tag_Row SHALL show at most two selected Tags as chips followed by „+N“ for the rest.

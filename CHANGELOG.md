@@ -7,6 +7,25 @@ every release from the commit messages.
 
 ## [Unreleased]
 
+## [1.1.0-dev.1] - 2026-12-14
+
+### Features
+
+- add the Thinking tag to the work group (energy)
+- snap value sliders to steps of 5 percent (energy)
+
+### Fixes
+
+- add space between sleep quality and night wake-ups (energy)
+
+### Other
+
+- refactor(settings): move energy reminders to a page and rules to Missions
+- refactor(settings): remove title weight and history tag experiments
+- refactor(settings): merge energy CSV export into the data export menu
+- chore: add Podfile and update project configurations for CocoaPods integration
+
+
 ## [1.1.0-dev.0] - 2026-12-11
 
 ### Features

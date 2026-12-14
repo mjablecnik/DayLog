@@ -44,11 +44,33 @@ void main() {
     await tester.tapAt(Offset(track.left + track.width * 0.5, track.center.dy));
     expect(value, 50);
     await tester.dragFrom(Offset(track.left + track.width * 0.5, track.center.dy), Offset(track.width * 0.3, 0));
-    expect(value, inInclusiveRange(78, 82));
+    expect(value, 80);
     await tester.tapAt(Offset(track.right + 100, track.center.dy));
     await tester.tapAt(Offset(track.left + 1, track.center.dy));
     expect(value, 0);
   });
+
+  test('a touch snaps to the nearest multiple of 5', () {
+    expect(ValueSlider.valueAt(0, 200), 0);
+    expect(ValueSlider.valueAt(101, 200), 50); // 50.5 %
+    expect(ValueSlider.valueAt(107, 200), 55); // 53.5 %
+    expect(ValueSlider.valueAt(104, 200), 50); // 52 %
+    expect(ValueSlider.valueAt(300, 200), 100);
+    expect(ValueSlider.valueAt(-20, 200), 0);
+  });
+
+  for (final (direction, expected) in [('increase', 70), ('decrease', 65)]) {
+    testWidgets('a value off the grid steps onto it ($direction)', (tester) async {
+      final handle = tester.ensureSemantics();
+      int? value = 66;
+      await pumpCommon(tester, StatefulBuilder(builder: (context, setState) => slider(value: value, onChanged: (v) => setState(() => value = v))));
+      final energy = find.semantics.byLabel('Energy');
+      direction == 'increase' ? tester.semantics.increase(energy) : tester.semantics.decrease(energy);
+      await tester.pump();
+      expect(value, expected);
+      handle.dispose();
+    });
+  }
 
   testWidgets('semantics expose the percent and step by 5', (tester) async {
     final handle = tester.ensureSemantics();

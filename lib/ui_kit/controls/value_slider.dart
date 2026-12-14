@@ -45,11 +45,21 @@ class ValueSlider extends StatelessWidget {
   final String? unsetText;
   final int step;
 
-  static int valueAt(double dx, double width) =>
-      (dx / width * 100).round().clamp(0, 100);
+  /// The value under a touch, snapped to the nearest multiple of [step].
+  static int valueAt(double dx, double width, {int step = 5}) =>
+      ((dx / width * 100 / step).round() * step).clamp(0, 100);
 
-  void _step(int delta) =>
-      onChanged(((value ?? 50) + delta).clamp(0, 100));
+  /// The value one step of [delta] from [from]; a value off the grid (an old
+  /// one) lands on it. Stays within 0-100.
+  static int _stepped(int from, int delta) {
+    final size = delta.abs();
+    final next = delta > 0
+        ? (from ~/ size + 1) * size
+        : (from % size == 0 ? from - size : (from ~/ size) * size);
+    return next.clamp(0, 100);
+  }
+
+  void _step(int delta) => onChanged(_stepped(value ?? 50, delta));
 
   @override
   Widget build(BuildContext context) {
@@ -64,8 +74,8 @@ class ValueSlider extends StatelessWidget {
       label: label,
       value: percent ?? unsetText ?? '',
       // An empty slider steps from the middle, as `_step` does.
-      increasedValue: l.energy_percent(((current ?? 50) + step).clamp(0, 100)),
-      decreasedValue: l.energy_percent(((current ?? 50) - step).clamp(0, 100)),
+      increasedValue: l.energy_percent(_stepped(current ?? 50, step)),
+      decreasedValue: l.energy_percent(_stepped(current ?? 50, -step)),
       onIncrease: () => _step(step),
       onDecrease: () => _step(-step),
       excludeSemantics: true,
@@ -131,7 +141,7 @@ class ValueSlider extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final width = constraints.maxWidth;
-                void touch(double dx) => onChanged(valueAt(dx, width));
+                void touch(double dx) => onChanged(valueAt(dx, width, step: step));
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
